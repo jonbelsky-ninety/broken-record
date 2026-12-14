@@ -163,7 +163,7 @@ def req_row(ctx: dict, r: dict, stage: str = "all") -> str:
         f'<span class="cos">{cos}</span>'
         f'<span>{move}</span>'
         f'<span class="int">{intensity_cell(intensity_counts(r["evidence"], stage))}</span>'
-        f'<span>{status_chip(st["status"])}</span>'
+        f'<span class="stc" data-rid="{esc(r["id"])}">{status_chip(st["status"])}</span>'
         f'</a>')
 
 
@@ -204,10 +204,10 @@ def kpis(ctx: dict) -> str:
 <section class="kpis" aria-label="Loop health">
   <div class="card kpi"><div class="eyebrow">Requests tracked</div><div class="big">{len(ctx["ranked"])}</div>
     <div class="sub">across {len(agg["areas"])} product areas</div></div>
-  <div class="card kpi"><div class="eyebrow">Top 10 acted on</div><div class="big accent">{len(acted)} of 10</div>
-    <div class="segbar">{seg}</div><div class="sub">{cap}</div></div>
+  <div class="card kpi"><div class="eyebrow">Top 10 acted on</div><div class="big accent" id="k-acted">{len(acted)} of 10</div>
+    <div class="segbar" id="k-seg">{seg}</div><div class="sub" id="k-cap">{cap}</div></div>
   <div class="card kpi"><div class="eyebrow">Loop closed</div>
-    <div class="big">{len(ctx["told"])} of {len(ctx["released"])}</div>
+    <div class="big" id="k-closed">{len(ctx["told"])} of {len(ctx["released"])}</div>
     <div class="sub">released fixes told to customers</div></div>
   <div class="card kpi"><div class="eyebrow">Sources listening</div>
     <div class="big">{len(live)} <span class="of">of {len(ctx["sources"])}</span></div>
@@ -223,7 +223,7 @@ def side_panels(ctx: dict) -> str:
     shipped = sum(1 for r in top10 if st(r["id"])["status"] == "released")
     told = sum(1 for r in top10 if st(r["id"]).get("told_at"))
     loop = "".join(
-        f'<div class="lrow"><span>{lab}</span><span class="trk"><span style="width:{n * 10}%;'
+        f'<div class="lrow" data-loop="{lab.lower()}"><span>{lab}</span><span class="trk"><span style="width:{n * 10}%;'
         f'background:{"#C98A1B" if lab == "Told" else "#2F8BAA"}"></span></span><b>{n}</b></div>'
         for lab, n in (("Heard", heard), ("Prioritized", prioritized), ("Shipped", shipped), ("Told", told)))
     areas = agg["areas"][:6]
@@ -380,11 +380,25 @@ def detail_view(ctx: dict, r: dict) -> str:
 <div class="hero top">
   <div class="grow"><div class="eyebrow">{eyebrow}</div><h1>{esc(r["name"])}</h1>
     <div class="chips">{type_chip(r["kind"], "Type: ")}{chip("Tool: " + r["area_name"], "#F3F3F4", "#3A3B3D")}
-      {chip(stage_chip_text, "#F3F3F4", "#3A3B3D")}{status_chip(status, "Status: ")}</div></div>
-  <div class="btns"><button type="button" class="btn ghost" data-demo>Merge request</button>
-    <button type="button" class="btn solid" data-demo>Mark shipped</button></div>
+      {chip(stage_chip_text, "#F3F3F4", "#3A3B3D")}<span class="stc" data-rid="{esc(r["id"])}" data-prefix="Status: ">{status_chip(status, "Status: ")}</span></div></div>
+  <div class="btns">
+<div class="menuwrap" data-status-wrap data-rid="{esc(r["id"])}">
+      <button type="button" class="btn statebtn" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Status">
+        <span class="sbl" data-status-label>Not started</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+      <div class="menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-status-opt="not_started"><i class="sd" style="background:#BFC4CE"></i>Not started<em></em></button>
+        <button type="button" role="menuitemradio" data-status-opt="wip"><i class="sd" style="background:#C98A1B"></i>WIP<em></em></button>
+        <button type="button" role="menuitemradio" data-status-opt="being_built"><i class="sd" style="background:#2F8BAA"></i>Being built<em></em></button>
+        <button type="button" role="menuitemradio" data-status-opt="released"><i class="sd" style="background:#2E7D4F"></i>Released<em></em></button></div></div>
+    <div class="menuwrap">
+      <button type="button" class="btn ghost dots" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="More actions">⋯</button>
+      <div class="menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-demo>Merge request</button>
+        <button type="button" role="menuitem" data-told-toggle data-rid="{esc(r["id"])}">Mark customers told</button></div></div>
+  </div>
 </div>
-<section class="card pad steps" aria-label="Loop status">{step_html}</section>
+<section class="card pad steps" aria-label="Loop status" data-steps="{esc(r["id"])}" data-heard="{esc(steps[0][1])}">{step_html}</section>
+<p class="fine stepnote">Set by hand for now: pick the status above. Heard is automatic. Later, Being built and Released can follow the ticket status and Told can follow the newsletter. Saved in this browser only.</p>
 <div class="cols">
   <div class="stack">
     <section class="signals" aria-label="Signal">
@@ -416,26 +430,11 @@ def detail_view(ctx: dict, r: dict) -> str:
 
 
 def shipped_view(ctx: dict) -> str:
-    rel = sorted(ctx["released"], key=lambda r: ctx["st"](r["id"]).get("shipped_at") or "", reverse=True)
-    if not rel:
-        body = '<div class="empty">Nothing has shipped from the ranked list yet.</div>'
-    else:
-        rows = ""
-        for r in rel:
-            s = ctx["st"](r["id"])
-            told = (chip("Told " + short_date(s["told_at"]), "#E3F2E8", "#1F5E39") if s.get("told_at")
-                    else chip("Not told yet", "#FBF0DC", "#7A5210"))
-            rows += (f'<a class="row ship" href="#req-{esc(r["id"])}"><span class="nm"><b>{esc(r["name"])}</b>'
-                     f'<i>{esc(r["area_name"])}</i></span><span>{type_chip(r["kind"])}</span>'
-                     f'<span class="cos">{r["companies"]}</span>'
-                     f'<span>{esc(short_date(s["shipped_at"])) if s.get("shipped_at") else "—"}</span><span>{told}</span></a>')
-        body = ('<div class="row ship head"><span>Request</span><span>Type</span><span>Companies</span><span>Shipped</span>'
-                f'<span>Loop</span></div>{rows}')
-    return f"""
+    return """
 <div class="hero"><div><div class="eyebrow">Fixes that came from customer feedback</div><h1>Shipped</h1></div></div>
-<section class="card"><div class="scroll"><div class="tbl">{body}</div></div></section>
-<p class="fine">Released requests, with whether the customers who raised them have been told.
-The Shipped screen is not designed yet; this is a placeholder built from the same loop state.</p>"""
+<section class="card"><div class="scroll"><div class="tbl" id="ship-body"></div></div></section>
+<p class="fine">Requests marked Released, with whether the customers who raised them have been told.
+Change a request's status on its own page. The Shipped screen is not designed yet; this is a placeholder.</p>"""
 
 
 def sources_view(ctx: dict, reports: list[dict]) -> str:
@@ -461,8 +460,24 @@ def sources_view(ctx: dict, reports: list[dict]) -> str:
         for i in items:
             arts += f'<article class="rpt" id="rp-{esc(i["id"])}" hidden>{i["html"]}</article>'
     return f"""
-<div class="hero"><div><div class="eyebrow">Where we listen</div><h1>{len(ctx["live"])} of {len(ctx["sources"])} sources listening</h1></div></div>
-<div class="srcgrid">{cards}</div>
+<div class="hero"><div><div class="eyebrow">Where we listen</div><h1>{len(ctx["live"])} of {len(ctx["sources"])} sources listening</h1></div>
+  <button type="button" class="btn solid" id="add-src-open">Add a source</button></div>
+<div class="srcgrid" id="srcgrid">{cards}</div>
+<dialog id="add-src" aria-labelledby="add-src-title">
+  <form method="dialog" id="add-src-form">
+    <h2 id="add-src-title">Add a source</h2>
+    <p class="sub">Tell us where the feedback lives. The owner sets up the connection and the source shows here as Requested until it is live.</p>
+    <label>Source name<input name="name" required maxlength="60" placeholder="e.g. G2 reviews"></label>
+    <label>What kind is it
+      <select name="kind"><option>Survey or form</option><option>Calls or meetings</option><option>Support or chat</option>
+        <option>Product usage data</option><option>Reviews or community</option><option>Other</option></select></label>
+    <label>Where does it live <span class="opt">(tool, link or folder)</span><input name="where" maxlength="120" placeholder="e.g. a Gainsight export, or a shared drive link"></label>
+    <label>What would we learn from it <span class="opt">(optional)</span><textarea name="why" rows="2" maxlength="240"></textarea></label>
+    <label>Owner <span class="opt">(connects it to the pipeline)</span><input name="owner" value="Jon Utter" maxlength="40" required></label>
+    <div class="dlg-btns"><button type="button" class="btn ghost" id="add-src-cancel">Cancel</button>
+      <button type="submit" class="btn solid">Request source</button></div>
+  </form>
+</dialog>
 <h2 class="subhead">Weekly reports</h2>
 <p class="fine">The feedback from the live sources, summarised each week by stream. Pick a stream and week.</p>
 <div class="filters"><select id="rp-pick" aria-label="Report">{opts}</select></div>
@@ -634,6 +649,29 @@ footer.foot{border-top:1px solid var(--line);padding-top:16px;font-size:12px;col
 .rpt .int-churn{background:#FCE8E8;color:#A12B2B;font-weight:600}.rpt .int-strong{background:#FFF1E6;color:#9A4A12}.rpt .int-mild{background:var(--mist);color:var(--muted)}
 .rpt .note{font-size:12px;color:var(--muted)}.rpt hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .rpt code{font-size:.9em;background:var(--mist);padding:1px 5px;border-radius:4px}
+
+dialog#add-src{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(480px,92vw);box-shadow:0 20px 40px rgba(0,0,0,.18);font:inherit;color:var(--ink)}
+dialog#add-src::backdrop{background:rgba(38,38,38,.45)}
+#add-src-form{display:flex;flex-direction:column;gap:14px}
+#add-src-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+#add-src-form .opt{font-weight:400;color:var(--muted)}
+#add-src-form input,#add-src-form select,#add-src-form textarea{padding:10px 12px;border:1px solid var(--slate);border-radius:8px;font:400 14px Poppins,system-ui,sans-serif;color:var(--ink);background:#fff}
+.dlg-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+
+.stepnote{margin:-12px 0 0}
+.statebtn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-width:160px;padding:0 16px 0 18px;cursor:pointer;border:1px solid currentColor;background:#F3F3F4;color:#58595B;font-weight:600}
+.statebtn:hover{filter:brightness(.97)}
+.statebtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dots{width:44px;padding:0;font-size:22px;line-height:1}
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:50px;z-index:20;min-width:200px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(38,38,38,.16),0 2px 6px rgba(38,38,38,.08);padding:8px;display:flex;flex-direction:column;gap:2px}
+.menu button{display:flex;align-items:center;gap:10px;min-height:40px;border:0;background:none;text-align:left;padding:2px 10px;border-radius:8px;font:400 14px Poppins,system-ui,sans-serif;color:var(--ink);cursor:pointer;width:100%}
+.menu button:hover:not(:disabled),.menu button:focus-visible{background:var(--mist)}
+.menu button[aria-checked=true]{background:#E4F1F6;font-weight:500}
+.menu button:disabled{color:var(--slate);cursor:not-allowed}
+.menu .sd{width:10px;height:10px;border-radius:5px;flex:none}
+.menu em{margin-left:auto;font-style:normal;color:var(--blue)}
+.menu button[aria-checked=true] em::before{content:"✓"}
 @media (max-width:700px){.page{padding:0 16px}h1{font-size:26px}}
 """
 
@@ -673,11 +711,115 @@ JS = """
   document.querySelectorAll('[data-more]').forEach(function(b){ b.addEventListener('click',function(){
     var m=b.previousElementSibling; m.hidden=false; b.hidden=true; }); });
 
+
+  // loop state: baked-in sample values, overridden by hand and kept in this browser
+  var V=window.VOC, SKEY='voc-state-v1', over={};
+  try{ over=JSON.parse(localStorage.getItem(SKEY)||'{}'); }catch(e){}
+  var ST={released:['Released','#E3F2E8','#1F5E39'],being_built:['Being built','#E4F1F6','#1F6177'],wip:['WIP','#FBF0DC','#7A5210'],not_started:['Not started','#F3F3F4','#58595B']};
+  function cur(id){ return Object.assign({status:'not_started'}, V.state[id]||{}, over[id]||{}); }
+  function setState(id,patch){ over[id]=Object.assign({}, over[id]||{}, patch);
+    try{ localStorage.setItem(SKEY,JSON.stringify(over)); }catch(e){} paint(); }
+  function fmt(iso){ return iso? new Date(iso+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}) : ''; }
+  function mk(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function chipEl(bg,fg,txt){ var c=mk('span','chip',txt); c.style.background=bg; c.style.color=fg; return c; }
+  function steps(id){
+    var s=cur(id), heard=document.querySelector('[data-steps="'+id+'"]').dataset.heard, out=[['Heard',heard,'done']];
+    if(s.status==='not_started') out.push(['Prioritized','Not yet','active'],['Shipped','After it is built','todo'],['Told','After release','todo']);
+    else if(s.status==='wip'||s.status==='being_built') out.push(['Prioritized','In the plan','done'],['Shipped','In progress','active'],['Told','After release','todo']);
+    else out.push(['Prioritized','In the plan','done'],['Shipped',s.shipped_at?'Shipped '+fmt(s.shipped_at):'Shipped','done'],
+      ['Told',s.told_at?'Told '+fmt(s.told_at):'Not told yet',s.told_at?'done':'active']);
+    return out;
+  }
+  function paint(){
+    document.querySelectorAll('.stc').forEach(function(el){ var s=ST[cur(el.dataset.rid).status];
+      el.replaceChildren(chipEl(s[1],s[2],(el.dataset.prefix||'')+s[0])); });
+    document.querySelectorAll('[data-steps]').forEach(function(box){
+      var id=box.dataset.steps; box.replaceChildren();
+      steps(id).forEach(function(st,i){ var row=mk('div','step'), d=mk('span','dot '+st[2], st[2]==='done'?'✓':String(i+1)), w=mk('div');
+        w.appendChild(mk('b',null,st[0])); w.appendChild(mk('span',null,st[1])); row.appendChild(d); row.appendChild(w); box.appendChild(row); });
+    });
+    document.querySelectorAll('[data-status-wrap]').forEach(function(w){ var s=cur(w.dataset.rid).status;
+      w.querySelector('[data-status-label]').textContent=ST[s][0];
+      var tb=w.querySelector('.statebtn'); tb.style.background=ST[s][1]; tb.style.color=ST[s][2];
+      w.querySelectorAll('[data-status-opt]').forEach(function(o){ o.setAttribute('aria-checked',String(o.dataset.statusOpt===s)); }); });
+    document.querySelectorAll('[data-told-toggle]').forEach(function(btn){ var s=cur(btn.dataset.rid);
+      btn.disabled=s.status!=='released'; btn.title=btn.disabled?'Available once the request is Released':'';
+      btn.textContent=s.told_at?'Undo customers told':'Mark customers told'; });
+    var top=V.top10, n={released:0,being_built:0,wip:0}, told10=0;
+    top.forEach(function(id){ var s=cur(id); if(n[s.status]!==undefined) n[s.status]++; if(s.status==='released'&&s.told_at) told10++; });
+    var acted=n.released+n.being_built+n.wip, k;
+    if((k=document.getElementById('k-acted'))) k.textContent=acted+' of 10';
+    if((k=document.getElementById('k-cap'))) k.textContent=n.released+' released · '+n.being_built+' being built · '+n.wip+' WIP';
+    if((k=document.getElementById('k-seg'))){ var cols=[['released','#2E7D4F'],['being_built','#2F8BAA'],['wip','#C98A1B']]; k.replaceChildren();
+      cols.forEach(function(c){ var d=mk('div'); d.style.width=(n[c[0]]*10)+'%'; d.style.background=c[1]; k.appendChild(d); }); }
+    var all=Object.keys(V.reqs), rel=0, told=0;
+    all.forEach(function(id){ var s=cur(id); if(s.status==='released'){ rel++; if(s.told_at) told++; } });
+    if((k=document.getElementById('k-closed'))) k.textContent=told+' of '+rel;
+    var loop={heard:top.length,prioritized:acted,shipped:n.released,told:told10};
+    Object.keys(loop).forEach(function(key){ var row=document.querySelector('[data-loop="'+key+'"]'); if(!row) return;
+      row.querySelector('b').textContent=loop[key]; row.querySelector('.trk span').style.width=(loop[key]*10)+'%'; });
+    var sb=document.getElementById('ship-body');
+    if(sb){ sb.replaceChildren();
+      var ids=all.filter(function(id){ return cur(id).status==='released'; })
+        .sort(function(a,b){ return (cur(b).shipped_at||'').localeCompare(cur(a).shipped_at||''); });
+      if(!ids.length){ sb.appendChild(mk('div','empty','Nothing has been marked Released yet.')); }
+      else{
+        var h=mk('div','row ship head'); ['Request','Type','Companies','Shipped','Loop'].forEach(function(x){ h.appendChild(mk('span',null,x)); }); sb.appendChild(h);
+        ids.forEach(function(id){ var r=V.reqs[id], s=cur(id), a=mk('a','row ship'); a.href='#req-'+id;
+          var nm=mk('span','nm'); nm.appendChild(mk('b',null,r.name)); nm.appendChild(mk('i',null,r.area)); a.appendChild(nm);
+          var ty=mk('span'); ty.appendChild(chipEl(r.kbg,r.kfg,r.klabel)); a.appendChild(ty);
+          a.appendChild(mk('span','cos',String(r.companies))); a.appendChild(mk('span',null,s.shipped_at?fmt(s.shipped_at):'—'));
+          var lp=mk('span'); lp.appendChild(s.told_at?chipEl('#E3F2E8','#1F5E39','Told '+fmt(s.told_at)):chipEl('#FBF0DC','#7A5210','Not told yet')); a.appendChild(lp);
+          sb.appendChild(a); });
+      }
+    }
+  }
+  function today(){ return new Date().toISOString().slice(0,10); }
+  function applyStatus(id,status){
+    var s=cur(id);
+    if(status==='released') setState(id,{status:status, shipped_at:s.shipped_at||today()});
+    else setState(id,{status:status, shipped_at:null, told_at:null});
+  }
+  function closeMenus(){ document.querySelectorAll('.menu').forEach(function(m){ m.hidden=true; });
+    document.querySelectorAll('[data-menu]').forEach(function(b){ b.setAttribute('aria-expanded','false'); }); }
+  document.addEventListener('click',function(ev){
+    var mb=ev.target.closest('[data-menu]');
+    if(mb){ var m=mb.nextElementSibling, open=m.hidden; closeMenus(); m.hidden=!open; mb.setAttribute('aria-expanded',String(open)); return; }
+    var so=ev.target.closest('[data-status-opt]');
+    if(so){ applyStatus(so.closest('[data-status-wrap]').dataset.rid, so.dataset.statusOpt); closeMenus(); return; }
+    var tt=ev.target.closest('[data-told-toggle]');
+    if(tt&&!tt.disabled){ var id=tt.dataset.rid; setState(id,{told_at:cur(id).told_at?null:today()}); }
+    closeMenus();
+  });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') closeMenus(); });
+  paint();
+
   // demo-only write buttons
   var toast=document.getElementById('toast'), tt;
   document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){
     toast.textContent='Demo only. In the live version this changes the request state file.'; toast.hidden=false;
     clearTimeout(tt); tt=setTimeout(function(){ toast.hidden=true; },3200); }); });
+
+
+  // add-a-source (demo): adds a Requested card in the page only
+  var dlg=document.getElementById('add-src'), openBtn=document.getElementById('add-src-open');
+  if(dlg&&openBtn){
+    var form=document.getElementById('add-src-form');
+    openBtn.addEventListener('click',function(){ form.reset(); dlg.showModal(); form.elements.name.focus(); });
+    document.getElementById('add-src-cancel').addEventListener('click',function(){ dlg.close(); });
+    form.addEventListener('submit',function(){
+      var f=form.elements, card=document.createElement('div'); card.className='card pad src';
+      var head=document.createElement('div'); head.className='srchead';
+      var b=document.createElement('b'); b.textContent=f.name.value.trim();
+      var c=document.createElement('span'); c.className='chip'; c.style.background='#FBF0DC'; c.style.color='#7A5210'; c.textContent='Requested';
+      head.appendChild(b); head.appendChild(c);
+      var s=document.createElement('span'); s.className='sub'; s.textContent=f.kind.value+' · owner '+f.owner.value.trim();
+      card.appendChild(head); card.appendChild(s);
+      document.getElementById('srcgrid').appendChild(card);
+      toast.textContent='Demo only. In the live version this opens a task for '+f.owner.value.trim()+' and adds the source to the registry.';
+      toast.hidden=false; clearTimeout(tt); tt=setTimeout(function(){ toast.hidden=true; },4200);
+    });
+  }
 
   // weekly report picker
   var pick=document.getElementById('rp-pick');
@@ -701,6 +843,16 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
     )
     body = "".join(f'<section data-view id="v-{esc(vid)}" hidden>{content}</section>' for vid, content in views)
     gate_markup, gate_css, gate_script = gate_parts(gate_password) if gate_password else ("", "", "")
+    import json as _json
+    voc_json = _json.dumps({
+        "top10": [r["id"] for r in ctx["top10"]],
+        "state": {r["id"]: {k: v for k, v in ctx["st"](r["id"]).items() if k in ("status", "shipped_at", "told_at")}
+                  for r in ctx["everyone"]},
+        "reqs": {r["id"]: {"name": r["name"], "area": r["area_name"], "companies": r["companies"],
+                           "klabel": KIND_LABEL.get(r["kind"], r["kind"]),
+                           "kbg": TYPE_STYLE.get(r["kind"], ("#F3F3F4", "#3A3B3D"))[0],
+                           "kfg": TYPE_STYLE.get(r["kind"], ("#F3F3F4", "#3A3B3D"))[1]} for r in ctx["everyone"]},
+    }).replace("</", "<\\/")
     nav = "".join(f'<a href="#{k}">{v}</a>' for k, v in
                   (("overview", "Overview"), ("requests", "Requests"), ("shipped", "Shipped"), ("sources", "Sources")))
     return f"""<!DOCTYPE html>
@@ -727,6 +879,7 @@ Seats are not in the data yet.</footer>
 </main>
 </div>
 <div id="toast" role="status" hidden></div>
+<script>window.VOC={voc_json};</script>
 <script>{JS}</script>
 {f'<script>{gate_script}</script>' if gate_password else ''}
 </body></html>
