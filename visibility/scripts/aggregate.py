@@ -96,7 +96,7 @@ def _weight_fns(ranking: dict):
 
 
 def group_by_request(notes: dict, note_to_requests: dict, requests_by_id: dict,
-                      weeks_subset: set | None = None) -> dict[str, dict[str, list]]:
+                      weeks_subset: set | None = None, note_filter=None) -> dict[str, dict[str, list]]:
     """request_id -> company_key -> [note, ...], optionally restricted to a set of weeks —
     the one grouping step every ranking (current or a historical snapshot) is built from."""
     by_request: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(list))
@@ -105,6 +105,8 @@ def group_by_request(notes: dict, note_to_requests: dict, requests_by_id: dict,
         if not note:
             continue
         if weeks_subset is not None and note["week"] not in weeks_subset:
+            continue
+        if note_filter is not None and not note_filter(note):
             continue
         ck = company_key(note)
         for rid in req_ids:
@@ -133,6 +135,29 @@ def rank_snapshot(by_request: dict, weeks_in_range: int, min_companies: int, max
         scored.append((rid, company_weight_sum * persistence_mult))
     scored.sort(key=lambda x: -x[1])
     return {rid: i for i, (rid, _) in enumerate(scored, 1)}
+
+
+def score_view(by_request: dict, weeks_in_range: int, min_companies: int, max_boost: float,
+               intensity_weight, source_weight, account_weight) -> dict[str, dict]:
+    """request_id -> {rank, score, companies} for one cut of the notes (a customer stage).
+    Same formula as the live board; rank is None under the min-companies guardrail."""
+    rows = []
+    for rid, companies in by_request.items():
+        weight_sum, weeks_present = 0.0, set()
+        for ns in companies.values():
+            strongest = max(ns, key=intensity_weight)
+            weight_sum += intensity_weight(strongest) * source_weight(strongest) * account_weight(strongest)
+            weeks_present.update(n["week"] for n in ns)
+        mult = 1 + max_boost * (len(weeks_present) / weeks_in_range if weeks_in_range else 0)
+        rows.append({"id": rid, "score": round(weight_sum * mult, 2), "companies": len(companies)})
+    eligible = sorted((r for r in rows if r["companies"] >= min_companies), key=lambda r: -r["score"])
+    out = {r["id"]: {"rank": None, "score": r["score"], "companies": r["companies"]} for r in rows}
+    for i, r in enumerate(eligible, 1):
+        out[r["id"]]["rank"] = i
+    return out
+
+
+STAGES = ("trial", "new", "existing", "coach")
 
 
 def main() -> None:
@@ -187,9 +212,12 @@ def main() -> None:
                 "streams": sorted(set(n.get("streams", []))),
                 "summary": n.get("summary", {}),
                 "sentiment": n.get("sentiment"), "intensity": n.get("intensity"),
+                "source": n.get("source"), "stage": n.get("stage"), "lifecycle": n.get("lifecycle"),
             }
             for n in sorted(req_notes, key=lambda n: n["week"])
         ]
+        series = [{"week": w, "companies": len({company_key(n) for n in req_notes if n["week"] == w})}
+                  for w in weeks_sorted]
 
         results.append({
             "id": rid, "name": req["name"], "area": req["area"],
@@ -200,6 +228,7 @@ def main() -> None:
             "streams_present": sorted(streams_present),
             "friction_score": friction_score,
             "ranked": len(companies) >= min_companies,
+            "series": series,
             "evidence": evidence,
         })
 
@@ -238,6 +267,31 @@ def main() -> None:
     for r in results:
         r["trend"] = {key: ranks.get(r["id"]) for key, ranks in trend_ranks.items()}
 
+    # ── per-stage cuts: the Overview's stage toggle re-ranks everything, so it is precomputed ──
+    min_stage = ranking["guardrails"].get("min_companies_stage", min_companies)
+    max_boost = ranking["persistence"]["max_boost"]
+    stage_views = {}
+    for stage in STAGES:
+        sub = group_by_request(notes, note_to_requests, requests_by_id,
+                               note_filter=lambda n, s=stage: n.get("stage") == s)
+        stage_views[stage] = score_view(sub, weeks_in_range, min_stage, max_boost,
+                                        intensity_weight, source_weight, account_weight)
+    for r in results:
+        r["by_stage"] = {s: stage_views[s].get(r["id"], {"rank": None, "score": 0, "companies": 0})
+                         for s in STAGES}
+    stage_notes = {s: sum(1 for n in notes.values() if n.get("stage") == s) for s in STAGES}
+
+    area_scores: dict[str, float] = defaultdict(float)
+    for r in ranked:
+        area_scores[r["area"]] += r["friction_score"]
+    areas_out = sorted(({"id": a, "name": areas_by_id.get(a, a), "score_total": round(s, 1)}
+                        for a, s in area_scores.items()), key=lambda x: -x["score_total"])
+
+    climbing = sorted(
+        ({"id": r["id"], "name": r["name"], "from_rank": r["trend"]["3w"], "to_rank": r["rank"]}
+         for r in ranked if r["trend"].get("3w") and r["trend"]["3w"] > r["rank"]),
+        key=lambda x: (x["from_rank"] - x["to_rank"]) * -1)[:3]
+
     unlabeled = [nid for nid in notes if nid not in note_to_requests or not note_to_requests[nid]]
 
     out = {
@@ -249,8 +303,14 @@ def main() -> None:
             "notes": len(notes),
             "streams": sorted({s for n in notes.values() for s in n.get("streams", [])}),
             "weeks": weeks_sorted,
+            "latest_week": weeks_sorted[-1] if weeks_sorted else None,
+            "latest_week_start": week_monday(weeks_sorted[-1]).isoformat() if weeks_sorted else None,
             "unlabeled_notes": len(unlabeled),
+            "stage_notes": stage_notes,
+            "stage_rule": "demo-approximation",
         },
+        "areas": areas_out,
+        "climbing": climbing,
         "trend_availability": {k: (v is not None) for k, v in trend_snapshots.items()},
         "ranked": ranked,
         "emerging": emerging,

@@ -74,8 +74,8 @@ Example, from a real W39 row:
   "streams": ["commercial-engine"],
   "source": "intercom",
   "unprompted": false,
-  "company": "Shift Collab",
-  "contact": "Megan Rafuse",
+  "company": "Gonzales Group",
+  "contact": "Abigail Frank",
   "lifecycle": "paying",
   "archetype": "Struggler",
   "ocs": 39,
@@ -121,7 +121,7 @@ Links a note to 0–3 requests. It's kept separate from Note so that relabeling 
 | `assigned_by` | `model` or `human` (human overrides win) |
 | `taxonomy_version` | Which `requests.yaml` version it was labeled against |
 
-Multi-label is required. Shift Collab's single note contains three asks (templates, 1:1 hub, tier trial), and it counts once toward each.
+Multi-label is required. Gonzales Group's single note contains three asks (templates, 1:1 hub, tier trial), and it counts once toward each.
 
 ### 5. Aggregate (computed, never hand-edited)
 

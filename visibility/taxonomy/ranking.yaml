@@ -31,3 +31,4 @@ persistence:
 
 guardrails:
   min_companies: 3   # below this, a request is listed under "Emerging", not ranked
+  min_companies_stage: 2   # a customer-stage cut is a smaller slice, so the bar is lower

@@ -1,0 +1,16 @@
+# Where customer feedback comes from. status "live" means it already reaches the dashboard.
+# The twelve are the ones named in the VoC Flywheel doc; the pending ones connect over time.
+version: 0.1
+sources:
+  - {id: gong,            name: Gong calls,                status: live,    via: Productboard}
+  - {id: intercom,        name: Intercom conversations,    status: live,    via: Productboard}
+  - {id: productboard,    name: Productboard notes,        status: live,    via: direct}
+  - {id: feedback-form,   name: Product feedback form,     status: pending}
+  - {id: churn-survey,    name: Churn survey,              status: pending}
+  - {id: nps,             name: NPS,                       status: pending}
+  - {id: interviews,      name: Customer interviews,       status: pending, detail: "win, loss, churn and product scoping"}
+  - {id: webinars,        name: Webinars,                  status: pending}
+  - {id: gainsight-csat,  name: Gainsight PX CSAT,         status: pending}
+  - {id: support-csat,    name: Support CSAT,              status: pending}
+  - {id: support-tickets, name: Support tickets,           status: pending}
+  - {id: omni-usage,      name: Omni usage data,           status: pending}

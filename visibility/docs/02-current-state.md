@@ -54,8 +54,8 @@ Consequences for the visibility layer:
 
 Examples from W39 alone:
 
-- **Bobo's Cafe / Craig Bernardi** appears in both Commercial Engine and Mobile (observer-role pricing touches billing *and* the login/seat surface).
-- **Terry Dyck** and **Mukunth** appear in both Commercial Engine and Pre-sales.
+- **Allen, Hampton and Cox / Dr. Charlotte Hill** appears in both Commercial Engine and Mobile (observer-role pricing touches billing *and* the login/seat surface).
+- **Renee Meyer** and **Thomas Gonzales** appear in both Commercial Engine and Pre-sales.
 - Every note in every scoped stream also appears in `ninetyio` and `skunkworks`, which cover the whole population.
 
 The master dashboard must dedupe notes (on Productboard note ID once available; on company + contact + week in the PoC) and treat streams as **tags on a note**, not containers. A note can belong to several streams.
