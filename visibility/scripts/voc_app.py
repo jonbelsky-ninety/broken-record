@@ -1,4 +1,4 @@
-"""The Voice of Customer demo app, built to the Riff design (Overview and Request detail).
+"""The Customer Signal demo app, built to the Riff design (Overview and Request detail).
 
 One static page, no server, no build tooling. `render_app` takes the computed aggregates
 (aggregate.py), the loop state (data/request_state.yaml), the source registry
@@ -487,7 +487,7 @@ def sources_view(ctx: dict, reports: list[dict]) -> str:
 def gate_parts(password: str) -> tuple[str, str, str]:
     markup = """
 <div id="pw-gate"><form id="pw-form">
-  <div class="mark">90</div><h1>Voice of Customer</h1>
+  <div class="mark">90</div><h1>Customer Signal</h1>
   <p>Concept demo. Enter the password to continue.</p>
   <input id="pw-input" type="password" autocomplete="off" placeholder="Password" autofocus>
   <button type="submit">Enter</button><p id="pw-error">Wrong password.</p>
@@ -541,12 +541,13 @@ h2{font-size:18px;font-weight:600}
 header.top-bar{background:var(--ink);color:#fff}
 header.top-bar .page{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
-.brand b{font-weight:800;font-size:22px}
+.brand img{height:24px;width:auto;display:block;filter:brightness(0) invert(1)}
 nav.tabs{display:flex;gap:4px;flex-wrap:wrap;flex-grow:1}
 nav.tabs a{color:var(--slate);padding:8px 14px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:400}
 nav.tabs a.on{color:#fff;background:rgba(255,255,255,.12);font-weight:500}
 nav.tabs a:hover{color:#fff}
-.upd{font-size:13px;color:var(--slate)}
+.upd{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.12);border-radius:16px;padding:6px 14px}
+.upd i{width:8px;height:8px;border-radius:4px;background:#5BC184}
 main.page{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
 [data-view][hidden]{display:none}
 [data-view]{display:flex;flex-direction:column;gap:28px}
@@ -833,7 +834,10 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
                *, gate_password: str | None = None) -> str:
     ctx = build_context(agg, state_doc, sources_doc)
     cov = agg["coverage"]
-    upd = f"Updated weekly · Data through {short_date(cov['latest_week_start'])}" if cov.get("latest_week_start") else "Updated weekly"
+    today = date.today()
+    upd = f"Last updated {today.strftime('%b')} {today.day}, {today.year}"
+    upd_tip = (f"Rebuilt on this date. Reports and notes in this build run through the week of "
+               f"{short_date(cov['latest_week_start'])}." if cov.get("latest_week_start") else "Date this build was made.")
     views = (
         ("overview", overview_view(ctx)),
         ("requests", requests_view(ctx)),
@@ -859,7 +863,7 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voice of Customer</title>
+<title>Customer Signal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -868,9 +872,9 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
 {gate_markup}
 <div id="app">
 <header class="top-bar"><div class="page">
-  <div class="brand"><b>90</b><span>Voice of Customer</span></div>
+  <div class="brand"><img src="assets/ninety-logo.svg" alt="Ninety" height="24"><span>Customer Signal</span></div>
   <nav class="tabs" aria-label="Sections">{nav}</nav>
-  <span class="upd">{esc(upd)}</span>
+  <span class="upd" title="{esc(upd_tip)}"><i aria-hidden="true"></i>{esc(upd)}</span>
 </div></header>
 <main class="page">{body}
 <footer class="foot">Concept demo on sanitized data, a static snapshot. Request status, loop dates and the source list are

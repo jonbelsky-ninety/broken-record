@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voice of Customer</title>
+<title>Customer Signal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,12 +24,13 @@ h2{font-size:18px;font-weight:600}
 header.top-bar{background:var(--ink);color:#fff}
 header.top-bar .page{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
-.brand b{font-weight:800;font-size:22px}
+.brand img{height:24px;width:auto;display:block;filter:brightness(0) invert(1)}
 nav.tabs{display:flex;gap:4px;flex-wrap:wrap;flex-grow:1}
 nav.tabs a{color:var(--slate);padding:8px 14px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:400}
 nav.tabs a.on{color:#fff;background:rgba(255,255,255,.12);font-weight:500}
 nav.tabs a:hover{color:#fff}
-.upd{font-size:13px;color:var(--slate)}
+.upd{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.12);border-radius:16px;padding:6px 14px}
+.upd i{width:8px;height:8px;border-radius:4px;background:#5BC184}
 main.page{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
 [data-view][hidden]{display:none}
 [data-view]{display:flex;flex-direction:column;gap:28px}
@@ -173,16 +174,16 @@ body:not(.pw-locked) #pw-gate{display:none}
 </head><body class="pw-locked">
 
 <div id="pw-gate"><form id="pw-form">
-  <div class="mark">90</div><h1>Voice of Customer</h1>
+  <div class="mark">90</div><h1>Customer Signal</h1>
   <p>Concept demo. Enter the password to continue.</p>
   <input id="pw-input" type="password" autocomplete="off" placeholder="Password" autofocus>
   <button type="submit">Enter</button><p id="pw-error">Wrong password.</p>
 </form></div>
 <div id="app">
 <header class="top-bar"><div class="page">
-  <div class="brand"><b>90</b><span>Voice of Customer</span></div>
+  <div class="brand"><img src="assets/ninety-logo.svg" alt="Ninety" height="24"><span>Customer Signal</span></div>
   <nav class="tabs" aria-label="Sections"><a href="#overview">Overview</a><a href="#requests">Requests</a><a href="#shipped">Shipped</a><a href="#sources">Sources</a></nav>
-  <span class="upd">Updated weekly · Data through Sep 21</span>
+  <span class="upd" title="Rebuilt on this date. Reports and notes in this build run through the week of Sep 21."><i aria-hidden="true"></i>Last updated Dec 14, 2026</span>
 </div></header>
 <main class="page"><section data-view id="v-overview" hidden>
 <div class="hero">
