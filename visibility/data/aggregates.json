@@ -757,6 +757,47 @@
         450,
         466
       ],
+      "company_accts": {
+        "68": "trial",
+        "196": "paying_at_risk",
+        "1": "trial",
+        "291": "prospect",
+        "138": "paying_at_risk",
+        "195": "trial",
+        "466": "prospect",
+        "26": "trial",
+        "149": "trial",
+        "139": "trial",
+        "131": "trial",
+        "113": "trial",
+        "230": "trial",
+        "17": "paying",
+        "126": "trial",
+        "450": "prospect",
+        "304": "prospect",
+        "236": "paying_at_risk",
+        "406": "prospect",
+        "165": "paying_at_risk",
+        "24": "paying",
+        "340": "prospect",
+        "381": "prospect",
+        "309": "prospect",
+        "376": "prospect",
+        "296": "prospect",
+        "425": "prospect",
+        "442": "prospect",
+        "99": "paying",
+        "2": "trial",
+        "253": "paying",
+        "314": "prospect",
+        "179": "trial",
+        "257": "prospect",
+        "184": "paying",
+        "397": "prospect",
+        "331": "prospect",
+        "401": "prospect",
+        "223": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_bb8857e5b6",
@@ -773,7 +814,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 340
         },
         {
           "note_id": "md_0eea140ab9",
@@ -790,7 +832,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 99
         },
         {
           "note_id": "md_3d6b1c6422",
@@ -807,7 +850,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 2
         },
         {
           "note_id": "md_1783fcf37a",
@@ -824,7 +868,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 381
         },
         {
           "note_id": "md_05c57e920e",
@@ -841,7 +886,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 253
         },
         {
           "note_id": "md_9e9ffb721d",
@@ -858,7 +904,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 1
         },
         {
           "note_id": "md_0f51dd1e96",
@@ -875,7 +922,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 309
         },
         {
           "note_id": "md_5d2a5d7ce7",
@@ -892,7 +940,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 376
         },
         {
           "note_id": "md_8d4c07304d",
@@ -911,7 +960,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 291
         },
         {
           "note_id": "md_78e48e45b0",
@@ -928,7 +978,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 138
         },
         {
           "note_id": "md_cb22653b0f",
@@ -945,7 +996,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 195
         },
         {
           "note_id": "md_69b53c9de9",
@@ -964,7 +1016,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 304
         },
         {
           "note_id": "md_9cfd1a6ad0",
@@ -981,7 +1034,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 296
         },
         {
           "note_id": "md_2a11f0c524",
@@ -1000,7 +1054,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 314
         },
         {
           "note_id": "md_457f6452ef",
@@ -1017,7 +1072,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 179
         },
         {
           "note_id": "md_89c0b9df66",
@@ -1034,7 +1090,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 257
         },
         {
           "note_id": "md_c652a43161",
@@ -1051,7 +1108,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 184
         },
         {
           "note_id": "md_de5dd1cc71",
@@ -1070,7 +1128,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 397
         },
         {
           "note_id": "md_e84a2dc386",
@@ -1087,7 +1146,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 331
         },
         {
           "note_id": "md_771d23a509",
@@ -1106,7 +1166,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 466
         },
         {
           "note_id": "md_4ac40a74cb",
@@ -1123,7 +1184,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 26
         },
         {
           "note_id": "md_0abf93a67b",
@@ -1140,7 +1202,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 149
         },
         {
           "note_id": "md_9799da032f",
@@ -1157,7 +1220,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 139
         },
         {
           "note_id": "md_da9b1afb08",
@@ -1174,7 +1238,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 425
         },
         {
           "note_id": "md_b9f1d4b83d",
@@ -1191,7 +1256,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 401
         },
         {
           "note_id": "md_86b60495b0",
@@ -1208,7 +1274,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 131
         },
         {
           "note_id": "md_42e75dfe62",
@@ -1225,7 +1292,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 113
         },
         {
           "note_id": "md_0b325b9332",
@@ -1242,7 +1310,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 230
         },
         {
           "note_id": "md_0d3c8ff2ef",
@@ -1259,7 +1328,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 236
         },
         {
           "note_id": "md_3bab1bcbc2",
@@ -1278,7 +1348,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 406
         },
         {
           "note_id": "md_18036e449f",
@@ -1295,7 +1366,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 223
         },
         {
           "note_id": "md_8bca18f871",
@@ -1312,7 +1384,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 196
         },
         {
           "note_id": "md_7f5969bd7d",
@@ -1329,7 +1402,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 165
         },
         {
           "note_id": "md_60cad8b253",
@@ -1346,7 +1420,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 442
         },
         {
           "note_id": "md_071249ee9e",
@@ -1363,7 +1438,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_56b129a59d",
@@ -1380,7 +1456,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 68
         },
         {
           "note_id": "md_ed64926d97",
@@ -1397,7 +1474,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 126
         },
         {
           "note_id": "md_6e6866e70b",
@@ -1414,7 +1492,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 24
         },
         {
           "note_id": "md_ac18b2e168",
@@ -1433,7 +1512,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 450
         }
       ],
       "rank": 1,
@@ -1588,6 +1668,36 @@
         436,
         472
       ],
+      "company_accts": {
+        "288": "prospect",
+        "47": "trial",
+        "263": "prospect",
+        "198": "trial",
+        "265": "prospect",
+        "384": "prospect",
+        "216": "trial",
+        "192": "paying",
+        "222": "paying",
+        "181": "paying",
+        "248": "trial",
+        "10": "trial",
+        "368": "prospect",
+        "311": "prospect",
+        "290": "prospect",
+        "345": "prospect",
+        "351": "prospect",
+        "422": "prospect",
+        "275": "prospect",
+        "413": "prospect",
+        "282": "prospect",
+        "436": "prospect",
+        "424": "prospect",
+        "357": "prospect",
+        "427": "prospect",
+        "472": "prospect",
+        "239": "paying",
+        "182": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_27bd0950b4",
@@ -1604,7 +1714,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 413
         },
         {
           "note_id": "md_9054a50fe2",
@@ -1621,7 +1732,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 282
         },
         {
           "note_id": "md_62ab276427",
@@ -1638,7 +1750,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 290
         },
         {
           "note_id": "md_72a8aa9a45",
@@ -1655,7 +1768,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 436
         },
         {
           "note_id": "md_ef221d6f45",
@@ -1672,7 +1786,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 345
         },
         {
           "note_id": "md_4bf4827bfb",
@@ -1689,7 +1804,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 198
         },
         {
           "note_id": "md_e16592c4d6",
@@ -1706,7 +1822,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 192
         },
         {
           "note_id": "md_4e5eba29ec",
@@ -1723,7 +1840,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 222
         },
         {
           "note_id": "md_05a04eebc3",
@@ -1740,7 +1858,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 181
         },
         {
           "note_id": "md_9b0dfadb47",
@@ -1757,7 +1876,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 248
         },
         {
           "note_id": "md_5575f82844",
@@ -1774,7 +1894,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 351
         },
         {
           "note_id": "md_4663b0f4df",
@@ -1793,7 +1914,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 424
         },
         {
           "note_id": "md_6877397f0f",
@@ -1810,7 +1932,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 357
         },
         {
           "note_id": "md_d26cce1b90",
@@ -1827,7 +1950,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 427
         },
         {
           "note_id": "md_ee5ea169d5",
@@ -1844,7 +1968,8 @@
           "intensity": "strong",
           "source": "manual",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 472
         },
         {
           "note_id": "md_f72a5c5158",
@@ -1861,7 +1986,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 47
         },
         {
           "note_id": "md_8e1930a734",
@@ -1878,7 +2004,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 239
         },
         {
           "note_id": "md_dfced16dff",
@@ -1897,7 +2024,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 263
         },
         {
           "note_id": "md_15cc13fc72",
@@ -1916,7 +2044,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 265
         },
         {
           "note_id": "md_f1fa0a8269",
@@ -1933,7 +2062,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 10
         },
         {
           "note_id": "md_22105008a6",
@@ -1950,7 +2080,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 182
         },
         {
           "note_id": "md_0a7abb40bb",
@@ -1969,7 +2100,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 384
         },
         {
           "note_id": "md_3facabc882",
@@ -1988,7 +2120,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 368
         },
         {
           "note_id": "md_4fb8dbc123",
@@ -2005,7 +2138,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 422
         },
         {
           "note_id": "md_1a60864b86",
@@ -2022,7 +2156,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 275
         },
         {
           "note_id": "md_66dc90e459",
@@ -2041,7 +2176,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 288
         },
         {
           "note_id": "md_d9389660a1",
@@ -2058,7 +2194,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 216
         },
         {
           "note_id": "md_80785fe9c3",
@@ -2077,7 +2214,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 311
         }
       ],
       "rank": 2,
@@ -2231,6 +2369,36 @@
         416,
         423
       ],
+      "company_accts": {
+        "416": "prospect",
+        "356": "prospect",
+        "157": "trial",
+        "161": "trial",
+        "100": "trial",
+        "85": "trial",
+        "400": "prospect",
+        "334": "prospect",
+        "94": "trial",
+        "8": "trial",
+        "202": "trial",
+        "267": "prospect",
+        "189": "trial",
+        "151": "trial",
+        "152": "trial",
+        "179": "trial",
+        "172": "trial",
+        "423": "prospect",
+        "11": "trial",
+        "97": "trial",
+        "18": "trial",
+        "162": "trial",
+        "68": "trial",
+        "3": "paying",
+        "104": "paying",
+        "115": "paying",
+        "272": "prospect",
+        "268": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_53178595f2",
@@ -2249,7 +2417,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 416
         },
         {
           "note_id": "md_52bae1cd9f",
@@ -2268,7 +2437,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 356
         },
         {
           "note_id": "md_6ec62f9490",
@@ -2285,7 +2455,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 157
         },
         {
           "note_id": "md_db378e92a2",
@@ -2302,7 +2473,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 161
         },
         {
           "note_id": "md_e5822a1fa9",
@@ -2319,7 +2491,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 100
         },
         {
           "note_id": "md_a92e4ee771",
@@ -2336,7 +2509,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 85
         },
         {
           "note_id": "md_9cc4114d0f",
@@ -2355,7 +2529,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 400
         },
         {
           "note_id": "md_3b1a69f825",
@@ -2372,7 +2547,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 272
         },
         {
           "note_id": "md_3b8ae98a80",
@@ -2391,7 +2567,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 334
         },
         {
           "note_id": "md_0c9e186e32",
@@ -2408,7 +2585,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 94
         },
         {
           "note_id": "md_4fabfdf7ab",
@@ -2425,7 +2603,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 8
         },
         {
           "note_id": "md_6abf574467",
@@ -2442,7 +2621,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 202
         },
         {
           "note_id": "md_62f8aadedd",
@@ -2461,7 +2641,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 267
         },
         {
           "note_id": "md_f22ee744f7",
@@ -2478,7 +2659,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 189
         },
         {
           "note_id": "md_45a7c10eff",
@@ -2497,7 +2679,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 151
         },
         {
           "note_id": "md_5d187f228b",
@@ -2514,7 +2697,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 152
         },
         {
           "note_id": "md_f9027c8548",
@@ -2531,7 +2715,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 179
         },
         {
           "note_id": "md_32a1efd2db",
@@ -2548,7 +2733,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 172
         },
         {
           "note_id": "md_addc520250",
@@ -2567,7 +2753,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 423
         },
         {
           "note_id": "md_a55179c04b",
@@ -2584,7 +2771,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 11
         },
         {
           "note_id": "md_7387d1abf7",
@@ -2601,7 +2789,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 97
         },
         {
           "note_id": "md_c0af2ba110",
@@ -2618,7 +2807,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 18
         },
         {
           "note_id": "md_c3d49adb2b",
@@ -2635,7 +2825,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 268
         },
         {
           "note_id": "md_8f1a670c57",
@@ -2652,7 +2843,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 162
         },
         {
           "note_id": "md_56b129a59d",
@@ -2669,7 +2861,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 68
         },
         {
           "note_id": "md_6e5bcb9791",
@@ -2688,7 +2881,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 3
         },
         {
           "note_id": "md_bc08e9c6df",
@@ -2705,7 +2899,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 104
         },
         {
           "note_id": "md_393f208483",
@@ -2722,7 +2917,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 115
         }
       ],
       "rank": 3,
@@ -2864,6 +3060,25 @@
         419,
         429
       ],
+      "company_accts": {
+        "94": "trial",
+        "202": "trial",
+        "226": "trial",
+        "34": "paying_at_risk",
+        "197": "trial",
+        "214": "paying",
+        "41": "trial",
+        "419": "prospect",
+        "38": "paying_at_risk",
+        "62": "paying_at_risk",
+        "16": "paying",
+        "134": "paying",
+        "207": "paying",
+        "396": "prospect",
+        "429": "prospect",
+        "224": "paying_at_risk",
+        "103": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_33d8eb7d73",
@@ -2880,7 +3095,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 214
         },
         {
           "note_id": "md_dc002ba873",
@@ -2897,7 +3113,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 34
         },
         {
           "note_id": "md_1884098146",
@@ -2914,7 +3131,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 419
         },
         {
           "note_id": "md_b6d0ae471e",
@@ -2931,7 +3149,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 38
         },
         {
           "note_id": "md_5260b9f480",
@@ -2948,7 +3167,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 226
         },
         {
           "note_id": "md_93aca4f30c",
@@ -2965,7 +3185,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 62
         },
         {
           "note_id": "md_0f20f89347",
@@ -2982,7 +3203,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 16
         },
         {
           "note_id": "md_f62479e0cc",
@@ -2999,7 +3221,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 134
         },
         {
           "note_id": "md_0c9e186e32",
@@ -3016,7 +3239,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 94
         },
         {
           "note_id": "md_ffdcdf9631",
@@ -3033,7 +3257,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 41
         },
         {
           "note_id": "md_24ed1ffe80",
@@ -3050,7 +3275,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 207
         },
         {
           "note_id": "md_75f55bf29d",
@@ -3069,7 +3295,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 396
         },
         {
           "note_id": "md_8f4ea87b09",
@@ -3086,7 +3313,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "coach",
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 429
         },
         {
           "note_id": "md_6abf574467",
@@ -3103,7 +3331,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 202
         },
         {
           "note_id": "md_4e3eed5366",
@@ -3120,7 +3349,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 197
         },
         {
           "note_id": "md_0c5501a79d",
@@ -3137,7 +3367,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 224
         },
         {
           "note_id": "md_613f87cbeb",
@@ -3154,7 +3385,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "coach",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 103
         }
       ],
       "rank": 4,
@@ -3304,6 +3536,28 @@
         410,
         432
       ],
+      "company_accts": {
+        "116": "paying",
+        "129": "trial",
+        "235": "trial",
+        "15": "trial",
+        "124": "trial",
+        "4": "trial",
+        "241": "trial",
+        "51": "trial",
+        "244": "trial",
+        "47": "trial",
+        "242": "paying",
+        "196": "paying_at_risk",
+        "263": "prospect",
+        "360": "prospect",
+        "217": "trial",
+        "220": "trial",
+        "130": "paying",
+        "432": "prospect",
+        "343": "prospect",
+        "410": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_e3cdb40d47",
@@ -3320,7 +3574,8 @@
           "intensity": "churn-threatening",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 116
         },
         {
           "note_id": "md_c422e6b3a0",
@@ -3337,7 +3592,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 129
         },
         {
           "note_id": "md_e644e8739f",
@@ -3354,7 +3610,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 235
         },
         {
           "note_id": "md_2cd40ef289",
@@ -3371,7 +3628,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 15
         },
         {
           "note_id": "md_eab1288bed",
@@ -3388,7 +3646,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 124
         },
         {
           "note_id": "md_d3b1afb0c9",
@@ -3405,7 +3664,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 4
         },
         {
           "note_id": "md_293762d357",
@@ -3422,7 +3682,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 241
         },
         {
           "note_id": "md_d34ed62ed2",
@@ -3439,7 +3700,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 51
         },
         {
           "note_id": "md_aad084b508",
@@ -3456,7 +3718,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 244
         },
         {
           "note_id": "md_f72a5c5158",
@@ -3473,7 +3736,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 47
         },
         {
           "note_id": "md_ceb866ea3b",
@@ -3492,7 +3756,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 410
         },
         {
           "note_id": "md_f407c027ba",
@@ -3509,7 +3774,8 @@
           "intensity": "churn-threatening",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 242
         },
         {
           "note_id": "md_8bca18f871",
@@ -3526,7 +3792,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 196
         },
         {
           "note_id": "md_dfced16dff",
@@ -3545,7 +3812,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 263
         },
         {
           "note_id": "md_bd6f5d73ab",
@@ -3564,7 +3832,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 360
         },
         {
           "note_id": "md_edd413c31e",
@@ -3581,7 +3850,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 217
         },
         {
           "note_id": "md_0fbc9c7b15",
@@ -3598,7 +3868,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 343
         },
         {
           "note_id": "md_3147634fc6",
@@ -3615,7 +3886,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 220
         },
         {
           "note_id": "md_3b1167dd0a",
@@ -3632,7 +3904,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 130
         },
         {
           "note_id": "md_63d4cdf644",
@@ -3651,7 +3924,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 432
         }
       ],
       "rank": 5,
@@ -3779,6 +4053,13 @@
         163,
         355
       ],
+      "company_accts": {
+        "355": "prospect",
+        "88": "paying_at_risk",
+        "163": "churned",
+        "142": "paying_at_risk",
+        "155": "churned"
+      },
       "evidence": [
         {
           "note_id": "md_b4487b78c3",
@@ -3795,7 +4076,8 @@
           "intensity": "churn-threatening",
           "source": "in-app",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 355
         },
         {
           "note_id": "md_7f1d879c28",
@@ -3812,7 +4094,8 @@
           "intensity": "churn-threatening",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 88
         },
         {
           "note_id": "md_51cfb89419",
@@ -3829,7 +4112,8 @@
           "intensity": "churn-threatening",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "churned"
+          "lifecycle": "churned",
+          "cid": 163
         },
         {
           "note_id": "md_618709699d",
@@ -3846,7 +4130,8 @@
           "intensity": "churn-threatening",
           "source": "in-app",
           "stage": "coach",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 142
         },
         {
           "note_id": "md_7fb0ea84de",
@@ -3863,7 +4148,8 @@
           "intensity": "churn-threatening",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "churned"
+          "lifecycle": "churned",
+          "cid": 155
         }
       ],
       "rank": 6,
@@ -4012,6 +4298,29 @@
         394,
         428
       ],
+      "company_accts": {
+        "115": "paying",
+        "66": "paying",
+        "149": "trial",
+        "378": "prospect",
+        "394": "prospect",
+        "35": "paying",
+        "294": "prospect",
+        "428": "prospect",
+        "81": "trial",
+        "145": "paying",
+        "106": "churned",
+        "315": "prospect",
+        "27": "unknown",
+        "320": "prospect",
+        "393": "prospect",
+        "165": "paying_at_risk",
+        "332": "prospect",
+        "140": "trial",
+        "118": "trial",
+        "375": "unknown",
+        "20": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_7fbc4b654a",
@@ -4028,7 +4337,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 332
         },
         {
           "note_id": "md_fbd4eef526",
@@ -4047,7 +4357,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 320
         },
         {
           "note_id": "md_56a3460f01",
@@ -4064,7 +4375,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 66
         },
         {
           "note_id": "md_8996737da7",
@@ -4083,7 +4395,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 378
         },
         {
           "note_id": "md_c829a1fb68",
@@ -4102,7 +4415,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 394
         },
         {
           "note_id": "md_7542d2a8c2",
@@ -4121,7 +4435,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 393
         },
         {
           "note_id": "md_0c7480a413",
@@ -4138,7 +4453,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 140
         },
         {
           "note_id": "md_0abf93a67b",
@@ -4155,7 +4471,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 149
         },
         {
           "note_id": "md_618dc9bda2",
@@ -4172,7 +4489,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 35
         },
         {
           "note_id": "md_7c90eae6f9",
@@ -4191,7 +4509,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 294
         },
         {
           "note_id": "md_a80599b690",
@@ -4210,7 +4529,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 428
         },
         {
           "note_id": "md_2d2dc62666",
@@ -4227,7 +4547,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 81
         },
         {
           "note_id": "md_f61005190b",
@@ -4244,7 +4565,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 118
         },
         {
           "note_id": "md_08dfa21709",
@@ -4261,7 +4583,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 165
         },
         {
           "note_id": "md_4b642ad426",
@@ -4280,7 +4603,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 428
         },
         {
           "note_id": "md_80f56c0483",
@@ -4297,7 +4621,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 145
         },
         {
           "note_id": "md_2a42de2f61",
@@ -4314,7 +4639,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 332
         },
         {
           "note_id": "md_74a16c673d",
@@ -4331,7 +4657,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "churned"
+          "lifecycle": "churned",
+          "cid": 106
         },
         {
           "note_id": "md_147d983bd1",
@@ -4350,7 +4677,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 315
         },
         {
           "note_id": "md_2675e90b0a",
@@ -4367,7 +4695,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 27
         },
         {
           "note_id": "md_fe553a1802",
@@ -4384,7 +4713,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 375
         },
         {
           "note_id": "md_393f208483",
@@ -4401,7 +4731,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 115
         },
         {
           "note_id": "md_907c5c577b",
@@ -4418,7 +4749,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 20
         }
       ],
       "rank": 7,
@@ -4566,6 +4898,26 @@
         457,
         460
       ],
+      "company_accts": {
+        "6": "trial",
+        "70": "trial",
+        "78": "trial",
+        "110": "trial",
+        "208": "trial",
+        "457": "prospect",
+        "251": "paying",
+        "23": "paying",
+        "39": "paying_at_risk",
+        "346": "prospect",
+        "308": "prospect",
+        "438": "prospect",
+        "460": "prospect",
+        "431": "prospect",
+        "350": "prospect",
+        "140": "trial",
+        "399": "unknown",
+        "240": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_0687d50bb9",
@@ -4582,7 +4934,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 346
         },
         {
           "note_id": "md_d40751a64e",
@@ -4599,7 +4952,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 6
         },
         {
           "note_id": "md_d26d464862",
@@ -4616,7 +4970,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 251
         },
         {
           "note_id": "md_cd35a1664d",
@@ -4633,7 +4988,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 308
         },
         {
           "note_id": "md_c93bc4f8d1",
@@ -4650,7 +5006,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 438
         },
         {
           "note_id": "md_65a70f683d",
@@ -4667,7 +5024,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 460
         },
         {
           "note_id": "md_308659635b",
@@ -4684,7 +5042,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 431
         },
         {
           "note_id": "md_0c7480a413",
@@ -4701,7 +5060,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 140
         },
         {
           "note_id": "md_49912d0311",
@@ -4718,7 +5078,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 23
         },
         {
           "note_id": "md_5848a98401",
@@ -4735,7 +5096,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 350
         },
         {
           "note_id": "md_cb8ada1380",
@@ -4752,7 +5114,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 399
         },
         {
           "note_id": "md_40e277a460",
@@ -4771,7 +5134,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 70
         },
         {
           "note_id": "md_0c1b0434ae",
@@ -4788,7 +5152,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 78
         },
         {
           "note_id": "md_bb7230d70d",
@@ -4805,7 +5170,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 39
         },
         {
           "note_id": "md_77b8464113",
@@ -4822,7 +5188,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 240
         },
         {
           "note_id": "md_75aaaced54",
@@ -4839,7 +5206,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 110
         },
         {
           "note_id": "md_f5068f8d04",
@@ -4856,7 +5224,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 208
         },
         {
           "note_id": "md_d5900efd55",
@@ -4875,7 +5244,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 457
         }
       ],
       "rank": 8,
@@ -5019,6 +5389,24 @@
         449,
         458
       ],
+      "company_accts": {
+        "179": "trial",
+        "68": "trial",
+        "119": "paying",
+        "165": "paying_at_risk",
+        "117": "paying",
+        "159": "paying_at_risk",
+        "458": "prospect",
+        "0": "paying",
+        "285": "prospect",
+        "90": "paying_at_risk",
+        "449": "prospect",
+        "316": "prospect",
+        "143": "paying",
+        "443": "prospect",
+        "166": "trial",
+        "30": "paying"
+      },
       "evidence": [
         {
           "note_id": "md_6068ef0f48",
@@ -5035,7 +5423,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 90
         },
         {
           "note_id": "md_efe592dfad",
@@ -5054,7 +5443,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 449
         },
         {
           "note_id": "md_225bf9dfdc",
@@ -5073,7 +5463,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 316
         },
         {
           "note_id": "md_5bca2846f6",
@@ -5090,7 +5481,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 166
         },
         {
           "note_id": "md_1482006e39",
@@ -5107,7 +5499,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 159
         },
         {
           "note_id": "md_9f88c23d7e",
@@ -5126,7 +5519,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 458
         },
         {
           "note_id": "md_0f047ccc27",
@@ -5143,7 +5537,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 143
         },
         {
           "note_id": "md_27fc83e77a",
@@ -5160,7 +5555,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 30
         },
         {
           "note_id": "md_920c1c55ae",
@@ -5177,7 +5573,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 119
         },
         {
           "note_id": "md_1396f79db2",
@@ -5194,7 +5591,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 443
         },
         {
           "note_id": "md_84aedd53b6",
@@ -5211,7 +5609,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 0
         },
         {
           "note_id": "md_7f5969bd7d",
@@ -5228,7 +5627,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 165
         },
         {
           "note_id": "md_f9027c8548",
@@ -5245,7 +5645,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 179
         },
         {
           "note_id": "md_f0ec0d5f8d",
@@ -5264,7 +5665,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 285
         },
         {
           "note_id": "md_56b129a59d",
@@ -5281,7 +5683,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 68
         },
         {
           "note_id": "md_4039cc7e1e",
@@ -5298,7 +5701,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 117
         }
       ],
       "rank": 9,
@@ -5436,6 +5840,21 @@
         371,
         440
       ],
+      "company_accts": {
+        "104": "paying",
+        "15": "trial",
+        "76": "paying",
+        "247": "trial",
+        "66": "paying",
+        "137": "trial",
+        "65": "paying",
+        "194": "paying",
+        "440": "prospect",
+        "175": "paying",
+        "211": "paying",
+        "31": "churned",
+        "371": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_2cd40ef289",
@@ -5452,7 +5871,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 15
         },
         {
           "note_id": "md_ab626642a8",
@@ -5469,7 +5889,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 76
         },
         {
           "note_id": "md_1a0ae7c6e7",
@@ -5486,7 +5907,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 247
         },
         {
           "note_id": "md_56a3460f01",
@@ -5503,7 +5925,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 66
         },
         {
           "note_id": "md_aa86e2edb6",
@@ -5520,7 +5943,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 137
         },
         {
           "note_id": "md_9e9f14d58f",
@@ -5537,7 +5961,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 65
         },
         {
           "note_id": "md_f0f690905b",
@@ -5554,7 +5979,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 194
         },
         {
           "note_id": "md_9facbf1014",
@@ -5573,7 +5999,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 440
         },
         {
           "note_id": "md_da91c6498c",
@@ -5590,7 +6017,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 371
         },
         {
           "note_id": "md_65479671b7",
@@ -5607,7 +6035,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 175
         },
         {
           "note_id": "md_e6f37af2f8",
@@ -5624,7 +6053,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 211
         },
         {
           "note_id": "md_090b92e022",
@@ -5641,7 +6071,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 76
         },
         {
           "note_id": "md_bc08e9c6df",
@@ -5658,7 +6089,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 104
         },
         {
           "note_id": "md_13a01017aa",
@@ -5675,7 +6107,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "churned"
+          "lifecycle": "churned",
+          "cid": 31
         }
       ],
       "rank": 10,
@@ -5822,6 +6255,27 @@
         418,
         461
       ],
+      "company_accts": {
+        "334": "prospect",
+        "418": "prospect",
+        "229": "trial",
+        "461": "prospect",
+        "33": "trial",
+        "128": "trial",
+        "135": "unknown",
+        "287": "prospect",
+        "385": "prospect",
+        "344": "prospect",
+        "278": "prospect",
+        "253": "paying",
+        "257": "prospect",
+        "397": "prospect",
+        "364": "prospect",
+        "399": "unknown",
+        "92": "trial",
+        "410": "prospect",
+        "227": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_61bac17045",
@@ -5838,7 +6292,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 287
         },
         {
           "note_id": "md_cce58c4d14",
@@ -5855,7 +6310,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 229
         },
         {
           "note_id": "md_df14d619b7",
@@ -5874,7 +6330,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 461
         },
         {
           "note_id": "md_61392e9428",
@@ -5891,7 +6348,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 278
         },
         {
           "note_id": "md_05c57e920e",
@@ -5908,7 +6366,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 253
         },
         {
           "note_id": "md_fb73e85bd7",
@@ -5925,7 +6384,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 33
         },
         {
           "note_id": "md_94e60020a1",
@@ -5942,7 +6402,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 128
         },
         {
           "note_id": "md_4b64e22140",
@@ -5961,7 +6422,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 287
         },
         {
           "note_id": "md_5e7cd8a7c3",
@@ -5978,7 +6440,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 385
         },
         {
           "note_id": "md_dd9b7a4fc3",
@@ -5995,7 +6458,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 344
         },
         {
           "note_id": "md_89c0b9df66",
@@ -6012,7 +6476,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 257
         },
         {
           "note_id": "md_de5dd1cc71",
@@ -6031,7 +6496,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 397
         },
         {
           "note_id": "md_3b8ae98a80",
@@ -6050,7 +6516,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 334
         },
         {
           "note_id": "md_db30a34d0b",
@@ -6067,7 +6534,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 418
         },
         {
           "note_id": "md_ac0f351802",
@@ -6084,7 +6552,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 135
         },
         {
           "note_id": "md_50f7ab0d36",
@@ -6101,7 +6570,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 364
         },
         {
           "note_id": "md_cb8ada1380",
@@ -6118,7 +6588,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 399
         },
         {
           "note_id": "md_ce760334db",
@@ -6135,7 +6606,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 92
         },
         {
           "note_id": "md_ceb866ea3b",
@@ -6154,7 +6626,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 410
         },
         {
           "note_id": "md_18d300bdc8",
@@ -6171,7 +6644,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 227
         }
       ],
       "rank": 11,
@@ -6313,6 +6787,25 @@
         427,
         447
       ],
+      "company_accts": {
+        "416": "prospect",
+        "315": "prospect",
+        "33": "paying",
+        "409": "prospect",
+        "447": "prospect",
+        "95": "paying",
+        "17": "paying",
+        "405": "prospect",
+        "160": "paying",
+        "108": "trial",
+        "299": "prospect",
+        "341": "prospect",
+        "2": "trial",
+        "357": "prospect",
+        "427": "prospect",
+        "327": "prospect",
+        "307": "unknown"
+      },
       "evidence": [
         {
           "note_id": "md_3d6b1c6422",
@@ -6329,7 +6822,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 2
         },
         {
           "note_id": "md_53178595f2",
@@ -6348,7 +6842,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 416
         },
         {
           "note_id": "md_b068d3396f",
@@ -6365,7 +6860,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "coach",
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 409
         },
         {
           "note_id": "md_fb9af470ee",
@@ -6382,7 +6878,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 95
         },
         {
           "note_id": "md_ed503b487e",
@@ -6399,7 +6896,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 108
         },
         {
           "note_id": "md_c85e9d8a6e",
@@ -6416,7 +6914,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 299
         },
         {
           "note_id": "md_a2b866ce7c",
@@ -6433,7 +6932,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 341
         },
         {
           "note_id": "md_6877397f0f",
@@ -6450,7 +6950,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 357
         },
         {
           "note_id": "md_d26cce1b90",
@@ -6467,7 +6968,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 427
         },
         {
           "note_id": "md_f585631629",
@@ -6484,7 +6986,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 33
         },
         {
           "note_id": "md_0c95289565",
@@ -6501,7 +7004,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_1452aed8f7",
@@ -6520,7 +7024,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 405
         },
         {
           "note_id": "md_a2e0cc9dec",
@@ -6537,7 +7042,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 327
         },
         {
           "note_id": "md_4d5249c284",
@@ -6554,7 +7060,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 160
         },
         {
           "note_id": "md_147d983bd1",
@@ -6573,7 +7080,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 315
         },
         {
           "note_id": "md_479966c2db",
@@ -6590,7 +7098,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 447
         },
         {
           "note_id": "md_533b5e03b8",
@@ -6607,7 +7116,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 307
         }
       ],
       "rank": 12,
@@ -6751,6 +7261,25 @@
         428,
         446
       ],
+      "company_accts": {
+        "428": "prospect",
+        "158": "trial",
+        "138": "paying_at_risk",
+        "165": "paying_at_risk",
+        "44": "trial",
+        "117": "paying",
+        "32": "trial",
+        "5": "trial",
+        "54": "trial",
+        "446": "prospect",
+        "389": "prospect",
+        "395": "prospect",
+        "413": "prospect",
+        "417": "prospect",
+        "223": "trial",
+        "364": "prospect",
+        "240": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_bd242c2c8d",
@@ -6767,7 +7296,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 446
         },
         {
           "note_id": "md_27bd0950b4",
@@ -6784,7 +7314,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 413
         },
         {
           "note_id": "md_cdb17a86f3",
@@ -6801,7 +7332,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 158
         },
         {
           "note_id": "md_78e48e45b0",
@@ -6818,7 +7350,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 138
         },
         {
           "note_id": "md_36ae400ed4",
@@ -6835,7 +7368,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 44
         },
         {
           "note_id": "md_024b36b11c",
@@ -6852,7 +7386,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 417
         },
         {
           "note_id": "md_ddd3902d6f",
@@ -6869,7 +7404,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 5
         },
         {
           "note_id": "md_31799c88c0",
@@ -6886,7 +7422,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 389
         },
         {
           "note_id": "md_18036e449f",
@@ -6903,7 +7440,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 223
         },
         {
           "note_id": "md_50f7ab0d36",
@@ -6920,7 +7458,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 364
         },
         {
           "note_id": "md_08dfa21709",
@@ -6937,7 +7476,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 165
         },
         {
           "note_id": "md_1cff215c94",
@@ -6954,7 +7494,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 395
         },
         {
           "note_id": "md_77b8464113",
@@ -6971,7 +7512,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 240
         },
         {
           "note_id": "md_ca8bf4c6bc",
@@ -6990,7 +7532,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 428
         },
         {
           "note_id": "md_3d4d4ea29b",
@@ -7007,7 +7550,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 54
         },
         {
           "note_id": "md_4039cc7e1e",
@@ -7024,7 +7568,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 117
         },
         {
           "note_id": "md_932a3c2d35",
@@ -7041,7 +7586,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 32
         }
       ],
       "rank": 13,
@@ -7180,6 +7726,21 @@
         426,
         472
       ],
+      "company_accts": {
+        "100": "trial",
+        "3": "paying",
+        "115": "paying",
+        "426": "prospect",
+        "250": "paying",
+        "273": "prospect",
+        "119": "paying",
+        "61": "trial",
+        "132": "trial",
+        "472": "prospect",
+        "27": "unknown",
+        "288": "prospect",
+        "402": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_a2bb84ce5d",
@@ -7198,7 +7759,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 426
         },
         {
           "note_id": "md_1025ca5dbc",
@@ -7215,7 +7777,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 402
         },
         {
           "note_id": "md_e5822a1fa9",
@@ -7232,7 +7795,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 100
         },
         {
           "note_id": "md_717481cc7f",
@@ -7249,7 +7813,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 250
         },
         {
           "note_id": "md_e6234db635",
@@ -7268,7 +7833,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 273
         },
         {
           "note_id": "md_920c1c55ae",
@@ -7285,7 +7851,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 119
         },
         {
           "note_id": "md_1fcf7c2209",
@@ -7304,7 +7871,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 61
         },
         {
           "note_id": "md_2cae1d81db",
@@ -7321,7 +7889,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 132
         },
         {
           "note_id": "md_9c4395e1e9",
@@ -7340,7 +7909,8 @@
           "intensity": "strong",
           "source": "manual",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 472
         },
         {
           "note_id": "md_aaa22f66e7",
@@ -7359,7 +7929,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": null
+          "lifecycle": null,
+          "cid": 27
         },
         {
           "note_id": "md_66dc90e459",
@@ -7378,7 +7949,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 288
         },
         {
           "note_id": "md_6e5bcb9791",
@@ -7397,7 +7969,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 3
         },
         {
           "note_id": "md_393f208483",
@@ -7414,7 +7987,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 115
         }
       ],
       "rank": 14,
@@ -7554,6 +8128,24 @@
         418,
         454
       ],
+      "company_accts": {
+        "400": "prospect",
+        "35": "paying",
+        "32": "trial",
+        "5": "trial",
+        "40": "trial",
+        "322": "prospect",
+        "28": "trial",
+        "46": "trial",
+        "17": "paying",
+        "50": "trial",
+        "454": "prospect",
+        "361": "prospect",
+        "418": "prospect",
+        "305": "prospect",
+        "396": "prospect",
+        "309": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_5315452e94",
@@ -7570,7 +8162,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 361
         },
         {
           "note_id": "md_69be498b18",
@@ -7587,7 +8180,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 309
         },
         {
           "note_id": "md_9cc4114d0f",
@@ -7606,7 +8200,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 400
         },
         {
           "note_id": "md_989f0e0f4a",
@@ -7625,7 +8220,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 454
         },
         {
           "note_id": "md_618dc9bda2",
@@ -7642,7 +8238,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 35
         },
         {
           "note_id": "md_ddd3902d6f",
@@ -7659,7 +8256,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 5
         },
         {
           "note_id": "md_13de38753e",
@@ -7676,7 +8274,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 40
         },
         {
           "note_id": "md_95fdcef90d",
@@ -7695,7 +8294,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 322
         },
         {
           "note_id": "md_db30a34d0b",
@@ -7712,7 +8312,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 418
         },
         {
           "note_id": "md_3803cf2328",
@@ -7729,7 +8330,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 305
         },
         {
           "note_id": "md_0a5d5f4022",
@@ -7746,7 +8348,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 396
         },
         {
           "note_id": "md_6f1bb4e95b",
@@ -7763,7 +8366,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 28
         },
         {
           "note_id": "md_932a3c2d35",
@@ -7780,7 +8384,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 32
         },
         {
           "note_id": "md_d243df8817",
@@ -7797,7 +8402,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 46
         },
         {
           "note_id": "md_db0b4f66f3",
@@ -7814,7 +8420,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_9d2a27f3ed",
@@ -7831,7 +8438,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 50
         }
       ],
       "rank": 15,
@@ -7974,6 +8582,24 @@
         451,
         462
       ],
+      "company_accts": {
+        "203": "paying",
+        "64": "trial",
+        "320": "prospect",
+        "359": "prospect",
+        "6": "trial",
+        "39": "paying_at_risk",
+        "264": "prospect",
+        "387": "prospect",
+        "153": "trial",
+        "42": "trial",
+        "107": "trial",
+        "462": "prospect",
+        "382": "prospect",
+        "451": "prospect",
+        "339": "prospect",
+        "140": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_7ee714f21a",
@@ -7990,7 +8616,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 462
         },
         {
           "note_id": "md_fbd4eef526",
@@ -8009,7 +8636,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 320
         },
         {
           "note_id": "md_d40751a64e",
@@ -8026,7 +8654,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 6
         },
         {
           "note_id": "md_3e5b84920b",
@@ -8045,7 +8674,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 387
         },
         {
           "note_id": "md_f45459edec",
@@ -8062,7 +8692,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 382
         },
         {
           "note_id": "md_ced5887777",
@@ -8079,7 +8710,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 203
         },
         {
           "note_id": "md_a2a5a64a59",
@@ -8096,7 +8728,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 153
         },
         {
           "note_id": "md_f44afa7296",
@@ -8113,7 +8746,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 42
         },
         {
           "note_id": "md_17a7d4f879",
@@ -8130,7 +8764,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 451
         },
         {
           "note_id": "md_0c7480a413",
@@ -8147,7 +8782,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 140
         },
         {
           "note_id": "md_08c621e696",
@@ -8164,7 +8800,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 339
         },
         {
           "note_id": "md_54ff2d8fbb",
@@ -8181,7 +8818,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 64
         },
         {
           "note_id": "md_39c0ff0c87",
@@ -8198,7 +8836,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 264
         },
         {
           "note_id": "md_0e3a80ed7a",
@@ -8217,7 +8856,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 107
         },
         {
           "note_id": "md_b2c2459bb3",
@@ -8236,7 +8876,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 359
         },
         {
           "note_id": "md_bb7230d70d",
@@ -8253,7 +8894,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 39
         }
       ],
       "rank": 16,
@@ -8395,6 +9037,22 @@
         447,
         456
       ],
+      "company_accts": {
+        "135": "unknown",
+        "21": "paying",
+        "29": "trial",
+        "456": "prospect",
+        "215": "paying_at_risk",
+        "187": "trial",
+        "77": "trial",
+        "49": "paying",
+        "228": "trial",
+        "379": "prospect",
+        "319": "prospect",
+        "377": "prospect",
+        "447": "prospect",
+        "182": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_dd4e96eee7",
@@ -8411,7 +9069,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 215
         },
         {
           "note_id": "md_c639378b3e",
@@ -8428,7 +9087,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 187
         },
         {
           "note_id": "md_b45bc1fec0",
@@ -8445,7 +9105,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 49
         },
         {
           "note_id": "md_2231d7776c",
@@ -8462,7 +9123,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 319
         },
         {
           "note_id": "md_ac0f351802",
@@ -8479,7 +9141,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 135
         },
         {
           "note_id": "md_9b58cad62d",
@@ -8496,7 +9159,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 29
         },
         {
           "note_id": "md_8332b9d96f",
@@ -8515,7 +9179,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 456
         },
         {
           "note_id": "md_0887914bd0",
@@ -8532,7 +9197,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 377
         },
         {
           "note_id": "md_22105008a6",
@@ -8549,7 +9215,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 182
         },
         {
           "note_id": "md_bf6d85bed7",
@@ -8566,7 +9233,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 228
         },
         {
           "note_id": "md_f182f0daa0",
@@ -8585,7 +9253,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 379
         },
         {
           "note_id": "md_1f092e66e8",
@@ -8602,7 +9271,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 21
         },
         {
           "note_id": "md_f39bba12bf",
@@ -8619,7 +9289,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 77
         },
         {
           "note_id": "md_479966c2db",
@@ -8636,7 +9307,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 447
         }
       ],
       "rank": 17,
@@ -8773,6 +9445,19 @@
         374,
         390
       ],
+      "company_accts": {
+        "390": "prospect",
+        "301": "prospect",
+        "25": "trial",
+        "374": "prospect",
+        "295": "prospect",
+        "169": "paying",
+        "7": "trial",
+        "225": "paying",
+        "37": "paying",
+        "82": "paying",
+        "99": "paying"
+      },
       "evidence": [
         {
           "note_id": "md_0eea140ab9",
@@ -8789,7 +9474,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 99
         },
         {
           "note_id": "md_e3258099b6",
@@ -8806,7 +9492,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 169
         },
         {
           "note_id": "md_c4c1da003b",
@@ -8825,7 +9512,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 390
         },
         {
           "note_id": "md_09caf5d510",
@@ -8844,7 +9532,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 301
         },
         {
           "note_id": "md_dac881512e",
@@ -8865,7 +9554,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 374
         },
         {
           "note_id": "md_1fc39f29bf",
@@ -8882,7 +9572,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 7
         },
         {
           "note_id": "md_cfe598a98b",
@@ -8899,7 +9590,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 301
         },
         {
           "note_id": "md_890b8bc0ac",
@@ -8916,7 +9608,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 225
         },
         {
           "note_id": "md_873af308de",
@@ -8933,7 +9626,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 37
         },
         {
           "note_id": "md_15b4f0040e",
@@ -8954,7 +9648,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 295
         },
         {
           "note_id": "md_8040a4f5f2",
@@ -8971,7 +9666,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 25
         },
         {
           "note_id": "md_17d59e2966",
@@ -8988,7 +9684,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 82
         }
       ],
       "rank": 18,
@@ -9128,6 +9825,20 @@
         291,
         426
       ],
+      "company_accts": {
+        "151": "trial",
+        "426": "prospect",
+        "291": "prospect",
+        "32": "trial",
+        "28": "trial",
+        "243": "trial",
+        "101": "trial",
+        "213": "unknown",
+        "79": "trial",
+        "144": "paying",
+        "31": "churned",
+        "286": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_a2bb84ce5d",
@@ -9146,7 +9857,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 426
         },
         {
           "note_id": "md_b214dd835e",
@@ -9163,7 +9875,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 243
         },
         {
           "note_id": "md_6e51c510bf",
@@ -9180,7 +9893,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 79
         },
         {
           "note_id": "md_8d4c07304d",
@@ -9199,7 +9913,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 291
         },
         {
           "note_id": "md_21ed1f68f1",
@@ -9216,7 +9931,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 101
         },
         {
           "note_id": "md_85277df4af",
@@ -9233,7 +9949,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 144
         },
         {
           "note_id": "md_45a7c10eff",
@@ -9252,7 +9969,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 151
         },
         {
           "note_id": "md_6f1bb4e95b",
@@ -9269,7 +9987,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 28
         },
         {
           "note_id": "md_acdf23df0b",
@@ -9286,7 +10005,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 286
         },
         {
           "note_id": "md_932a3c2d35",
@@ -9303,7 +10023,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 32
         },
         {
           "note_id": "md_761badf8b6",
@@ -9320,7 +10041,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 213
         },
         {
           "note_id": "md_0709753e7c",
@@ -9337,7 +10059,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "coach",
-          "lifecycle": "churned"
+          "lifecycle": "churned",
+          "cid": 31
         }
       ],
       "rank": 19,
@@ -9477,6 +10200,21 @@
         395,
         469
       ],
+      "company_accts": {
+        "86": "paying",
+        "469": "prospect",
+        "395": "prospect",
+        "171": "paying",
+        "69": "paying_at_risk",
+        "353": "prospect",
+        "120": "trial",
+        "289": "prospect",
+        "105": "trial",
+        "147": "paying_at_risk",
+        "388": "prospect",
+        "349": "prospect",
+        "179": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_ca05898689",
@@ -9493,7 +10231,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 86
         },
         {
           "note_id": "md_347dad1371",
@@ -9512,7 +10251,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 353
         },
         {
           "note_id": "md_5dd2c87a0e",
@@ -9529,7 +10269,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 120
         },
         {
           "note_id": "md_9bf6d362ca",
@@ -9548,7 +10289,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 289
         },
         {
           "note_id": "md_ec67d6084f",
@@ -9567,7 +10309,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 469
         },
         {
           "note_id": "md_319f7128f0",
@@ -9584,7 +10327,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 395
         },
         {
           "note_id": "md_57f4cd8eaf",
@@ -9601,7 +10345,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 171
         },
         {
           "note_id": "md_1d841ca476",
@@ -9618,7 +10363,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 105
         },
         {
           "note_id": "md_7071b0710a",
@@ -9635,7 +10381,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 147
         },
         {
           "note_id": "md_353770d80a",
@@ -9652,7 +10399,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 388
         },
         {
           "note_id": "md_457f6452ef",
@@ -9669,7 +10417,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 179
         },
         {
           "note_id": "md_1cff215c94",
@@ -9686,7 +10435,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 395
         },
         {
           "note_id": "md_f8b353caa3",
@@ -9703,7 +10453,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 349
         },
         {
           "note_id": "md_3dd7e8cee1",
@@ -9720,7 +10471,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 69
         }
       ],
       "rank": 20,
@@ -9858,6 +10610,20 @@
         374,
         472
       ],
+      "company_accts": {
+        "18": "trial",
+        "472": "prospect",
+        "160": "paying",
+        "316": "prospect",
+        "120": "trial",
+        "374": "prospect",
+        "164": "trial",
+        "56": "trial",
+        "98": "trial",
+        "249": "unknown",
+        "323": "prospect",
+        "329": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_5dd2c87a0e",
@@ -9874,7 +10640,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 120
         },
         {
           "note_id": "md_dac881512e",
@@ -9895,7 +10662,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 374
         },
         {
           "note_id": "md_225bf9dfdc",
@@ -9914,7 +10682,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 316
         },
         {
           "note_id": "md_96b0abe538",
@@ -9931,7 +10700,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 164
         },
         {
           "note_id": "md_5bd32f10e9",
@@ -9950,7 +10720,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 56
         },
         {
           "note_id": "md_66e11a3afc",
@@ -9967,7 +10738,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 323
         },
         {
           "note_id": "md_4d5249c284",
@@ -9984,7 +10756,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 160
         },
         {
           "note_id": "md_2db7e4a963",
@@ -10001,7 +10774,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": null
+          "lifecycle": null,
+          "cid": 249
         },
         {
           "note_id": "md_9c4395e1e9",
@@ -10020,7 +10794,8 @@
           "intensity": "strong",
           "source": "manual",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 472
         },
         {
           "note_id": "md_c0af2ba110",
@@ -10037,7 +10812,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 18
         },
         {
           "note_id": "md_a85a6241d0",
@@ -10054,7 +10830,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 98
         },
         {
           "note_id": "md_78442379f2",
@@ -10071,7 +10848,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 329
         }
       ],
       "rank": 21,
@@ -10204,6 +10982,18 @@
         428,
         469
       ],
+      "company_accts": {
+        "268": "prospect",
+        "17": "paying",
+        "86": "paying",
+        "259": "prospect",
+        "80": "paying",
+        "204": "paying",
+        "469": "prospect",
+        "74": "paying_at_risk",
+        "150": "paying",
+        "428": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_ca05898689",
@@ -10220,7 +11010,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 86
         },
         {
           "note_id": "md_4649282a48",
@@ -10239,7 +11030,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 259
         },
         {
           "note_id": "md_f3e3200c40",
@@ -10256,7 +11048,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 80
         },
         {
           "note_id": "md_f247eece1a",
@@ -10273,7 +11066,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_3f673c80aa",
@@ -10290,7 +11084,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 204
         },
         {
           "note_id": "md_ec67d6084f",
@@ -10309,7 +11104,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 469
         },
         {
           "note_id": "md_bd6cd503fc",
@@ -10326,7 +11122,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 74
         },
         {
           "note_id": "md_c3d49adb2b",
@@ -10343,7 +11140,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 268
         },
         {
           "note_id": "md_186f3e59c4",
@@ -10360,7 +11158,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 150
         },
         {
           "note_id": "md_ca8bf4c6bc",
@@ -10379,7 +11178,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 428
         }
       ],
       "rank": 22,
@@ -10515,6 +11315,20 @@
         433,
         464
       ],
+      "company_accts": {
+        "220": "trial",
+        "198": "trial",
+        "433": "prospect",
+        "125": "trial",
+        "276": "prospect",
+        "146": "trial",
+        "367": "prospect",
+        "359": "prospect",
+        "84": "trial",
+        "281": "prospect",
+        "464": "prospect",
+        "321": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_4bf4827bfb",
@@ -10531,7 +11345,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 198
         },
         {
           "note_id": "md_c048efc4b1",
@@ -10550,7 +11365,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 433
         },
         {
           "note_id": "md_291bb3db1c",
@@ -10567,7 +11383,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 281
         },
         {
           "note_id": "md_d2c4acf6c4",
@@ -10584,7 +11401,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 125
         },
         {
           "note_id": "md_68a7a1c084",
@@ -10603,7 +11421,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 276
         },
         {
           "note_id": "md_b0ca0c0db5",
@@ -10622,7 +11441,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 146
         },
         {
           "note_id": "md_d01b6d25f8",
@@ -10641,7 +11461,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 367
         },
         {
           "note_id": "md_b2c2459bb3",
@@ -10660,7 +11481,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 359
         },
         {
           "note_id": "md_3147634fc6",
@@ -10677,7 +11499,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 220
         },
         {
           "note_id": "md_c5b3cf8243",
@@ -10694,7 +11517,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 84
         },
         {
           "note_id": "md_984b177d9f",
@@ -10711,7 +11535,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 464
         },
         {
           "note_id": "md_5552cff3d5",
@@ -10728,7 +11553,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 321
         }
       ],
       "rank": 23,
@@ -10861,6 +11687,19 @@
         379,
         417
       ],
+      "company_accts": {
+        "379": "prospect",
+        "125": "trial",
+        "167": "prospect",
+        "133": "trial",
+        "226": "trial",
+        "25": "trial",
+        "258": "prospect",
+        "372": "prospect",
+        "63": "paying",
+        "166": "trial",
+        "417": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_fc9ca04c5c",
@@ -10877,7 +11716,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 372
         },
         {
           "note_id": "md_82047129de",
@@ -10894,7 +11734,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 63
         },
         {
           "note_id": "md_2530a32bfa",
@@ -10911,7 +11752,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 125
         },
         {
           "note_id": "md_5260b9f480",
@@ -10928,7 +11770,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 226
         },
         {
           "note_id": "md_5bca2846f6",
@@ -10945,7 +11788,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 166
         },
         {
           "note_id": "md_beda21b60b",
@@ -10962,7 +11806,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 167
         },
         {
           "note_id": "md_024b36b11c",
@@ -10979,7 +11824,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 417
         },
         {
           "note_id": "md_8040a4f5f2",
@@ -10996,7 +11842,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 25
         },
         {
           "note_id": "md_73f51f2add",
@@ -11013,7 +11860,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 258
         },
         {
           "note_id": "md_f182f0daa0",
@@ -11032,7 +11880,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 379
         },
         {
           "note_id": "md_15b7531316",
@@ -11049,7 +11898,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 133
         }
       ],
       "rank": 24,
@@ -11184,6 +12034,19 @@
         348,
         411
       ],
+      "company_accts": {
+        "11": "trial",
+        "162": "trial",
+        "230": "trial",
+        "40": "trial",
+        "251": "paying",
+        "411": "prospect",
+        "17": "paying",
+        "183": "paying",
+        "256": "prospect",
+        "148": "trial",
+        "348": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_d26d464862",
@@ -11200,7 +12063,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 251
         },
         {
           "note_id": "md_bcd53453ab",
@@ -11217,7 +12081,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 183
         },
         {
           "note_id": "md_4b817b2ac7",
@@ -11236,7 +12101,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 256
         },
         {
           "note_id": "md_ef5ae4b86a",
@@ -11253,7 +12119,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 411
         },
         {
           "note_id": "md_0c95289565",
@@ -11270,7 +12137,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_afaf7f860a",
@@ -11287,7 +12155,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 148
         },
         {
           "note_id": "md_0b325b9332",
@@ -11304,7 +12173,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 230
         },
         {
           "note_id": "md_13de38753e",
@@ -11321,7 +12191,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 40
         },
         {
           "note_id": "md_a55179c04b",
@@ -11338,7 +12209,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 11
         },
         {
           "note_id": "md_8f1a670c57",
@@ -11355,7 +12227,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 162
         },
         {
           "note_id": "md_fbe15d4baf",
@@ -11374,7 +12247,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 348
         }
       ],
       "rank": 25,
@@ -11508,6 +12382,19 @@
         434,
         468
       ],
+      "company_accts": {
+        "67": "trial",
+        "141": "trial",
+        "383": "prospect",
+        "36": "trial",
+        "55": "trial",
+        "434": "prospect",
+        "468": "prospect",
+        "293": "prospect",
+        "391": "prospect",
+        "306": "prospect",
+        "327": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_722aef5458",
@@ -11524,7 +12411,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 434
         },
         {
           "note_id": "md_c57b73af4f",
@@ -11541,7 +12429,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 468
         },
         {
           "note_id": "md_12e8f2dc25",
@@ -11558,7 +12447,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "coach",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 67
         },
         {
           "note_id": "md_0d2d5dcbf6",
@@ -11575,7 +12465,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "coach",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 141
         },
         {
           "note_id": "md_9275d115e4",
@@ -11594,7 +12485,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 383
         },
         {
           "note_id": "md_6dd5fe98d1",
@@ -11611,7 +12503,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 293
         },
         {
           "note_id": "md_767baa1dc9",
@@ -11628,7 +12521,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 391
         },
         {
           "note_id": "md_e00517de3d",
@@ -11645,7 +12539,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 306
         },
         {
           "note_id": "md_a2e0cc9dec",
@@ -11662,7 +12557,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 327
         },
         {
           "note_id": "md_44514ab2ee",
@@ -11681,7 +12577,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 36
         },
         {
           "note_id": "md_bbae0582a7",
@@ -11698,7 +12595,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "coach",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 55
         }
       ],
       "rank": 26,
@@ -11833,6 +12731,18 @@
         366,
         439
       ],
+      "company_accts": {
+        "175": "paying",
+        "58": "trial",
+        "322": "prospect",
+        "72": "paying",
+        "14": "trial",
+        "200": "paying_at_risk",
+        "366": "prospect",
+        "197": "trial",
+        "255": "prospect",
+        "439": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_cfc271e217",
@@ -11849,7 +12759,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 255
         },
         {
           "note_id": "md_fe5865bef2",
@@ -11866,7 +12777,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 72
         },
         {
           "note_id": "md_a596aafbe6",
@@ -11883,7 +12795,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 200
         },
         {
           "note_id": "md_34499d53d8",
@@ -11902,7 +12815,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 366
         },
         {
           "note_id": "md_54a0b9abb0",
@@ -11919,7 +12833,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 439
         },
         {
           "note_id": "md_95fdcef90d",
@@ -11938,7 +12853,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 322
         },
         {
           "note_id": "md_5ee2a784e7",
@@ -11957,7 +12873,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 14
         },
         {
           "note_id": "md_65479671b7",
@@ -11974,7 +12891,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 175
         },
         {
           "note_id": "md_4e3eed5366",
@@ -11991,7 +12909,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 197
         },
         {
           "note_id": "md_36b3001b84",
@@ -12008,7 +12927,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 58
         }
       ],
       "rank": 27,
@@ -12143,6 +13063,19 @@
         441,
         472
       ],
+      "company_accts": {
+        "32": "trial",
+        "54": "trial",
+        "101": "trial",
+        "110": "trial",
+        "362": "prospect",
+        "262": "prospect",
+        "9": "trial",
+        "19": "trial",
+        "123": "trial",
+        "441": "prospect",
+        "472": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_1b721cecbe",
@@ -12159,7 +13092,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 441
         },
         {
           "note_id": "md_84c001c0b4",
@@ -12176,7 +13110,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 9
         },
         {
           "note_id": "md_21ed1f68f1",
@@ -12193,7 +13128,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 101
         },
         {
           "note_id": "md_21ab791b33",
@@ -12210,7 +13146,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 362
         },
         {
           "note_id": "md_ee5ea169d5",
@@ -12227,7 +13164,8 @@
           "intensity": "strong",
           "source": "manual",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 472
         },
         {
           "note_id": "md_d3a72a7fcb",
@@ -12244,7 +13182,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 19
         },
         {
           "note_id": "md_8d33b36c2e",
@@ -12261,7 +13200,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 123
         },
         {
           "note_id": "md_3d4d4ea29b",
@@ -12278,7 +13218,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 54
         },
         {
           "note_id": "md_75aaaced54",
@@ -12295,7 +13236,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 110
         },
         {
           "note_id": "md_632be4e25c",
@@ -12312,7 +13254,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 262
         },
         {
           "note_id": "md_932a3c2d35",
@@ -12329,7 +13272,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 32
         }
       ],
       "rank": 28,
@@ -12456,6 +13400,15 @@
         209,
         237
       ],
+      "company_accts": {
+        "209": "trial",
+        "90": "paying_at_risk",
+        "237": "trial",
+        "59": "paying",
+        "13": "paying",
+        "190": "paying",
+        "53": "paying"
+      },
       "evidence": [
         {
           "note_id": "md_4106055617",
@@ -12472,7 +13425,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 237
         },
         {
           "note_id": "md_6f8daf9e82",
@@ -12489,7 +13443,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 59
         },
         {
           "note_id": "md_3acd8806cb",
@@ -12506,7 +13461,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 13
         },
         {
           "note_id": "md_5b596b09f0",
@@ -12523,7 +13479,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 209
         },
         {
           "note_id": "md_6068ef0f48",
@@ -12540,7 +13497,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 90
         },
         {
           "note_id": "md_4d150c3e6a",
@@ -12557,7 +13515,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 190
         },
         {
           "note_id": "md_43d36f4707",
@@ -12574,7 +13533,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 53
         }
       ],
       "rank": 29,
@@ -12712,6 +13672,19 @@
         436,
         443
       ],
+      "company_accts": {
+        "443": "prospect",
+        "60": "trial",
+        "48": "trial",
+        "180": "trial",
+        "191": "trial",
+        "435": "prospect",
+        "436": "prospect",
+        "424": "prospect",
+        "17": "paying",
+        "189": "trial",
+        "302": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_861dd60084",
@@ -12728,7 +13701,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 60
         },
         {
           "note_id": "md_a66d1d01b0",
@@ -12745,7 +13719,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 435
         },
         {
           "note_id": "md_72a8aa9a45",
@@ -12762,7 +13737,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 436
         },
         {
           "note_id": "md_8f713e7809",
@@ -12779,7 +13755,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "coach",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 180
         },
         {
           "note_id": "md_7b6774368e",
@@ -12796,7 +13773,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 191
         },
         {
           "note_id": "md_4663b0f4df",
@@ -12815,7 +13793,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 424
         },
         {
           "note_id": "md_201d4af7a2",
@@ -12832,7 +13811,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_20e118b713",
@@ -12849,7 +13829,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 189
         },
         {
           "note_id": "md_1396f79db2",
@@ -12866,7 +13847,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 443
         },
         {
           "note_id": "md_f4a2cbea05",
@@ -12885,7 +13867,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 302
         },
         {
           "note_id": "md_cd318ddb8c",
@@ -12902,7 +13885,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 48
         }
       ],
       "rank": 30,
@@ -13036,6 +14020,18 @@
         173,
         201
       ],
+      "company_accts": {
+        "151": "trial",
+        "97": "trial",
+        "4": "trial",
+        "130": "paying",
+        "12": "trial",
+        "154": "paying",
+        "67": "trial",
+        "173": "trial",
+        "201": "trial",
+        "92": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_1f3a6b2ec7",
@@ -13052,7 +14048,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 12
         },
         {
           "note_id": "md_bde42b4591",
@@ -13071,7 +14068,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 154
         },
         {
           "note_id": "md_12e8f2dc25",
@@ -13088,7 +14086,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "coach",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 67
         },
         {
           "note_id": "md_d3b1afb0c9",
@@ -13105,7 +14104,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 4
         },
         {
           "note_id": "md_ce760334db",
@@ -13122,7 +14122,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 92
         },
         {
           "note_id": "md_45a7c10eff",
@@ -13141,7 +14142,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 151
         },
         {
           "note_id": "md_4faad32a8c",
@@ -13158,7 +14160,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 173
         },
         {
           "note_id": "md_7387d1abf7",
@@ -13175,7 +14178,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 97
         },
         {
           "note_id": "md_cfb200ea6a",
@@ -13192,7 +14196,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 201
         },
         {
           "note_id": "md_3b1167dd0a",
@@ -13209,7 +14214,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 130
         }
       ],
       "rank": 31,
@@ -13347,6 +14353,18 @@
         203,
         307
       ],
+      "company_accts": {
+        "203": "paying",
+        "158": "trial",
+        "57": "trial",
+        "64": "trial",
+        "17": "paying",
+        "114": "trial",
+        "58": "trial",
+        "89": "trial",
+        "93": "trial",
+        "307": "unknown"
+      },
       "evidence": [
         {
           "note_id": "md_ced5887777",
@@ -13363,7 +14381,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 203
         },
         {
           "note_id": "md_cdb17a86f3",
@@ -13380,7 +14399,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 158
         },
         {
           "note_id": "md_884f5f4c50",
@@ -13397,7 +14417,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 57
         },
         {
           "note_id": "md_54ff2d8fbb",
@@ -13414,7 +14435,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 64
         },
         {
           "note_id": "md_32f90beb10",
@@ -13433,7 +14455,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_25981c9517",
@@ -13450,7 +14473,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 114
         },
         {
           "note_id": "md_f62e16cbfc",
@@ -13467,7 +14491,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 93
         },
         {
           "note_id": "md_36b3001b84",
@@ -13484,7 +14509,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 58
         },
         {
           "note_id": "md_92f8720787",
@@ -13501,7 +14527,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 89
         },
         {
           "note_id": "md_533b5e03b8",
@@ -13518,7 +14545,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 307
         }
       ],
       "rank": 32,
@@ -13650,6 +14678,16 @@
         362,
         392
       ],
+      "company_accts": {
+        "259": "prospect",
+        "150": "paying",
+        "233": "paying",
+        "21": "paying",
+        "392": "prospect",
+        "274": "prospect",
+        "362": "prospect",
+        "264": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_14a6b60d23",
@@ -13666,7 +14704,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 392
         },
         {
           "note_id": "md_4649282a48",
@@ -13685,7 +14724,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 259
         },
         {
           "note_id": "md_4f34e2dea2",
@@ -13702,7 +14742,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 233
         },
         {
           "note_id": "md_7d8eef5b0d",
@@ -13719,7 +14760,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 274
         },
         {
           "note_id": "md_21ab791b33",
@@ -13736,7 +14778,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 362
         },
         {
           "note_id": "md_39c0ff0c87",
@@ -13753,7 +14796,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 264
         },
         {
           "note_id": "md_186f3e59c4",
@@ -13770,7 +14814,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 150
         },
         {
           "note_id": "md_1f092e66e8",
@@ -13787,7 +14832,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 21
         }
       ],
       "rank": 33,
@@ -13915,6 +14961,14 @@
         209,
         409
       ],
+      "company_accts": {
+        "209": "trial",
+        "409": "prospect",
+        "177": "paying",
+        "112": "paying",
+        "186": "paying",
+        "102": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_b068d3396f",
@@ -13931,7 +14985,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "coach",
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 409
         },
         {
           "note_id": "md_5b596b09f0",
@@ -13948,7 +15003,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 209
         },
         {
           "note_id": "md_7abd420e4e",
@@ -13965,7 +15021,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 177
         },
         {
           "note_id": "md_50289acf11",
@@ -13982,7 +15039,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 112
         },
         {
           "note_id": "md_addffb8c3e",
@@ -13999,7 +15057,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 186
         },
         {
           "note_id": "md_42cdc395cc",
@@ -14016,7 +15075,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 102
         }
       ],
       "rank": 34,
@@ -14153,6 +15213,18 @@
         258,
         416
       ],
+      "company_accts": {
+        "416": "prospect",
+        "8": "trial",
+        "201": "trial",
+        "54": "trial",
+        "17": "paying",
+        "213": "unknown",
+        "23": "paying",
+        "258": "prospect",
+        "252": "trial",
+        "246": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_53178595f2",
@@ -14171,7 +15243,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 416
         },
         {
           "note_id": "md_21474558c5",
@@ -14188,7 +15261,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 246
         },
         {
           "note_id": "md_4fabfdf7ab",
@@ -14205,7 +15279,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 8
         },
         {
           "note_id": "md_49912d0311",
@@ -14222,7 +15297,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 23
         },
         {
           "note_id": "md_ef72238151",
@@ -14239,7 +15315,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 252
         },
         {
           "note_id": "md_73f51f2add",
@@ -14256,7 +15333,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 258
         },
         {
           "note_id": "md_3d4d4ea29b",
@@ -14273,7 +15351,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 54
         },
         {
           "note_id": "md_cfb200ea6a",
@@ -14290,7 +15369,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 201
         },
         {
           "note_id": "md_db0b4f66f3",
@@ -14307,7 +15387,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_761badf8b6",
@@ -14324,7 +15405,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "unknown"
+          "lifecycle": "unknown",
+          "cid": 213
         }
       ],
       "rank": 35,
@@ -14460,6 +15542,17 @@
         415,
         456
       ],
+      "company_accts": {
+        "33": "paying",
+        "29": "trial",
+        "456": "prospect",
+        "409": "prospect",
+        "390": "prospect",
+        "215": "paying_at_risk",
+        "415": "prospect",
+        "324": "prospect",
+        "92": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_b068d3396f",
@@ -14476,7 +15569,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "coach",
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 409
         },
         {
           "note_id": "md_c4c1da003b",
@@ -14495,7 +15589,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 390
         },
         {
           "note_id": "md_dd4e96eee7",
@@ -14512,7 +15607,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 215
         },
         {
           "note_id": "md_06865e2b4a",
@@ -14529,7 +15625,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 415
         },
         {
           "note_id": "md_f585631629",
@@ -14546,7 +15643,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 33
         },
         {
           "note_id": "md_2c3dd4dbea",
@@ -14563,7 +15661,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 324
         },
         {
           "note_id": "md_9b58cad62d",
@@ -14580,7 +15679,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 29
         },
         {
           "note_id": "md_8332b9d96f",
@@ -14599,7 +15699,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 456
         },
         {
           "note_id": "md_ce760334db",
@@ -14616,7 +15717,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 92
         }
       ],
       "rank": 36,
@@ -14752,6 +15854,16 @@
         404,
         445
       ],
+      "company_accts": {
+        "402": "prospect",
+        "200": "paying_at_risk",
+        "383": "prospect",
+        "404": "prospect",
+        "179": "paying",
+        "445": "prospect",
+        "365": "prospect",
+        "227": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_556d8971dc",
@@ -14768,7 +15880,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 445
         },
         {
           "note_id": "md_1025ca5dbc",
@@ -14785,7 +15898,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 402
         },
         {
           "note_id": "md_a596aafbe6",
@@ -14802,7 +15916,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 200
         },
         {
           "note_id": "md_9275d115e4",
@@ -14821,7 +15936,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 383
         },
         {
           "note_id": "md_320fd802bf",
@@ -14840,7 +15956,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 404
         },
         {
           "note_id": "md_999d595689",
@@ -14857,7 +15974,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 365
         },
         {
           "note_id": "md_0623915d50",
@@ -14874,7 +15992,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 179
         },
         {
           "note_id": "md_18d300bdc8",
@@ -14891,7 +16010,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 227
         }
       ],
       "rank": 37,
@@ -15026,6 +16146,17 @@
         377,
         386
       ],
+      "company_accts": {
+        "27": "unknown",
+        "325": "prospect",
+        "294": "prospect",
+        "209": "trial",
+        "107": "trial",
+        "377": "prospect",
+        "121": "trial",
+        "386": "prospect",
+        "231": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_5b596b09f0",
@@ -15042,7 +16173,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 209
         },
         {
           "note_id": "md_6e5153a3ac",
@@ -15061,7 +16193,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 386
         },
         {
           "note_id": "md_7c90eae6f9",
@@ -15080,7 +16213,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 294
         },
         {
           "note_id": "md_0e3a80ed7a",
@@ -15099,7 +16233,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 107
         },
         {
           "note_id": "md_0887914bd0",
@@ -15116,7 +16251,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 377
         },
         {
           "note_id": "md_aaa22f66e7",
@@ -15135,7 +16271,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": null
+          "lifecycle": null,
+          "cid": 27
         },
         {
           "note_id": "md_a1d93cac00",
@@ -15156,7 +16293,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 325
         },
         {
           "note_id": "md_508990ffd9",
@@ -15173,7 +16311,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 121
         },
         {
           "note_id": "md_caeb6d02cd",
@@ -15190,7 +16329,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 231
         }
       ],
       "rank": 38,
@@ -15320,6 +16460,15 @@
         328,
         430
       ],
+      "company_accts": {
+        "168": "trial",
+        "69": "paying_at_risk",
+        "52": "paying",
+        "328": "prospect",
+        "430": "prospect",
+        "189": "trial",
+        "93": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_64cc0ed6ed",
@@ -15336,7 +16485,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 430
         },
         {
           "note_id": "md_20e118b713",
@@ -15353,7 +16503,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 189
         },
         {
           "note_id": "md_b75aa85406",
@@ -15370,7 +16521,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 52
         },
         {
           "note_id": "md_360bc8acce",
@@ -15389,7 +16541,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 328
         },
         {
           "note_id": "md_cbde3d960f",
@@ -15406,7 +16559,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 168
         },
         {
           "note_id": "md_f62e16cbfc",
@@ -15423,7 +16577,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 93
         },
         {
           "note_id": "md_3dd7e8cee1",
@@ -15440,7 +16595,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 69
         }
       ],
       "rank": 39,
@@ -15575,6 +16731,17 @@
         411,
         461
       ],
+      "company_accts": {
+        "131": "trial",
+        "396": "prospect",
+        "461": "prospect",
+        "390": "prospect",
+        "83": "trial",
+        "34": "paying_at_risk",
+        "127": "paying",
+        "411": "prospect",
+        "331": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_df14d619b7",
@@ -15593,7 +16760,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 461
         },
         {
           "note_id": "md_dc002ba873",
@@ -15610,7 +16778,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 34
         },
         {
           "note_id": "md_c4c1da003b",
@@ -15629,7 +16798,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 390
         },
         {
           "note_id": "md_550d682ec8",
@@ -15646,7 +16816,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 83
         },
         {
           "note_id": "md_ef5ae4b86a",
@@ -15663,7 +16834,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 411
         },
         {
           "note_id": "md_e84a2dc386",
@@ -15680,7 +16852,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 331
         },
         {
           "note_id": "md_86b60495b0",
@@ -15697,7 +16870,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 131
         },
         {
           "note_id": "md_0a5d5f4022",
@@ -15714,7 +16888,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 396
         },
         {
           "note_id": "md_775c9bbc30",
@@ -15731,7 +16906,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 127
         }
       ],
       "rank": 40,
@@ -15865,6 +17041,16 @@
         467,
         470
       ],
+      "company_accts": {
+        "334": "prospect",
+        "452": "prospect",
+        "467": "prospect",
+        "75": "paying",
+        "470": "prospect",
+        "369": "prospect",
+        "121": "trial",
+        "262": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_da2e16a5b5",
@@ -15881,7 +17067,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 75
         },
         {
           "note_id": "md_a25be778ef",
@@ -15898,7 +17085,8 @@
           "intensity": "mild",
           "source": "manual",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 470
         },
         {
           "note_id": "md_3b8ae98a80",
@@ -15917,7 +17105,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 334
         },
         {
           "note_id": "md_336e80d1af",
@@ -15936,7 +17125,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 452
         },
         {
           "note_id": "md_65b7d5c52a",
@@ -15955,7 +17145,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 467
         },
         {
           "note_id": "md_1ba69a2f7a",
@@ -15974,7 +17165,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 369
         },
         {
           "note_id": "md_632be4e25c",
@@ -15991,7 +17183,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 262
         },
         {
           "note_id": "md_508990ffd9",
@@ -16008,7 +17201,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 121
         }
       ],
       "rank": 41,
@@ -16140,6 +17334,16 @@
         396,
         471
       ],
+      "company_accts": {
+        "5": "trial",
+        "396": "prospect",
+        "264": "prospect",
+        "72": "paying",
+        "255": "prospect",
+        "143": "paying",
+        "337": "prospect",
+        "471": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_05e354615a",
@@ -16156,7 +17360,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 471
         },
         {
           "note_id": "md_cfc271e217",
@@ -16173,7 +17378,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 255
         },
         {
           "note_id": "md_fe5865bef2",
@@ -16190,7 +17396,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 72
         },
         {
           "note_id": "md_b273c0dc35",
@@ -16209,7 +17416,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 337
         },
         {
           "note_id": "md_0f047ccc27",
@@ -16226,7 +17434,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 143
         },
         {
           "note_id": "md_ddd3902d6f",
@@ -16243,7 +17452,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 5
         },
         {
           "note_id": "md_39c0ff0c87",
@@ -16260,7 +17470,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 264
         },
         {
           "note_id": "md_0a5d5f4022",
@@ -16277,7 +17488,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 396
         }
       ],
       "rank": 42,
@@ -16404,6 +17616,12 @@
         188,
         237
       ],
+      "company_accts": {
+        "27": "unknown",
+        "237": "trial",
+        "170": "paying",
+        "188": "paying"
+      },
       "evidence": [
         {
           "note_id": "md_4106055617",
@@ -16420,7 +17638,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 237
         },
         {
           "note_id": "md_562a1fe128",
@@ -16437,7 +17656,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 170
         },
         {
           "note_id": "md_4935fc73fa",
@@ -16454,7 +17674,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 188
         },
         {
           "note_id": "md_8a2df42c54",
@@ -16471,7 +17692,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 188
         },
         {
           "note_id": "md_aaa22f66e7",
@@ -16490,7 +17712,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": null
+          "lifecycle": null,
+          "cid": 27
         }
       ],
       "rank": 43,
@@ -16614,6 +17837,12 @@
         144,
         225
       ],
+      "company_accts": {
+        "144": "paying",
+        "127": "paying",
+        "225": "paying",
+        "43": "paying"
+      },
       "evidence": [
         {
           "note_id": "md_890b8bc0ac",
@@ -16630,7 +17859,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 225
         },
         {
           "note_id": "md_2e7bcd9f07",
@@ -16647,7 +17877,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 43
         },
         {
           "note_id": "md_85277df4af",
@@ -16664,7 +17895,8 @@
           "intensity": "strong",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 144
         },
         {
           "note_id": "md_775c9bbc30",
@@ -16681,7 +17913,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 127
         }
       ],
       "rank": 44,
@@ -16811,6 +18044,14 @@
         249,
         287
       ],
+      "company_accts": {
+        "33": "trial",
+        "287": "prospect",
+        "122": "trial",
+        "249": "unknown",
+        "185": "trial",
+        "87": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_508f3af2a4",
@@ -16827,7 +18068,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 185
         },
         {
           "note_id": "md_fb73e85bd7",
@@ -16844,7 +18086,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 33
         },
         {
           "note_id": "md_507f3ed904",
@@ -16861,7 +18104,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 122
         },
         {
           "note_id": "md_4b64e22140",
@@ -16880,7 +18124,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 287
         },
         {
           "note_id": "md_fc77595205",
@@ -16897,7 +18142,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 87
         },
         {
           "note_id": "md_2db7e4a963",
@@ -16914,7 +18160,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": null
+          "lifecycle": null,
+          "cid": 249
         }
       ],
       "rank": 45,
@@ -17040,6 +18287,12 @@
         205,
         325
       ],
+      "company_accts": {
+        "205": "paying_at_risk",
+        "96": "paying",
+        "17": "paying",
+        "325": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_4b38696dec",
@@ -17056,7 +18309,8 @@
           "intensity": "mild",
           "source": "in-app",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 205
         },
         {
           "note_id": "md_0af3bf3d66",
@@ -17073,7 +18327,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 96
         },
         {
           "note_id": "md_f247eece1a",
@@ -17090,7 +18345,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 17
         },
         {
           "note_id": "md_a1d93cac00",
@@ -17111,7 +18367,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 325
         }
       ],
       "rank": 46,
@@ -17241,6 +18498,13 @@
         265,
         271
       ],
+      "company_accts": {
+        "265": "prospect",
+        "111": "trial",
+        "171": "paying",
+        "209": "trial",
+        "271": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_57f4cd8eaf",
@@ -17257,7 +18521,8 @@
           "intensity": "mild",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 171
         },
         {
           "note_id": "md_5b596b09f0",
@@ -17274,7 +18539,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 209
         },
         {
           "note_id": "md_047e396a7a",
@@ -17291,7 +18557,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 271
         },
         {
           "note_id": "md_15cc13fc72",
@@ -17310,7 +18577,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 265
         },
         {
           "note_id": "md_f5df33c96f",
@@ -17327,7 +18595,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 111
         },
         {
           "note_id": "md_3e08557a3d",
@@ -17344,7 +18613,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 265
         }
       ],
       "rank": 47,
@@ -17472,6 +18742,12 @@
         234,
         428
       ],
+      "company_accts": {
+        "204": "paying",
+        "428": "prospect",
+        "69": "paying_at_risk",
+        "234": "trial"
+      },
       "evidence": [
         {
           "note_id": "md_3f673c80aa",
@@ -17488,7 +18764,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "new",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 204
         },
         {
           "note_id": "md_ca8bf4c6bc",
@@ -17507,7 +18784,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 428
         },
         {
           "note_id": "md_7055e5056e",
@@ -17524,7 +18802,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 234
         },
         {
           "note_id": "md_3dd7e8cee1",
@@ -17541,7 +18820,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 69
         }
       ],
       "rank": 48,
@@ -17670,6 +18950,12 @@
         301,
         333
       ],
+      "company_accts": {
+        "301": "prospect",
+        "122": "trial",
+        "283": "prospect",
+        "333": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_09caf5d510",
@@ -17688,7 +18974,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 301
         },
         {
           "note_id": "md_507f3ed904",
@@ -17705,7 +18992,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 122
         },
         {
           "note_id": "md_cfe598a98b",
@@ -17722,7 +19010,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 301
         },
         {
           "note_id": "md_092fb9b8cd",
@@ -17741,7 +19030,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 283
         },
         {
           "note_id": "md_1d1ec929dc",
@@ -17758,7 +19048,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 333
         }
       ],
       "rank": 49,
@@ -17883,6 +19174,12 @@
         294,
         464
       ],
+      "company_accts": {
+        "125": "trial",
+        "464": "prospect",
+        "176": "trial",
+        "294": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_d2c4acf6c4",
@@ -17899,7 +19196,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 125
         },
         {
           "note_id": "md_3b92122f66",
@@ -17916,7 +19214,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 294
         },
         {
           "note_id": "md_5bb56d2ae8",
@@ -17933,7 +19232,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 176
         },
         {
           "note_id": "md_984b177d9f",
@@ -17950,7 +19250,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 464
         }
       ],
       "rank": 50,
@@ -18073,6 +19374,11 @@
         274,
         362
       ],
+      "company_accts": {
+        "233": "paying",
+        "274": "prospect",
+        "362": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_4f34e2dea2",
@@ -18089,7 +19395,8 @@
           "intensity": "strong",
           "source": "intercom",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 233
         },
         {
           "note_id": "md_7d8eef5b0d",
@@ -18106,7 +19413,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 274
         },
         {
           "note_id": "md_21ab791b33",
@@ -18123,7 +19431,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 362
         }
       ],
       "rank": 51,
@@ -18248,6 +19557,11 @@
         178,
         450
       ],
+      "company_accts": {
+        "450": "prospect",
+        "50": "trial",
+        "178": "paying_at_risk"
+      },
       "evidence": [
         {
           "note_id": "md_de4f5d3ef4",
@@ -18264,7 +19578,8 @@
           "intensity": "strong",
           "source": "gong",
           "stage": "existing",
-          "lifecycle": "paying"
+          "lifecycle": "paying",
+          "cid": 178
         },
         {
           "note_id": "md_ac18b2e168",
@@ -18283,7 +19598,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 450
         },
         {
           "note_id": "md_9d2a27f3ed",
@@ -18300,7 +19616,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": "trial",
-          "lifecycle": "trial"
+          "lifecycle": "trial",
+          "cid": 50
         }
       ],
       "rank": 52,
@@ -18424,6 +19741,10 @@
         408,
         464
       ],
+      "company_accts": {
+        "464": "prospect",
+        "408": "prospect"
+      },
       "evidence": [
         {
           "note_id": "md_984b177d9f",
@@ -18440,7 +19761,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 464
         },
         {
           "note_id": "md_c1177a968e",
@@ -18457,7 +19779,8 @@
           "intensity": "mild",
           "source": "gong",
           "stage": null,
-          "lifecycle": "prospect"
+          "lifecycle": "prospect",
+          "cid": 408
         }
       ],
       "trend": {

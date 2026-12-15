@@ -241,6 +241,7 @@ def main() -> None:
                 "summary": n.get("summary", {}),
                 "sentiment": n.get("sentiment"), "intensity": n.get("intensity"),
                 "source": n.get("source"), "stage": n.get("stage"), "lifecycle": n.get("lifecycle"),
+                "cid": company_index[company_key(n)],
             }
             for n in sorted(req_notes, key=lambda n: n["week"])
         ]
@@ -259,6 +260,8 @@ def main() -> None:
             "series": series,
             "account_mix": account_mix(companies, intensity_weight),
             "company_ids": sorted(company_index[ck] for ck in companies),
+            "company_accts": {str(company_index[ck]): account_bucket(max(ns, key=intensity_weight))
+                              for ck, ns in companies.items()},
             "evidence": evidence,
         })
 

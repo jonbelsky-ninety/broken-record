@@ -15,5 +15,5 @@ statuses:
   not_started: "A hypothesis from customer feedback, not yet put in the plan."
   wip: "In the plan and being scoped. Engineering hasn't started building yet."
   being_built: "Engineering has started building the fix."
-  released: "Shipped to customers. The people who raised it haven't been told yet."
-  told: "Released, and the customers who raised it have been told. This solution is closed, but the request stays on record. If it keeps coming up, add another solution."
+  released: "Shipped to customers. The people who raised it haven't been told about it yet."
+  told: "Released, and announced to the customers who raised it. This solution is closed, but the request stays on record. If it keeps coming up, add another solution."
