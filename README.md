@@ -1,4 +1,4 @@
-# Customer Signal — concept demo
+# Scout — concept demo
 
 A static, zero-backend concept demo of a customer-feedback visibility layer: a per-stream
 weekly report browser with a cross-stream "master dashboard" (stack-ranked, weighted

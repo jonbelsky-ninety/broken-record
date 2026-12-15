@@ -1,4 +1,4 @@
-"""Customer Signal demo: builds index.html, one static page.
+"""Scout demo: builds index.html, one static page.
 
 The app itself (Overview, Requests, Shipped, Sources, Request detail) is rendered by
 visibility/scripts/voc_app.py from the computed aggregates; this script only supplies the

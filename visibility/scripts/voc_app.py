@@ -1,4 +1,4 @@
-"""The Customer Signal demo app, built to the Riff design (Overview and Request detail).
+"""The Scout demo app, built to the Riff design (Overview and Request detail).
 
 One static page, no server, no build tooling. `render_app` takes the computed aggregates
 (aggregate.py), the loop state (data/request_state.yaml), the source registry
@@ -281,8 +281,16 @@ def stage_tables(ctx: dict) -> str:
             elif len(rows) < 10:
                 body += (f'<div class="empty">Only {len(rows)} requests have two or more companies in this stage '
                          f'({n_notes} notes so far).</div>')
-        out.append(f'<div class="stage-body" data-stage="{stage}"{"" if stage == "all" else " hidden"}>{body}</div>')
+        out.append(f'<div class="stage-body" data-stage="{stage}" data-n="{len(rows)}"{"" if stage == "all" else " hidden"}>{body}</div>')
     return "".join(out)
+
+
+def VALUE_CAPTURED_TIP() -> str:
+    a = VAL["avg_arr"]
+    return ("Estimated ARR of the companies that raised requests with a solution released in the chosen range. "
+            "Each company is counted once, however many solved requests it raised. Kept is paying and at-risk customers, "
+            f"won is trials and prospects. Demo averages: paying {money(a.get('paying', 0))}, at risk {money(a.get('paying_at_risk', 0))}, "
+            f"trial {money(a.get('trial', 0))}, prospect {money(a.get('prospect', 0))}.")
 
 
 def kpis(ctx: dict) -> str:
@@ -302,9 +310,9 @@ def kpis(ctx: dict) -> str:
   <div class="card kpi"><div class="eyebrow">Solutions released</div>
     <div class="big" id="k-rel">{ctx["sol_shipped"]}</div>
     <div class="sub" id="k-relcap">{ctx["sol_ann"]} announced to customers</div></div>
-  <div class="card kpi"><div class="eyebrow" data-tip="ARR attached to requests with a solution released in the chosen range, each company counted once. Demo estimate.">Value captured</div>
-    <div class="big accent" id="k-val">{money(cap["total"])}</div>
-    <div class="sub" id="k-valcap">kept {money(cap["retention"])} · won {money(cap["pipeline"])}. From requests we solved.</div></div>
+  <div class="card kpi"><div class="eyebrow" data-tip="{esc(VALUE_CAPTURED_TIP())}">Value captured</div>
+    <div class="big accent" id="k-val" data-tip="Kept {money(cap["retention"])} · Won {money(cap["pipeline"])}">{money(cap["total"])}</div>
+    <div class="sub" id="k-valcap">From {len(ctx["released"])} solved request{"" if len(ctx["released"]) == 1 else "s"}</div></div>
 </section>"""
 
 
@@ -340,20 +348,17 @@ def side_panels(ctx: dict) -> str:
 def overview_view(ctx: dict) -> str:
     agg = ctx["agg"]
     cov = agg["coverage"]
-    stage_dd = filter_dropdown("stage", "Customers", tuple((k, STAGE_LABEL[k]) for k in STAGES), "all",
-                               "Stage is a demo rule from the report segments, not the real HubSpot rules.")
+    stage_dd = filter_dropdown("stage", "Customers", (("all", "All customers"), ("trial", "Trials"), ("new", "New customers"),
+                               ("existing", "Existing customers"), ("coach", "Coaches")), "all",
+                               "Stage is a demo rule from the report segments, not the real HubSpot rules.", big=True)
     return f"""
 <div class="hero">
-  <div><h1>What customers are telling us</h1></div>
-  <div class="herofilters">
-    {stage_dd}
-    {range_dropdown()}
-  </div>
+  <h1 class="herodd">{range_dropdown(big=True)}{stage_dd}</h1>
 </div>
 {kpis(ctx)}
 <div class="cols">
   <section class="card main-card" aria-label="Ranked requests">
-    <div class="cardhead"><h2>Top 10 requests</h2><span class="hlinks"><a href="#methodology">How this is ranked</a></span></div>
+    <div class="cardhead"><h2 id="top-title">Top {len(ctx["top10"])} requests</h2><span class="hlinks"><a class="qicon" href="#methodology" aria-label="How this is ranked" data-tip="How this is ranked"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.1 6.2a2 2 0 1 1 2.8 1.8c-.6.3-.9.7-.9 1.3"/><circle cx="8" cy="11.6" r=".6" fill="currentColor" stroke="none"/></svg></a></span></div>
     <div class="scroll"><div class="tbl">{ROW_HEAD}{stage_tables(ctx)}</div></div>
     <div class="cardfoot"><a class="btn ghost" href="#requests">View all requests</a></div>
   </section>
@@ -366,17 +371,16 @@ def requests_view(ctx: dict) -> str:
     areas = sorted({r["area_name"] for r in ctx["everyone"]})
     rows = "".join(req_row(ctx, r) for r in ctx["ranked"])
     em = "".join(req_row(ctx, r) for r in ctx["emerging"])
-    kopts = "".join(f'<option value="{esc(k)}">{esc(KIND_LABEL.get(k, k))}</option>' for k in kinds)
-    aopts = "".join(f'<option value="{esc(a)}">{esc(a)}</option>' for a in areas)
+    type_dd = filter_dropdown("rtype", "Type", (("all", "All"),) + tuple((k, KIND_LABEL.get(k, k)) for k in kinds), "all")
+    tool_dd = filter_dropdown("rtool", "Tool", (("all", "All"),) + tuple((a, a) for a in areas), "all")
     em_block = (f'<h3 class="subhead">Emerging: fewer than 3 companies, not yet ranked</h3>'
                 f'<div class="scroll"><div class="tbl filterable">{ROW_HEAD}{em}</div></div>') if em else ""
     return f"""
 <div class="hero"><div><div class="eyebrow">All requests</div><h1>{len(ctx["ranked"])} ranked requests</h1></div></div>
 <div class="filters">
   <input id="f-q" type="search" placeholder="Search requests" aria-label="Search requests">
-  <select id="f-type" aria-label="Type"><option value="">Type: All</option>{kopts}</select>
-  <select id="f-area" aria-label="Tool"><option value="">Tool: All</option>{aopts}</select>
-  <span id="f-count" class="sub"></span>
+  {type_dd}
+  {tool_dd}
 </div>
 <section class="card"><div class="scroll"><div class="tbl filterable">{ROW_HEAD}{rows}</div></div></section>
 {em_block}"""
@@ -433,22 +437,28 @@ def week_start_iso(label: str) -> str:
 RANGE_OPTS = (("30", "30 days"), ("60", "60 days"), ("90", "90 days"), ("ytd", "Year to date"), ("all", "All time"))
 
 
-def filter_dropdown(kind: str, label: str, options, current: str, tip: str = "") -> str:
-    """A pill dropdown built on the app's menu component (not a native select)."""
+def filter_dropdown(kind: str, label: str, options, current: str, tip: str = "", big: bool = False) -> str:
+    """A dropdown built on the app's menu component (not a native select). big = headline style: no fill, no outline."""
     cur_label = dict(options)[current]
     items = "".join(
-        f'<button type="button" role="menuitemradio" data-fopt="{k}" data-flabel="{esc(lab)}" aria-checked="{"true" if k == current else "false"}">{esc(lab)}<em></em></button>'
+        f'<button type="button" role="menuitemradio" data-fopt="{esc(k)}" data-flabel="{esc(lab)}" aria-checked="{"true" if k == current else "false"}">{esc(lab)}<em></em></button>'
         for k, lab in options)
-    tip_attr = f' data-tip="{esc(tip)}"' if tip else ""
-    return (f'<div class="menuwrap fdrop" data-fdrop="{kind}"><button type="button" class="fbtn" data-menu aria-haspopup="menu" aria-expanded="false"{tip_attr}>'
-            f'<span class="fl">{label}</span><span class="fv" data-fval>{esc(cur_label)}</span>'
-            f'<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>'
+    tip_attr = ""  # no hover tips on filter menus: they cover the options
+    lab_html = "" if big else f'<span class="fl">{label}</span>'
+    size = 18 if big else 12
+    return (f'<div class="menuwrap fdrop{" big" if big else ""}" data-fdrop="{kind}"><button type="button" class="fbtn{" big" if big else ""}" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="{esc(label)}"{tip_attr}>'
+            f'{lab_html}<span class="fv" data-fval>{esc(cur_label)}</span>'
+            f'<svg width="{size}" height="{size * 2 // 3}" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>'
             f'<div class="menu" role="menu" hidden>{items}</div></div>')
 
 
-def range_dropdown() -> str:
-    return filter_dropdown("range", "Range", RANGE_OPTS, "all",
-                           "Overview: filters Solutions released, Value captured and the Shipped page by release date. Request page: filters notes and cards. Counted back from the date the reports run through.")
+RANGE_BIG = (("30", "Last 30 days"), ("60", "Last 60 days"), ("90", "Last 90 days"), ("ytd", "Year to date"), ("all", "All time"))
+RANGE_TIP = ("Overview: filters Solutions released, Value captured and the Shipped page by release date. "
+             "Request page: filters notes and cards. Counted back from the date the reports run through.")
+
+
+def range_dropdown(big: bool = False) -> str:
+    return filter_dropdown("range", "Range", RANGE_BIG if big else RANGE_OPTS, "all", RANGE_TIP, big=big)
 
 
 def detail_view(ctx: dict, r: dict) -> str:
@@ -783,7 +793,7 @@ def sources_view(ctx: dict, reports: list[dict]) -> str:
 def gate_parts(password: str) -> tuple[str, str, str]:
     markup = """
 <div id="pw-gate"><form id="pw-form">
-  <div class="mark">90</div><h1>Customer Signal</h1>
+  <div class="mark">90</div><h1>Scout</h1>
   <p>Concept demo. Enter the password to continue.</p>
   <input id="pw-input" type="password" autocomplete="off" placeholder="Password" autofocus>
   <button type="submit">Enter</button><p id="pw-error">Wrong password.</p>
@@ -840,15 +850,17 @@ h2{font-size:18px;line-height:1.5;font-weight:500}
 .sub{font-size:13px;color:var(--muted)}
 .fine{font-size:12px;color:var(--muted);margin:10px 0 0}
 .page{max-width:1360px;margin:0 auto;padding:0 32px}
-header.top-bar{background:var(--ink);color:#fff}
-header.top-bar .page{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:64px}
-.brand{display:flex;align-items:center;gap:18px;font-weight:500;font-size:15px}
-.brand img{height:24px;width:auto;display:block;filter:brightness(0) invert(1)}
-nav.tabs{display:flex;gap:4px;flex-wrap:wrap;flex-grow:1}
-nav.tabs a{color:var(--slate);padding:8px 14px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:400}
-nav.tabs a.on{color:#fff;background:rgba(255,255,255,.12);font-weight:500}
-nav.tabs a:hover{color:#fff}
-.upd{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.12);border-radius:16px;padding:6px 14px}
+header.top-bar{background:transparent;color:var(--ink)}
+header.top-bar .page{display:flex;flex-wrap:wrap;align-items:center;gap:36px;min-height:76px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{height:26px;width:auto;display:block;filter:brightness(0)}
+.brand .sep{width:1px;height:28px;background:var(--slate)}
+.brand .nm2{font-size:26px;font-weight:500;letter-spacing:-.01em;line-height:1;color:var(--ink)}
+nav.tabs{display:flex;gap:28px;flex-wrap:wrap;flex-grow:1}
+nav.tabs a{color:var(--muted);padding:6px 0;text-decoration:none;font-size:14px;font-weight:400}
+nav.tabs a.on{color:var(--ink);font-weight:500}
+nav.tabs a:hover{color:var(--ink)}
+.upd{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#fff;background:var(--ink);border-radius:999px;padding:8px 16px}
 .upd i{width:8px;height:8px;border-radius:4px;background:#5BC184}
 main.page{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
 [data-view][hidden]{display:none}
@@ -859,7 +871,16 @@ main.page{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:colum
 .hero.top{align-items:flex-start}.grow{min-width:0}
 .fbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px Poppins,system-ui,sans-serif;cursor:pointer}
 .fbtn .fl{color:var(--muted);font-weight:400}.fbtn:hover{border-color:var(--slate)}.fbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.fdrop .menu{top:50px;min-width:170px}
+.fdrop .menu{top:50px;min-width:170px;max-height:340px;overflow:auto}
+.fdrop .menu button{white-space:nowrap}
+.fdrop[data-fdrop=rtool] .menu{min-width:300px}
+.filters .fdrop .menu{left:0;right:auto;top:48px}
+.herodd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 36px;margin-top:0}
+.fbtn.big{height:auto;padding:0;border:0;background:transparent;font:500 34px/1.2 Poppins,system-ui,sans-serif;letter-spacing:.01em;gap:12px;border-radius:8px}
+.fbtn.big:hover{opacity:.7;border:0}.fbtn.big svg{margin-top:4px;color:var(--muted)}
+.fdrop.big .menu{top:100%;left:0;right:auto;margin-top:10px;min-width:220px;font-size:14px;letter-spacing:0}
+.qicon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);color:var(--muted)}
+.qicon:hover{color:var(--ink);border-color:var(--slate);background:#fff}
 .herofilters{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
 .segs{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
 .seg{border:0;border-radius:999px;padding:8px 14px;font:500 13px Poppins,system-ui,sans-serif;cursor:pointer;min-height:36px;background:transparent;color:var(--ink)}
@@ -879,8 +900,11 @@ main.page{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:colum
 .cardhead.tight{padding:0;margin-bottom:8px;align-items:baseline}
 .cardhead a{font-size:14px;font-weight:400}
 .scroll{overflow-x:auto}
+.card>.scroll:first-child{border-top-left-radius:15px;border-top-right-radius:15px}
+.card>.scroll:last-child{border-bottom-left-radius:15px;border-bottom-right-radius:15px}
+.card>.scroll:first-child .row.head{border-top:0}
 .tbl{min-width:940px}
-.row{display:grid;grid-template-columns:28px minmax(190px,2fr) 74px 104px 88px 96px 220px;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--mist);text-decoration:none;color:var(--ink)}
+.row{display:grid;grid-template-columns:28px minmax(200px,340px) minmax(70px,.6fr) minmax(90px,.8fr) minmax(84px,.7fr) minmax(100px,1fr) minmax(200px,1.8fr);gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--mist);text-decoration:none;color:var(--ink)}
 a.row:hover{background:var(--ice)}
 .row.head{border-top:1px solid var(--line);background:var(--ice);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:10px;padding-bottom:10px}
 .row.ship{grid-template-columns:minmax(220px,2fr) minmax(160px,1.6fr) 90px 100px 160px}
@@ -984,7 +1008,7 @@ dialog#add-src::backdrop,dialog#add-sol::backdrop{background:rgba(28,38,40,.45)}
 .cardfoot{display:flex;justify-content:center;padding:18px 20px 20px;border-top:1px solid var(--mist)}
 .cardfoot .btn{display:inline-flex;align-items:center;text-decoration:none}
 .nmt{display:block;margin-top:6px}.nmt .chip{font-size:11px}
-.side h2+.lrow,.side h2+.arow{margin-top:18px}
+.side h2+.lrow,.side h2+.arow,.side h2+.clist{margin-top:18px}
 .hlinks{display:flex;gap:20px;align-items:baseline}
 .doc{display:flex;flex-direction:column;gap:20px;max-width:900px}
 .doc h2{margin-bottom:10px}.doc h3{font-size:14px;font-weight:500;margin:0 0 8px}
@@ -1058,16 +1082,15 @@ JS = """
     c.querySelectorAll('.brkbody').forEach(function(t){ t.hidden = t.dataset.brk!==b.dataset.brkBtn; }); }); });
 
   // requests filters
-  var q=document.getElementById('f-q'), ft=document.getElementById('f-type'), fa=document.getElementById('f-area'), cnt=document.getElementById('f-count');
+  var q=document.getElementById('f-q'), rtype='', rtool='';
   function filt(){
-    var s=(q.value||'').toLowerCase(), t=ft.value, a=fa.value, n=0;
+    var s=(q.value||'').toLowerCase(), t=rtype, a=rtool;
     document.querySelectorAll('.filterable a.row').forEach(function(r){
       var ok=(!s||r.dataset.name.indexOf(s)>-1)&&(!t||r.dataset.type===t)&&(!a||r.dataset.area===a);
-      r.hidden=!ok; if(ok) n++;
+      r.hidden=!ok;
     });
-    cnt.textContent=n+' shown';
   }
-  if(q){ [q,ft,fa].forEach(function(el){ el.addEventListener('input',filt); }); filt(); }
+  if(q){ q.addEventListener('input',filt); filt(); }
 
   // evidence: show all
   document.querySelectorAll('[data-more]').forEach(function(b){ b.addEventListener('click',function(){
@@ -1160,8 +1183,9 @@ JS = """
     all.forEach(function(id){ if(!relSols(id).length) return;
       (V.cos[id]||[]).forEach(function(i){ if(seen[i]) return; seen[i]=1; var b=V.cb[i], a=V.val.avg[b]||0;
         if(V.val.ret.indexOf(b)>-1) kret+=a; else if(V.val.pipe.indexOf(b)>-1) kpipe+=a; }); });
-    if((k=document.getElementById('k-val'))) k.textContent=money(kret+kpipe);
-    if((k=document.getElementById('k-valcap'))) k.textContent='kept '+money(kret)+' · won '+money(kpipe)+'. From requests we solved.';
+    var nsolved=all.filter(function(id){ return relSols(id).length; }).length;
+    if((k=document.getElementById('k-val'))){ k.textContent=money(kret+kpipe); k.dataset.tip='Kept '+money(kret)+' · Won '+money(kpipe); }
+    if((k=document.getElementById('k-valcap'))) k.textContent='From '+nsolved+' solved request'+(nsolved===1?'':'s');
     var loop={hypothesis:top.length,prioritized:acted,shipped:ship10,announced:ann10};
     Object.keys(loop).forEach(function(key){ var row=document.querySelector('[data-loop="'+key+'"]'); if(!row) return;
       row.querySelector('b').textContent=loop[key]; row.querySelector('.trk span').style.width=(loop[key]*10)+'%'; });
@@ -1233,7 +1257,10 @@ JS = """
     view.querySelectorAll('.chart .wk').forEach(function(w){ w.classList.toggle('out', !!start && !!w.dataset.ws && addDays(w.dataset.ws,6)<start); });
   }
   function setFilter(kind,val){
-    if(kind==='stage') document.querySelectorAll('.stage-body').forEach(function(t){ t.hidden=t.dataset.stage!==val; });
+    if(kind==='stage'){ document.querySelectorAll('.stage-body').forEach(function(t){ t.hidden=t.dataset.stage!==val;
+        if(t.dataset.stage===val){ var n=parseInt(t.dataset.n,10), h=document.getElementById('top-title');
+          if(h) h.textContent=n===0?'Top requests':(n===1?'Top request':'Top '+n+' requests'); } }); }
+    else if(kind==='rtype'||kind==='rtool'){ if(kind==='rtype') rtype=(val==='all'?'':val); else rtool=(val==='all'?'':val); filt(); }
     else { range=val; }
     document.querySelectorAll('[data-fdrop="'+kind+'"]').forEach(function(w){ w.querySelectorAll('[data-fopt]').forEach(function(o){
       var on=o.dataset.fopt===val; o.setAttribute('aria-checked',String(on)); if(on) w.querySelector('[data-fval]').textContent=o.dataset.flabel; }); });
@@ -1379,7 +1406,7 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customer Signal</title>
+<title>Scout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -1388,7 +1415,7 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
 {gate_markup}
 <div id="app">
 <header class="top-bar"><div class="page">
-  <div class="brand"><img src="assets/ninety-logo.svg" alt="Ninety" height="24"><span>Customer Signal</span></div>
+  <div class="brand"><img src="assets/ninety-logo.svg" alt="Ninety" height="26"><span class="sep" aria-hidden="true"></span><span class="nm2">Scout</span></div>
   <nav class="tabs" aria-label="Sections">{nav}</nav>
   <span class="upd" title="{esc(upd_tip)}"><i aria-hidden="true"></i>{esc(upd)}</span>
 </div></header>
