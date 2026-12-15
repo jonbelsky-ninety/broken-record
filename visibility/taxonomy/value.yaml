@@ -1,0 +1,19 @@
+# DEMO PLACEHOLDERS for "estimated value". These are NOT real revenue figures.
+# The dashboard multiplies the number of companies raising a request, by account type, by the
+# average ARR below. When per-company ARR and seats are available (Omni / HubSpot), real
+# values replace this file. Edit a number and rebuild to see the dashboard move.
+version: 0.1-demo
+
+# Average annual revenue per account, by account type.
+#   paying / paying_at_risk : current ARR we could lose (retention exposure)
+#   trial / prospect        : expected ARR if they convert (pipeline exposure)
+avg_arr:
+  paying: 9600
+  paying_at_risk: 9600
+  trial: 4800
+  prospect: 7200
+
+# Churned accounts and accounts with no lifecycle are not valued.
+buckets:
+  retention: [paying, paying_at_risk]
+  pipeline: [trial, prospect]

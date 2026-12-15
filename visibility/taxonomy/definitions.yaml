@@ -1,0 +1,18 @@
+# Plain-language definitions shown when you hover a Type or Status chip, and listed on the
+# Methodology page. Edit the text here and rebuild; nothing in the code needs to change.
+# Keep each to one or two short sentences.
+version: 0.1
+
+types:
+  confusion: "Customers don't understand how something works or where to start. The product may be fine; the explanation or flow isn't."
+  defect: "Something is broken or behaves wrongly: errors, wrong numbers, emails that never arrive."
+  gap: "A capability customers expect isn't there yet."
+  pricing: "Questions or objections about cost, seat rules, plans or billing."
+  integration: "They want the product to connect to, or pull data from, another tool."
+  adoption: "Worry that the team won't use it, or a need for help getting people on board."
+
+statuses:
+  not_started: "Heard, but not yet put in the plan."
+  wip: "In the plan and being scoped. Engineering hasn't started building yet."
+  being_built: "Engineering has started building the fix."
+  released: "Shipped to customers."

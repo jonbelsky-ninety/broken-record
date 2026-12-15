@@ -149,6 +149,489 @@
     "3w": true,
     "90d": true
   },
+  "top10_account_mix": {
+    "trial": 61,
+    "paying_at_risk": 13,
+    "prospect": 73,
+    "paying": 34,
+    "churned": 4,
+    "unknown": 3
+  },
+  "company_buckets": [
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "unknown",
+    "trial",
+    "trial",
+    "paying",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "paying_at_risk",
+    "paying",
+    "trial",
+    "paying",
+    "paying_at_risk",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying_at_risk",
+    "paying",
+    "trial",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "paying",
+    "paying",
+    "paying_at_risk",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "churned",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "paying",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "unknown",
+    "paying",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "trial",
+    "paying_at_risk",
+    "paying",
+    "paying",
+    "paying",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "churned",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "paying_at_risk",
+    "paying",
+    "trial",
+    "trial",
+    "churned",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "prospect",
+    "trial",
+    "paying",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "paying",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "paying",
+    "paying",
+    "paying_at_risk",
+    "paying",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "paying_at_risk",
+    "unknown",
+    "paying",
+    "paying_at_risk",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "paying_at_risk",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "paying_at_risk",
+    "trial",
+    "paying_at_risk",
+    "paying",
+    "trial",
+    "trial",
+    "paying",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "trial",
+    "unknown",
+    "paying",
+    "paying",
+    "trial",
+    "paying",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "unknown",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "unknown",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "unknown",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "unknown",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "unknown",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "unknown",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect",
+    "prospect"
+  ],
   "ranked": [
     {
       "id": "setup-orientation",
@@ -226,6 +709,53 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 13,
+        "paying_at_risk": 4,
+        "prospect": 17,
+        "paying": 5
+      },
+      "company_ids": [
+        1,
+        2,
+        17,
+        24,
+        26,
+        68,
+        99,
+        113,
+        126,
+        131,
+        138,
+        139,
+        149,
+        165,
+        179,
+        184,
+        195,
+        196,
+        223,
+        230,
+        236,
+        253,
+        257,
+        291,
+        296,
+        304,
+        309,
+        314,
+        331,
+        340,
+        376,
+        381,
+        397,
+        401,
+        406,
+        425,
+        442,
+        450,
+        466
       ],
       "evidence": [
         {
@@ -916,22 +1446,33 @@
         "trial": {
           "rank": 2,
           "score": 16.25,
-          "companies": 13
+          "companies": 13,
+          "account_mix": {
+            "trial": 13
+          }
         },
         "new": {
           "rank": 4,
           "score": 2.71,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 2
+          }
         },
         "existing": {
           "rank": 4,
           "score": 14.06,
-          "companies": 7
+          "companies": 7,
+          "account_mix": {
+            "paying_at_risk": 4,
+            "paying": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -1011,6 +1552,41 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "prospect": 18,
+        "trial": 6,
+        "paying": 4
+      },
+      "company_ids": [
+        10,
+        47,
+        181,
+        182,
+        192,
+        198,
+        216,
+        222,
+        239,
+        248,
+        263,
+        265,
+        275,
+        282,
+        288,
+        290,
+        311,
+        345,
+        351,
+        357,
+        368,
+        384,
+        413,
+        422,
+        424,
+        427,
+        436,
+        472
       ],
       "evidence": [
         {
@@ -1514,22 +2090,32 @@
         "trial": {
           "rank": 9,
           "score": 7.85,
-          "companies": 6
+          "companies": 6,
+          "account_mix": {
+            "trial": 6
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 20,
           "score": 4.74,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -1609,6 +2195,41 @@
           "week": "2026-W39",
           "companies": 3
         }
+      ],
+      "account_mix": {
+        "prospect": 8,
+        "trial": 17,
+        "paying": 3
+      },
+      "company_ids": [
+        3,
+        8,
+        11,
+        18,
+        68,
+        85,
+        94,
+        97,
+        100,
+        104,
+        115,
+        151,
+        152,
+        157,
+        161,
+        162,
+        172,
+        179,
+        189,
+        202,
+        267,
+        268,
+        272,
+        334,
+        356,
+        400,
+        416,
+        423
       ],
       "evidence": [
         {
@@ -2114,22 +2735,30 @@
         "trial": {
           "rank": 1,
           "score": 22.67,
-          "companies": 17
+          "companies": 17,
+          "account_mix": {
+            "trial": 17
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 21,
           "score": 4.56,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -2209,6 +2838,31 @@
           "week": "2026-W39",
           "companies": 2
         }
+      ],
+      "account_mix": {
+        "trial": 6,
+        "paying_at_risk": 4,
+        "paying": 4,
+        "prospect": 3
+      },
+      "company_ids": [
+        16,
+        34,
+        38,
+        41,
+        62,
+        94,
+        103,
+        134,
+        197,
+        202,
+        207,
+        214,
+        224,
+        226,
+        396,
+        419,
+        429
       ],
       "evidence": [
         {
@@ -2513,22 +3167,36 @@
         "trial": {
           "rank": 16,
           "score": 5.83,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 2,
           "score": 20.16,
-          "companies": 7
+          "companies": 7,
+          "account_mix": {
+            "paying_at_risk": 4,
+            "paying": 3
+          }
         },
         "coach": {
           "rank": 1,
           "score": 3.52,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "prospect": 1,
+            "trial": 1
+          }
         }
       }
     },
@@ -2607,6 +3275,34 @@
           "week": "2026-W39",
           "companies": 2
         }
+      ],
+      "account_mix": {
+        "paying": 3,
+        "trial": 11,
+        "paying_at_risk": 1,
+        "prospect": 5
+      },
+      "company_ids": [
+        4,
+        15,
+        47,
+        51,
+        116,
+        124,
+        129,
+        130,
+        196,
+        217,
+        220,
+        235,
+        241,
+        242,
+        244,
+        263,
+        343,
+        360,
+        410,
+        432
       ],
       "evidence": [
         {
@@ -2968,22 +3664,31 @@
         "trial": {
           "rank": 3,
           "score": 15.5,
-          "companies": 11
+          "companies": 11,
+          "account_mix": {
+            "trial": 11
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 5,
           "score": 13.08,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "paying": 3,
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -3061,6 +3766,18 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "prospect": 1,
+        "paying_at_risk": 2,
+        "churned": 2
+      },
+      "company_ids": [
+        88,
+        142,
+        155,
+        163,
+        355
       ],
       "evidence": [
         {
@@ -3159,22 +3876,31 @@
         "trial": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 1,
           "score": 20.25,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying_at_risk": 1,
+            "churned": 2
+          }
         },
         "coach": {
           "rank": null,
           "score": 7.03,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying_at_risk": 1
+          }
         }
       }
     },
@@ -3254,6 +3980,37 @@
           "week": "2026-W39",
           "companies": 2
         }
+      ],
+      "account_mix": {
+        "paying": 4,
+        "trial": 5,
+        "prospect": 8,
+        "churned": 1,
+        "unknown": 2,
+        "paying_at_risk": 1
+      },
+      "company_ids": [
+        20,
+        27,
+        35,
+        66,
+        81,
+        106,
+        115,
+        118,
+        140,
+        145,
+        149,
+        165,
+        294,
+        315,
+        320,
+        332,
+        375,
+        378,
+        393,
+        394,
+        428
       ],
       "evidence": [
         {
@@ -3674,22 +4431,34 @@
         "trial": {
           "rank": 20,
           "score": 5.83,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": 2,
           "score": 2.71,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 2
+          }
         },
         "existing": {
           "rank": 14,
           "score": 6.12,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "paying": 2,
+            "churned": 1,
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -3769,6 +4538,33 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 7,
+        "prospect": 7,
+        "paying": 2,
+        "paying_at_risk": 1,
+        "unknown": 1
+      },
+      "company_ids": [
+        6,
+        23,
+        39,
+        70,
+        78,
+        110,
+        140,
+        208,
+        240,
+        251,
+        308,
+        346,
+        350,
+        399,
+        431,
+        438,
+        457,
+        460
       ],
       "evidence": [
         {
@@ -4092,22 +4888,33 @@
         "trial": {
           "rank": 8,
           "score": 8.46,
-          "companies": 7
+          "companies": 7,
+          "account_mix": {
+            "trial": 7
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 26,
           "score": 3.66,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 1,
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -4187,6 +4994,30 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 3,
+        "paying": 5,
+        "paying_at_risk": 3,
+        "prospect": 5
+      },
+      "company_ids": [
+        0,
+        30,
+        68,
+        90,
+        117,
+        119,
+        143,
+        159,
+        165,
+        166,
+        179,
+        285,
+        316,
+        443,
+        449,
+        458
       ],
       "evidence": [
         {
@@ -4480,22 +5311,31 @@
         "trial": {
           "rank": 28,
           "score": 3.38,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "trial": 3
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 3,
           "score": 16.56,
-          "companies": 8
+          "companies": 8,
+          "account_mix": {
+            "paying": 5,
+            "paying_at_risk": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -4574,6 +5414,27 @@
           "week": "2026-W39",
           "companies": 2
         }
+      ],
+      "account_mix": {
+        "paying": 7,
+        "trial": 3,
+        "prospect": 2,
+        "churned": 1
+      },
+      "company_ids": [
+        15,
+        31,
+        65,
+        66,
+        76,
+        104,
+        137,
+        175,
+        194,
+        211,
+        247,
+        371,
+        440
       ],
       "evidence": [
         {
@@ -4827,22 +5688,33 @@
         "trial": {
           "rank": 24,
           "score": 4.78,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "trial": 3
+          }
         },
         "new": {
           "rank": 1,
           "score": 4.57,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 2
+          }
         },
         "existing": {
           "rank": 6,
           "score": 12.03,
-          "companies": 6
+          "companies": 6,
+          "account_mix": {
+            "paying": 5,
+            "churned": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -4922,6 +5794,33 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "prospect": 11,
+        "trial": 5,
+        "unknown": 2,
+        "paying": 1
+      },
+      "company_ids": [
+        33,
+        92,
+        128,
+        135,
+        227,
+        229,
+        253,
+        257,
+        278,
+        287,
+        334,
+        344,
+        364,
+        385,
+        397,
+        399,
+        410,
+        418,
+        461
       ],
       "evidence": [
         {
@@ -5285,22 +6184,30 @@
         "trial": {
           "rank": 21,
           "score": 5.83,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -5380,6 +6287,31 @@
           "week": "2026-W39",
           "companies": 2
         }
+      ],
+      "account_mix": {
+        "prospect": 10,
+        "paying": 4,
+        "trial": 2,
+        "unknown": 1
+      },
+      "company_ids": [
+        2,
+        17,
+        33,
+        95,
+        108,
+        160,
+        299,
+        307,
+        315,
+        327,
+        341,
+        357,
+        405,
+        409,
+        416,
+        427,
+        447
       ],
       "evidence": [
         {
@@ -5688,22 +6620,32 @@
         "trial": {
           "rank": 37,
           "score": 2.17,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 16,
           "score": 5.62,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "paying": 4
+          }
         },
         "coach": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "prospect": 1
+          }
         }
       }
     },
@@ -5783,6 +6725,31 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "prospect": 7,
+        "trial": 7,
+        "paying_at_risk": 2,
+        "paying": 1
+      },
+      "company_ids": [
+        5,
+        32,
+        44,
+        54,
+        117,
+        138,
+        158,
+        165,
+        223,
+        240,
+        364,
+        389,
+        395,
+        413,
+        417,
+        428,
+        446
       ],
       "evidence": [
         {
@@ -6087,22 +7054,31 @@
         "trial": {
           "rank": 6,
           "score": 8.75,
-          "companies": 7
+          "companies": 7,
+          "account_mix": {
+            "trial": 7
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 19,
           "score": 4.78,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying_at_risk": 2,
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -6182,6 +7158,27 @@
           "week": "2026-W39",
           "companies": 2
         }
+      ],
+      "account_mix": {
+        "trial": 3,
+        "paying": 4,
+        "prospect": 5,
+        "unknown": 1
+      },
+      "company_ids": [
+        3,
+        27,
+        61,
+        100,
+        115,
+        119,
+        132,
+        250,
+        273,
+        288,
+        402,
+        426,
+        472
       ],
       "evidence": [
         {
@@ -6430,22 +7427,30 @@
         "trial": {
           "rank": 30,
           "score": 3.25,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "trial": 3
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 11,
           "score": 8.09,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "paying": 4
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -6525,6 +7530,29 @@
           "week": "2026-W39",
           "companies": 4
         }
+      ],
+      "account_mix": {
+        "prospect": 8,
+        "paying": 2,
+        "trial": 6
+      },
+      "company_ids": [
+        5,
+        17,
+        28,
+        32,
+        35,
+        40,
+        46,
+        50,
+        305,
+        309,
+        322,
+        361,
+        396,
+        400,
+        418,
+        454
       ],
       "evidence": [
         {
@@ -6816,22 +7844,32 @@
         "trial": {
           "rank": 12,
           "score": 6.75,
-          "companies": 6
+          "companies": 6,
+          "account_mix": {
+            "trial": 6
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -6911,6 +7949,30 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "paying": 1,
+        "trial": 6,
+        "prospect": 8,
+        "paying_at_risk": 1
+      },
+      "company_ids": [
+        6,
+        39,
+        42,
+        64,
+        107,
+        140,
+        153,
+        203,
+        264,
+        320,
+        339,
+        359,
+        382,
+        387,
+        451,
+        462
       ],
       "evidence": [
         {
@@ -7204,22 +8266,32 @@
         "trial": {
           "rank": 11,
           "score": 6.75,
-          "companies": 6
+          "companies": 6,
+          "account_mix": {
+            "trial": 6
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 1.56,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -7299,6 +8371,29 @@
           "week": "2026-W39",
           "companies": 3
         }
+      ],
+      "account_mix": {
+        "unknown": 1,
+        "paying": 2,
+        "trial": 5,
+        "prospect": 5,
+        "paying_at_risk": 1
+      },
+      "company_ids": [
+        21,
+        29,
+        49,
+        77,
+        135,
+        182,
+        187,
+        215,
+        228,
+        319,
+        377,
+        379,
+        447,
+        456
       ],
       "evidence": [
         {
@@ -7554,22 +8649,32 @@
         "trial": {
           "rank": 13,
           "score": 6.65,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": 3,
           "score": 2.71,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 2
+          }
         },
         "existing": {
           "rank": null,
           "score": 2.34,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -7649,6 +8754,24 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "prospect": 4,
+        "trial": 2,
+        "paying": 5
+      },
+      "company_ids": [
+        7,
+        25,
+        37,
+        82,
+        99,
+        169,
+        225,
+        295,
+        301,
+        374,
+        390
       ],
       "evidence": [
         {
@@ -7878,22 +9001,32 @@
         "trial": {
           "rank": 36,
           "score": 2.17,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 12,
           "score": 8.09,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "paying": 4
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -7973,6 +9106,27 @@
           "week": "2026-W39",
           "companies": 3
         }
+      ],
+      "account_mix": {
+        "trial": 6,
+        "prospect": 3,
+        "unknown": 1,
+        "paying": 1,
+        "churned": 1
+      },
+      "company_ids": [
+        28,
+        31,
+        32,
+        79,
+        101,
+        144,
+        151,
+        213,
+        243,
+        286,
+        291,
+        426
       ],
       "evidence": [
         {
@@ -8196,22 +9350,32 @@
         "trial": {
           "rank": 10,
           "score": 7.5,
-          "companies": 6
+          "companies": 6,
+          "account_mix": {
+            "trial": 6
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 2.93,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "churned": 1
+          }
         }
       }
     },
@@ -8291,6 +9455,27 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "paying": 2,
+        "prospect": 6,
+        "paying_at_risk": 2,
+        "trial": 3
+      },
+      "company_ids": [
+        69,
+        86,
+        105,
+        120,
+        147,
+        171,
+        179,
+        289,
+        349,
+        353,
+        388,
+        395,
+        469
       ],
       "evidence": [
         {
@@ -8548,22 +9733,31 @@
         "trial": {
           "rank": 31,
           "score": 3.25,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "trial": 3
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 13,
           "score": 7.03,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "paying": 2,
+            "paying_at_risk": 2
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -8643,6 +9837,26 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 5,
+        "prospect": 5,
+        "paying": 1,
+        "unknown": 1
+      },
+      "company_ids": [
+        18,
+        56,
+        98,
+        120,
+        160,
+        164,
+        249,
+        316,
+        323,
+        329,
+        374,
+        472
       ],
       "evidence": [
         {
@@ -8870,22 +10084,30 @@
         "trial": {
           "rank": 19,
           "score": 5.83,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -8964,6 +10186,23 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "prospect": 4,
+        "paying": 5,
+        "paying_at_risk": 1
+      },
+      "company_ids": [
+        17,
+        74,
+        80,
+        86,
+        150,
+        204,
+        259,
+        268,
+        428,
+        469
       ],
       "evidence": [
         {
@@ -9153,22 +10392,31 @@
         "trial": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 7,
           "score": 10.27,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "paying": 4,
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -9248,6 +10496,24 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 5,
+        "prospect": 7
+      },
+      "company_ids": [
+        84,
+        125,
+        146,
+        198,
+        220,
+        276,
+        281,
+        321,
+        359,
+        367,
+        433,
+        464
       ],
       "evidence": [
         {
@@ -9475,22 +10741,28 @@
         "trial": {
           "rank": 15,
           "score": 6.04,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -9570,6 +10842,24 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "prospect": 5,
+        "trial": 5,
+        "paying": 1
+      },
+      "company_ids": [
+        25,
+        63,
+        125,
+        133,
+        166,
+        167,
+        226,
+        258,
+        372,
+        379,
+        417
       ],
       "evidence": [
         {
@@ -9772,22 +11062,30 @@
         "trial": {
           "rank": 22,
           "score": 5.62,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 1.95,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -9867,6 +11165,24 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 5,
+        "paying": 3,
+        "prospect": 3
+      },
+      "company_ids": [
+        11,
+        17,
+        40,
+        148,
+        162,
+        183,
+        230,
+        251,
+        256,
+        348,
+        411
       ],
       "evidence": [
         {
@@ -10071,22 +11387,30 @@
         "trial": {
           "rank": 18,
           "score": 5.83,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 17,
           "score": 5.42,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -10166,6 +11490,23 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 4,
+        "prospect": 7
+      },
+      "company_ids": [
+        36,
+        55,
+        67,
+        141,
+        293,
+        306,
+        327,
+        383,
+        391,
+        434,
+        468
       ],
       "evidence": [
         {
@@ -10370,22 +11711,30 @@
         "trial": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": 2,
           "score": 3.38,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "trial": 3
+          }
         }
       }
     },
@@ -10465,6 +11814,24 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "paying": 2,
+        "trial": 3,
+        "prospect": 4,
+        "paying_at_risk": 1
+      },
+      "company_ids": [
+        14,
+        58,
+        72,
+        175,
+        197,
+        200,
+        255,
+        322,
+        366,
+        439
       ],
       "evidence": [
         {
@@ -10654,22 +12021,31 @@
         "trial": {
           "rank": 29,
           "score": 3.38,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "trial": 3
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 18,
           "score": 5.15,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying": 2,
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -10749,6 +12125,23 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 7,
+        "prospect": 4
+      },
+      "company_ids": [
+        9,
+        19,
+        32,
+        54,
+        101,
+        110,
+        123,
+        262,
+        362,
+        441,
+        472
       ],
       "evidence": [
         {
@@ -10949,22 +12342,28 @@
         "trial": {
           "rank": 7,
           "score": 8.46,
-          "companies": 7
+          "companies": 7,
+          "account_mix": {
+            "trial": 7
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -11042,6 +12441,20 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 2,
+        "paying_at_risk": 1,
+        "paying": 4
+      },
+      "company_ids": [
+        13,
+        53,
+        59,
+        90,
+        190,
+        209,
+        237
       ],
       "evidence": [
         {
@@ -11174,22 +12587,33 @@
         "trial": {
           "rank": 27,
           "score": 3.52,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 8,
           "score": 9.77,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "paying_at_risk": 1,
+            "paying": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -11269,6 +12693,24 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "prospect": 5,
+        "trial": 5,
+        "paying": 1
+      },
+      "company_ids": [
+        17,
+        48,
+        60,
+        180,
+        189,
+        191,
+        302,
+        424,
+        435,
+        436,
+        443
       ],
       "evidence": [
         {
@@ -11473,22 +12915,32 @@
         "trial": {
           "rank": 25,
           "score": 4.67,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "trial": 4
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         }
       }
     },
@@ -11567,6 +13019,22 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 8,
+        "paying": 2
+      },
+      "company_ids": [
+        4,
+        12,
+        67,
+        92,
+        97,
+        130,
+        151,
+        154,
+        173,
+        201
       ],
       "evidence": [
         {
@@ -11754,22 +13222,34 @@
         "trial": {
           "rank": 5,
           "score": 8.75,
-          "companies": 7
+          "companies": 7,
+          "account_mix": {
+            "trial": 7
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 1.95,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         }
       }
     },
@@ -11849,6 +13329,23 @@
           "week": "2026-W39",
           "companies": 3
         }
+      ],
+      "account_mix": {
+        "paying": 2,
+        "trial": 7,
+        "unknown": 1
+      },
+      "company_ids": [
+        17,
+        57,
+        58,
+        64,
+        89,
+        93,
+        114,
+        158,
+        203,
+        307
       ],
       "evidence": [
         {
@@ -12034,22 +13531,32 @@
         "trial": {
           "rank": 4,
           "score": 10.21,
-          "companies": 7
+          "companies": 7,
+          "account_mix": {
+            "trial": 7
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -12128,6 +13635,20 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "prospect": 5,
+        "paying": 3
+      },
+      "company_ids": [
+        21,
+        150,
+        233,
+        259,
+        264,
+        274,
+        362,
+        392
       ],
       "evidence": [
         {
@@ -12279,22 +13800,30 @@
         "trial": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 23,
           "score": 4.06,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 2
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -12372,6 +13901,19 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 2,
+        "prospect": 1,
+        "paying": 3
+      },
+      "company_ids": [
+        102,
+        112,
+        177,
+        186,
+        209,
+        409
       ],
       "evidence": [
         {
@@ -12487,22 +14029,32 @@
         "trial": {
           "rank": 34,
           "score": 2.17,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 9,
           "score": 9.14,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "prospect": 1
+          }
         }
       }
     },
@@ -12582,6 +14134,24 @@
           "week": "2026-W39",
           "companies": 2
         }
+      ],
+      "account_mix": {
+        "prospect": 2,
+        "trial": 5,
+        "paying": 2,
+        "unknown": 1
+      },
+      "company_ids": [
+        8,
+        17,
+        23,
+        54,
+        201,
+        213,
+        246,
+        252,
+        258,
+        416
       ],
       "evidence": [
         {
@@ -12767,22 +14337,32 @@
         "trial": {
           "rank": 17,
           "score": 5.83,
-          "companies": 5
+          "companies": 5,
+          "account_mix": {
+            "trial": 5
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -12862,6 +14442,23 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "paying": 1,
+        "trial": 2,
+        "prospect": 5,
+        "paying_at_risk": 1
+      },
+      "company_ids": [
+        29,
+        33,
+        92,
+        215,
+        324,
+        390,
+        409,
+        415,
+        456
       ],
       "evidence": [
         {
@@ -13032,22 +14629,33 @@
         "trial": {
           "rank": 38,
           "score": 2.08,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 25,
           "score": 3.79,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 1,
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "prospect": 1
+          }
         }
       }
     },
@@ -13127,6 +14735,22 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "prospect": 5,
+        "paying_at_risk": 1,
+        "paying": 1,
+        "trial": 1
+      },
+      "company_ids": [
+        179,
+        200,
+        227,
+        365,
+        383,
+        402,
+        404,
+        445
       ],
       "evidence": [
         {
@@ -13280,22 +14904,32 @@
         "trial": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 2.34,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -13375,6 +15009,22 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "unknown": 1,
+        "prospect": 4,
+        "trial": 4
+      },
+      "company_ids": [
+        27,
+        107,
+        121,
+        209,
+        231,
+        294,
+        325,
+        377,
+        386
       ],
       "evidence": [
         {
@@ -13553,22 +15203,28 @@
         "trial": {
           "rank": 23,
           "score": 5.25,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "trial": 4
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -13648,6 +15304,21 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "trial": 3,
+        "paying_at_risk": 1,
+        "paying": 1,
+        "prospect": 2
+      },
+      "company_ids": [
+        52,
+        69,
+        93,
+        168,
+        189,
+        328,
+        430
       ],
       "evidence": [
         {
@@ -13782,22 +15453,31 @@
         "trial": {
           "rank": 26,
           "score": 3.94,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "trial": 3
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 22,
           "score": 4.47,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying_at_risk": 1,
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -13877,6 +15557,23 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 2,
+        "prospect": 5,
+        "paying_at_risk": 1,
+        "paying": 1
+      },
+      "company_ids": [
+        34,
+        83,
+        127,
+        131,
+        331,
+        390,
+        396,
+        411,
+        461
       ],
       "evidence": [
         {
@@ -14047,22 +15744,32 @@
         "trial": {
           "rank": 32,
           "score": 2.17,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 1.56,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -14142,6 +15849,21 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "prospect": 6,
+        "paying": 1,
+        "trial": 1
+      },
+      "company_ids": [
+        75,
+        121,
+        262,
+        334,
+        369,
+        452,
+        467,
+        470
       ],
       "evidence": [
         {
@@ -14299,22 +16021,30 @@
         "trial": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 1.95,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -14394,6 +16124,21 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 1,
+        "prospect": 5,
+        "paying": 2
+      },
+      "company_ids": [
+        5,
+        72,
+        143,
+        255,
+        264,
+        337,
+        396,
+        471
       ],
       "evidence": [
         {
@@ -14545,22 +16290,30 @@
         "trial": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 27,
           "score": 2.71,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 2
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -14639,6 +16392,17 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "unknown": 1,
+        "trial": 1,
+        "paying": 2
+      },
+      "company_ids": [
+        27,
+        170,
+        188,
+        237
       ],
       "evidence": [
         {
@@ -14739,22 +16503,30 @@
         "trial": {
           "rank": null,
           "score": 2.34,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": 15,
           "score": 6.09,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying": 2
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -14832,6 +16604,15 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "paying": 4
+      },
+      "company_ids": [
+        43,
+        127,
+        144,
+        225
       ],
       "evidence": [
         {
@@ -14913,22 +16694,30 @@
         "trial": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 10,
           "score": 8.12,
-          "companies": 3
+          "companies": 3,
+          "account_mix": {
+            "paying": 3
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -15008,6 +16797,19 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 4,
+        "prospect": 1,
+        "unknown": 1
+      },
+      "company_ids": [
+        33,
+        87,
+        122,
+        185,
+        249,
+        287
       ],
       "evidence": [
         {
@@ -15125,22 +16927,28 @@
         "trial": {
           "rank": 14,
           "score": 6.19,
-          "companies": 4
+          "companies": 4,
+          "account_mix": {
+            "trial": 4
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -15220,6 +17028,17 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "paying_at_risk": 1,
+        "paying": 2,
+        "prospect": 1
+      },
+      "company_ids": [
+        17,
+        96,
+        205,
+        325
       ],
       "evidence": [
         {
@@ -15305,22 +17124,31 @@
         "trial": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": 24,
           "score": 3.79,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "paying_at_risk": 1,
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -15400,6 +17228,18 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "prospect": 2,
+        "trial": 2,
+        "paying": 1
+      },
+      "company_ids": [
+        111,
+        171,
+        209,
+        265,
+        271
       ],
       "evidence": [
         {
@@ -15517,22 +17357,30 @@
         "trial": {
           "rank": 33,
           "score": 2.17,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -15611,6 +17459,18 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "paying": 1,
+        "prospect": 1,
+        "paying_at_risk": 1,
+        "trial": 1
+      },
+      "company_ids": [
+        69,
+        204,
+        234,
+        428
       ],
       "evidence": [
         {
@@ -15694,22 +17554,32 @@
         "trial": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 1.3,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "existing": {
           "rank": null,
           "score": 2.34,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -15789,6 +17659,16 @@
           "week": "2026-W39",
           "companies": 1
         }
+      ],
+      "account_mix": {
+        "prospect": 3,
+        "trial": 1
+      },
+      "company_ids": [
+        122,
+        283,
+        301,
+        333
       ],
       "evidence": [
         {
@@ -15891,22 +17771,28 @@
         "trial": {
           "rank": null,
           "score": 1.56,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -15986,6 +17872,16 @@
           "week": "2026-W39",
           "companies": 0
         }
+      ],
+      "account_mix": {
+        "trial": 2,
+        "prospect": 2
+      },
+      "company_ids": [
+        125,
+        176,
+        294,
+        464
       ],
       "evidence": [
         {
@@ -16067,22 +17963,28 @@
         "trial": {
           "rank": 35,
           "score": 2.17,
-          "companies": 2
+          "companies": 2,
+          "account_mix": {
+            "trial": 2
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -16162,6 +18064,15 @@
           "companies": 0
         }
       ],
+      "account_mix": {
+        "paying": 1,
+        "prospect": 2
+      },
+      "company_ids": [
+        233,
+        274,
+        362
+      ],
       "evidence": [
         {
           "note_id": "md_4f34e2dea2",
@@ -16225,22 +18136,28 @@
         "trial": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 1.95,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     },
@@ -16321,6 +18238,16 @@
           "companies": 2
         }
       ],
+      "account_mix": {
+        "prospect": 1,
+        "trial": 1,
+        "paying_at_risk": 1
+      },
+      "company_ids": [
+        50,
+        178,
+        450
+      ],
       "evidence": [
         {
           "note_id": "md_de4f5d3ef4",
@@ -16386,22 +18313,30 @@
         "trial": {
           "rank": null,
           "score": 1.04,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "trial": 1
+          }
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 2.34,
-          "companies": 1
+          "companies": 1,
+          "account_mix": {
+            "paying_at_risk": 1
+          }
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     }
@@ -16482,6 +18417,13 @@
           "companies": 1
         }
       ],
+      "account_mix": {
+        "prospect": 2
+      },
+      "company_ids": [
+        408,
+        464
+      ],
       "evidence": [
         {
           "note_id": "md_984b177d9f",
@@ -16527,22 +18469,26 @@
         "trial": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "new": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "existing": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         },
         "coach": {
           "rank": null,
           "score": 0,
-          "companies": 0
+          "companies": 0,
+          "account_mix": {}
         }
       }
     }

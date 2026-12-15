@@ -26,31 +26,68 @@ STREAM_NAME = {"commercial-engine": "Commercial Engine", "mobile": "Mobile", "pr
 SOURCE_LABEL = {"gong": "Gong", "intercom": "Intercom", "in-app": "In-app", "manual": "Manual note"}
 KIND_LABEL = {"defect": "Defect", "gap": "Gap", "confusion": "Confusion", "pricing": "Pricing",
               "integration": "Integration", "adoption": "Adoption"}
-TYPE_STYLE = {"confusion": ("#FFF1E6", "#9A4A12"), "pricing": ("#EAF3F6", "#1F6177"),
-              "defect": ("#FCE8E8", "#A12B2B"), "adoption": ("#F3F3F4", "#3A3B3D"),
-              "gap": ("#F3F3F4", "#3A3B3D"), "integration": ("#EEF0F8", "#3B4A8C")}
-STATUS = {"released": ("Released", "#E3F2E8", "#1F5E39"), "being_built": ("Being built", "#E4F1F6", "#1F6177"),
-          "wip": ("WIP", "#FBF0DC", "#7A5210"), "not_started": ("Not started", "#F3F3F4", "#58595B")}
+TYPE_STYLE = {"confusion": ("#FFF1E6", "#9A4A12"), "pricing": ("#e7f2f4", "#096c7f"),
+              "defect": ("#FCE8E8", "#A12B2B"), "adoption": ("#f1f3f3", "#3a4547"),
+              "gap": ("#f1f3f3", "#3a4547"), "integration": ("#EEF0F8", "#3B4A8C")}
+STATUS = {"released": ("Released", "#E3F2E8", "#1F5E39"), "being_built": ("Being built", "#e7f2f4", "#096c7f"),
+          "wip": ("WIP", "#FBF0DC", "#7A5210"), "not_started": ("Not started", "#f1f3f3", "#626f72")}
 ACTED_ON = ("released", "being_built", "wip")
+VAL: dict = {"avg_arr": {}, "retention": ["paying", "paying_at_risk"], "pipeline": ["trial", "prospect"]}
+VALUE_TIP = "Demo estimate: companies raising it, by account type, times a placeholder average ARR. Not real revenue."
+DEFS: dict = {"types": {}, "statuses": {}}   # filled by render_app from taxonomy/definitions.yaml
 SEVERITY = {"churn-threatening": 3, "strong": 2, "mild": 1}
+
+
+def money(n: float) -> str:
+    if n >= 1_000_000:
+        return f"${n / 1_000_000:.1f}M"
+    if n >= 10_000:
+        return f"${n / 1000:.0f}K"
+    if n >= 1000:
+        return f"${n / 1000:.1f}K"
+    return f"${n:.0f}"
+
+
+def est_value(mix: dict) -> dict:
+    """Demo estimate of ARR attached to a set of companies, from their account-type counts."""
+    avg = VAL["avg_arr"]
+    ret = sum(mix.get(k, 0) * avg.get(k, 0) for k in VAL["retention"])
+    pipe = sum(mix.get(k, 0) * avg.get(k, 0) for k in VAL["pipeline"])
+    return {"retention": ret, "pipeline": pipe, "total": ret + pipe,
+            "n_ret": sum(mix.get(k, 0) for k in VAL["retention"]),
+            "n_pipe": sum(mix.get(k, 0) for k in VAL["pipeline"])}
+
+
+def captured_value(ctx: dict) -> dict:
+    """Demo estimate of ARR attached to every request marked Released, each company once."""
+    buckets = ctx["agg"].get("company_buckets", [])
+    seen: set = set()
+    mix: dict = {}
+    for r in ctx["released"]:
+        for i in r.get("company_ids", []):
+            if i not in seen:
+                seen.add(i)
+                mix[buckets[i]] = mix.get(buckets[i], 0) + 1
+    return est_value(mix)
 
 
 def esc(s) -> str:
     return H.escape("" if s is None else str(s))
 
 
-def chip(text: str, bg: str, fg: str, extra: str = "") -> str:
-    return f'<span class="chip" style="background:{bg};color:{fg}{extra}">{esc(text)}</span>'
+def chip(text: str, bg: str, fg: str, extra: str = "", tip: str = "") -> str:
+    tipattr = f' data-tip="{esc(tip)}"' if tip else ""
+    return f'<span class="chip" style="background:{bg};color:{fg}{extra}"{tipattr}>{esc(text)}</span>'
 
 
 def type_chip(kind: str, prefix: str = "") -> str:
-    bg, fg = TYPE_STYLE.get(kind, ("#F3F3F4", "#3A3B3D"))
-    return chip(prefix + KIND_LABEL.get(kind, kind), bg, fg)
+    bg, fg = TYPE_STYLE.get(kind, ("#f1f3f3", "#3a4547"))
+    return chip(prefix + KIND_LABEL.get(kind, kind), bg, fg, tip=DEFS["types"].get(kind, ""))
 
 
 def status_chip(status: str, prefix: str = "") -> str:
     label, bg, fg = STATUS.get(status, STATUS["not_started"])
-    return chip(prefix + label, bg, fg)
+    return chip(prefix + label, bg, fg, tip=DEFS["statuses"].get(status, ""))
 
 
 def short_date(iso: str) -> str:
@@ -89,8 +126,8 @@ def intensity_cell(c: dict) -> str:
         parts.append(f"{mild} mild")
     label = " · ".join(parts) or "no notes"
     sw = (strong / tot * 100) if tot else 0
-    return (f'<span class="ibar"><span style="width:{sw:.0f}%;background:#262626"></span>'
-            f'<span style="width:{100 - sw:.0f}%;background:#BFC4CE"></span></span>'
+    return (f'<span class="ibar"><span style="width:{sw:.0f}%;background:#1c2628"></span>'
+            f'<span style="width:{100 - sw:.0f}%;background:#c6cecf"></span></span>'
             f'<span class="isub">{label}</span>')
 
 
@@ -150,10 +187,12 @@ def req_row(ctx: dict, r: dict, stage: str = "all") -> str:
     if stage == "all":
         rank, cos = r.get("rank"), r["companies"]
         move = move_cell(r, ctx["avail3"])
+        val = est_value(r.get("account_mix", {}))
     else:
         cut = r["by_stage"][stage]
         rank, cos = cut["rank"], cut["companies"]
         move = '<span class="mv flat">—</span>'
+        val = est_value(cut.get("account_mix", {}))
     return (
         f'<a class="row" href="#req-{esc(r["id"])}" data-type="{esc(r["kind"])}" data-area="{esc(r["area_name"])}" '
         f'data-name="{esc(r["name"].lower())}">'
@@ -161,6 +200,7 @@ def req_row(ctx: dict, r: dict, stage: str = "all") -> str:
         f'<span class="nm"><b>{esc(r["name"])}</b><i>{esc(r["area_name"])}</i></span>'
         f'<span>{type_chip(r["kind"])}</span>'
         f'<span class="cos">{cos}</span>'
+        f'<span class="val"><b>{money(val["total"])}</b><i>keep {money(val["retention"])} · win {money(val["pipeline"])}</i></span>'
         f'<span>{move}</span>'
         f'<span class="int">{intensity_cell(intensity_counts(r["evidence"], stage))}</span>'
         f'<span class="stc" data-rid="{esc(r["id"])}">{status_chip(st["status"])}</span>'
@@ -168,7 +208,7 @@ def req_row(ctx: dict, r: dict, stage: str = "all") -> str:
 
 
 ROW_HEAD = ('<div class="row head"><span>#</span><span>Request</span><span>Type</span><span>Companies</span>'
-            '<span>3-week move</span><span>Intensity</span><span>Status</span></div>')
+            f'<span data-tip="{esc(VALUE_TIP)}">Est. ARR</span><span>3-week move</span><span>Intensity</span><span>Status</span></div>')
 
 
 def stage_tables(ctx: dict) -> str:
@@ -197,9 +237,9 @@ def kpis(ctx: dict) -> str:
     top10, acted = ctx["top10"], ctx["acted"]
     counts = {k: sum(1 for r in top10 if st(r["id"])["status"] == k) for k in ACTED_ON}
     seg = "".join(f'<div style="width:{counts[k] * 10}%;background:{c}"></div>'
-                  for k, c in (("released", "#2E7D4F"), ("being_built", "#2F8BAA"), ("wip", "#C98A1B")))
+                  for k, c in (("released", "#2E7D4F"), ("being_built", "#0b7f95"), ("wip", "#C98A1B")))
     cap = f'{counts["released"]} released · {counts["being_built"]} being built · {counts["wip"]} WIP'
-    live = ctx["live"]
+    cap = captured_value(ctx)
     return f"""
 <section class="kpis" aria-label="Loop health">
   <div class="card kpi"><div class="eyebrow">Requests tracked</div><div class="big">{len(ctx["ranked"])}</div>
@@ -209,9 +249,9 @@ def kpis(ctx: dict) -> str:
   <div class="card kpi"><div class="eyebrow">Loop closed</div>
     <div class="big" id="k-closed">{len(ctx["told"])} of {len(ctx["released"])}</div>
     <div class="sub">released fixes told to customers</div></div>
-  <div class="card kpi"><div class="eyebrow">Sources listening</div>
-    <div class="big">{len(live)} <span class="of">of {len(ctx["sources"])}</span></div>
-    <div class="sub">{esc(", ".join(s["name"].replace(" calls", "").replace(" conversations", "").replace(" notes", "") for s in live))}</div></div>
+  <div class="card kpi"><div class="eyebrow" data-tip="ARR attached to requests marked Released, each company counted once. Demo estimate.">Value captured</div>
+    <div class="big accent" id="k-val">{money(cap["total"])}</div>
+    <div class="sub" id="k-valcap">kept {money(cap["retention"])} · won {money(cap["pipeline"])}. From requests we solved.</div></div>
 </section>"""
 
 
@@ -224,13 +264,13 @@ def side_panels(ctx: dict) -> str:
     told = sum(1 for r in top10 if st(r["id"]).get("told_at"))
     loop = "".join(
         f'<div class="lrow" data-loop="{lab.lower()}"><span>{lab}</span><span class="trk"><span style="width:{n * 10}%;'
-        f'background:{"#C98A1B" if lab == "Told" else "#2F8BAA"}"></span></span><b>{n}</b></div>'
+        f'background:{"#C98A1B" if lab == "Told" else "#0b7f95"}"></span></span><b>{n}</b></div>'
         for lab, n in (("Heard", heard), ("Prioritized", prioritized), ("Shipped", shipped), ("Told", told)))
     areas = agg["areas"][:6]
     amax = areas[0]["score_total"] if areas else 1
     area_rows = "".join(
         f'<div class="arow"><div><span>{esc(a["name"])}</span><b>{a["score_total"]}</b></div>'
-        f'<span class="trk thin"><span style="width:{a["score_total"] / amax * 100:.0f}%;background:#2F8BAA"></span></span></div>'
+        f'<span class="trk thin"><span style="width:{a["score_total"] / amax * 100:.0f}%;background:#0b7f95"></span></span></div>'
         for a in areas)
     rising = "".join(
         f'<a class="crow" href="#req-{esc(c["id"])}"><span>{esc(c["name"])}</span>'
@@ -255,18 +295,13 @@ def overview_view(ctx: dict) -> str:
         for s in STAGES)
     return f"""
 <div class="hero">
-  <div><div class="eyebrow">What customers are telling us</div>
-    <h1>Every request, ranked by who's feeling it</h1></div>
+  <div><h1>What customers are telling us</h1></div>
   <div class="segs" role="group" aria-label="Customer stage">{stage_btns}</div>
 </div>
-<div class="cutby"><span>Cut by</span>
-  <a class="pillbtn" href="#requests">Tool: All</a><a class="pillbtn" href="#requests">Type: All</a>
-  <a class="pillbtn" href="#sources">Source: {len(ctx["live"])} live</a>
-  <span>Ranked by companies, weighted by intensity</span></div>
 {kpis(ctx)}
 <div class="cols">
   <section class="card main-card" aria-label="Ranked requests">
-    <div class="cardhead"><h2>Top requests</h2><a href="#requests">See all {len(ctx["ranked"])}</a></div>
+    <div class="cardhead"><h2>Top requests</h2><span class="hlinks"><a href="#methodology">How this is ranked</a><a href="#requests">See all {len(ctx["ranked"])}</a></span></div>
     <div class="scroll"><div class="tbl">{ROW_HEAD}{stage_tables(ctx)}</div></div>
   </section>
   {side_panels(ctx)}
@@ -308,6 +343,7 @@ def detail_view(ctx: dict, r: dict) -> str:
     agg, st = ctx["agg"], ctx["st"](r["id"])
     status = st["status"]
     rank = r.get("rank")
+    val = est_value(r.get("account_mix", {}))
     eyebrow = (f"Rank #{rank}" if rank else "Emerging") + f" · {esc(r['area_name'])}"
     stage_chip_text = stage_mix(r)
     # loop stepper
@@ -372,23 +408,23 @@ def detail_view(ctx: dict, r: dict) -> str:
     cmax = max(cuts.values()) or 1
     stage_rows = "".join(
         f'<div class="srow"><span>{STAGE_LABEL[s]}</span><span class="trk thin"><span style="width:{n / cmax * 100:.0f}%;'
-        f'background:#2F8BAA"></span></span><b>{n}</b></div>' for s, n in cuts.items())
+        f'background:#0b7f95"></span></span><b>{n}</b></div>' for s, n in cuts.items())
     owner = esc(st.get("owner")) if st.get("owner") else '<span class="ph">[Pod / owner]</span>'
     route = esc(st.get("route") or "Product project")
     return f"""
 <a class="back" href="#requests">← All requests</a>
 <div class="hero top">
   <div class="grow"><div class="eyebrow">{eyebrow}</div><h1>{esc(r["name"])}</h1>
-    <div class="chips">{type_chip(r["kind"], "Type: ")}{chip("Tool: " + r["area_name"], "#F3F3F4", "#3A3B3D")}
-      {chip(stage_chip_text, "#F3F3F4", "#3A3B3D")}<span class="stc" data-rid="{esc(r["id"])}" data-prefix="Status: ">{status_chip(status, "Status: ")}</span></div></div>
+    <div class="chips">{type_chip(r["kind"], "Type: ")}{chip("Tool: " + r["area_name"], "#f1f3f3", "#3a4547")}
+      {chip(stage_chip_text, "#f1f3f3", "#3a4547")}<span class="stc" data-rid="{esc(r["id"])}" data-prefix="Status: ">{status_chip(status, "Status: ")}</span></div></div>
   <div class="btns">
 <div class="menuwrap" data-status-wrap data-rid="{esc(r["id"])}">
       <button type="button" class="btn statebtn" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Status">
         <span class="sbl" data-status-label>Not started</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
       <div class="menu" role="menu" hidden>
-        <button type="button" role="menuitemradio" data-status-opt="not_started"><i class="sd" style="background:#BFC4CE"></i>Not started<em></em></button>
+        <button type="button" role="menuitemradio" data-status-opt="not_started"><i class="sd" style="background:#c6cecf"></i>Not started<em></em></button>
         <button type="button" role="menuitemradio" data-status-opt="wip"><i class="sd" style="background:#C98A1B"></i>WIP<em></em></button>
-        <button type="button" role="menuitemradio" data-status-opt="being_built"><i class="sd" style="background:#2F8BAA"></i>Being built<em></em></button>
+        <button type="button" role="menuitemradio" data-status-opt="being_built"><i class="sd" style="background:#0b7f95"></i>Being built<em></em></button>
         <button type="button" role="menuitemradio" data-status-opt="released"><i class="sd" style="background:#2E7D4F"></i>Released<em></em></button></div></div>
     <div class="menuwrap">
       <button type="button" class="btn ghost dots" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="More actions">⋯</button>
@@ -405,6 +441,8 @@ def detail_view(ctx: dict, r: dict) -> str:
       <div class="card sig"><div class="eyebrow">Companies</div><div class="big">{r["companies"]}</div></div>
       <div class="card sig"><div class="eyebrow">Weeks heard</div><div class="big">{r["weeks_present"]} <span class="of">of {r["weeks_in_range"]}</span></div></div>
       <div class="card sig"><div class="eyebrow">Score</div><div class="big">{r["friction_score"]:.2f}</div></div>
+      <div class="card sig"><div class="eyebrow" data-tip="{esc(VALUE_TIP)}">Retention exposure</div><div class="big">{money(val["retention"])}</div><div class="sub">{val["n_ret"]} paying compan{"y" if val["n_ret"] == 1 else "ies"}</div></div>
+      <div class="card sig"><div class="eyebrow" data-tip="{esc(VALUE_TIP)}">Pipeline exposure</div><div class="big">{money(val["pipeline"])}</div><div class="sub">{val["n_pipe"]} trial or prospect compan{"y" if val["n_pipe"] == 1 else "ies"}</div></div>
       <div class="card sig"><div class="eyebrow">Seats affected</div><div class="big ph" title="No per-company seat count in the data yet">[SEATS]</div></div>
     </section>
     <section class="card pad" aria-label="Weekly trend">
@@ -429,6 +467,170 @@ def detail_view(ctx: dict, r: dict) -> str:
 </div>"""
 
 
+
+def _w(x) -> str:
+    return f"{x:g}"
+
+
+def methodology_view(ctx: dict, ranking: dict) -> str:
+    cov = ctx["agg"]["coverage"]
+    w = (ranking or {}).get("weights", {})
+    inten, src, acct = w.get("intensity", {}), w.get("source", {}), w.get("account", {})
+    boost = (ranking or {}).get("persistence", {}).get("max_boost", 0.5)
+    g = (ranking or {}).get("guardrails", {})
+    minc, mins = g.get("min_companies", 3), g.get("min_companies_stage", 2)
+    nweeks, notes, unl = len(cov["weeks"]), cov["notes"], cov.get("unlabeled_notes", 0)
+    top = inten.get("churn-threatening", 3) * src.get("volunteered", 1.5) * acct.get("paying_at_risk", 1.5)
+    low = inten.get("mild", 1) * src.get("convened", 1) * acct.get("prospect", 1)
+
+    def rows(items):
+        return "".join(f"<tr><td>{label}</td><td>{note}</td><td class='num'>×{_w(val)}</td></tr>" for label, note, val in items)
+
+    inten_rows = rows([("Mild", "A question or a passing mention", inten.get("mild", 1)),
+                       ("Strong", "Clear frustration or a blocker", inten.get("strong", 1.5)),
+                       ("Churn-threatening", "Says they may leave, or is asking for a refund", inten.get("churn-threatening", 3))])
+    src_rows = rows([("Convened", "We asked, on a Gong call or in an Intercom chat", src.get("convened", 1)),
+                     ("Volunteered", "They wrote in on their own, for example in-app", src.get("volunteered", 1.5))])
+    acct_rows = rows([("Prospect, trial or unknown", "Not a paying customer yet", acct.get("prospect", 1)),
+                      ("Paying", "A paying customer", acct.get("paying", 1.25)),
+                      ("Paying, at risk", "Paying, but looks like a Ghost or Struggler", acct.get("paying_at_risk", 1.5)),
+                      ("Churned", "Left us", acct.get("churned", 1.25))])
+    _lab = {"paying": "Paying customer", "paying_at_risk": "Paying, at risk", "trial": "Trial", "prospect": "Prospect"}
+    _bucket = {"paying": "Keep", "paying_at_risk": "Keep", "trial": "Win", "prospect": "Win"}
+    value_rows = "".join(f"<tr><td>{_lab[k]}</td><td>{_bucket[k]}</td><td class='num'>{money(VAL['avg_arr'].get(k, 0))} each</td></tr>"
+                         for k in ("paying", "paying_at_risk", "trial", "prospect"))
+    defs_html = "".join(f"<dt>{chip(KIND_LABEL.get(k, k), *TYPE_STYLE.get(k, ('#f1f3f3', '#3a4547')))}</dt><dd>{esc(DEFS['types'][k])}</dd>"
+                        for k in KIND_LABEL if DEFS["types"].get(k))
+    defs_html += "".join(f"<dt>{chip(STATUS[k][0], STATUS[k][1], STATUS[k][2])}</dt><dd>{esc(DEFS['statuses'][k])}</dd>"
+                         for k in STATUS if DEFS["statuses"].get(k))
+    return f"""
+<div class="hero"><div><div class="eyebrow">How the numbers work</div><h1>Methodology</h1></div></div>
+<div class="doc">
+  <section class="card pad">
+    <h2>The ranking in one sentence</h2>
+    <p class="lead">A request's score is the number of <b>different companies</b> raising it. Each company counts more when its feedback was
+    severe, volunteered, or from an account we can't afford to lose, and the total is boosted a little when the request keeps coming back week after week.</p>
+    <p>We rank on friction instead of raw note counts because counting notes has four known problems: one chatty account can count three times,
+    a busy sales week inflates whatever prospects ask about, a passing question counts the same as a threat to cancel, and a one-week spike looks like a long-running problem.</p>
+  </section>
+
+  <section class="card pad">
+    <h2>How a score is built</h2>
+    <ol class="steps-list">
+      <li><b>Count companies, not notes.</b> Each company counts once per request, however many notes it produced.</li>
+      <li><b>Weight each company.</b> Weight is intensity × source × account, using that company's strongest note on the request.</li>
+      <li><b>Add up the companies.</b></li>
+      <li><b>Boost for persistence.</b> Multiply by 1 + {_w(boost)} × (weeks the request appeared ÷ weeks reported). Heard every week earns up to a {boost * 100:.0f}% boost, and a one-week spike earns almost none.</li>
+    </ol>
+    <div class="grid3">
+      <div><h3>Intensity</h3><div class="scroll"><table class="mtbl"><tbody>{inten_rows}</tbody></table></div></div>
+      <div><h3>Source</h3><div class="scroll"><table class="mtbl"><tbody>{src_rows}</tbody></table></div></div>
+      <div><h3>Account</h3><div class="scroll"><table class="mtbl"><tbody>{acct_rows}</tbody></table></div></div>
+    </div>
+    <p class="callout"><b>Worked example.</b> A paying at-risk customer who volunteers a churn-threatening complaint weighs
+    {_w(inten.get("churn-threatening", 3))} × {_w(src.get("volunteered", 1.5))} × {_w(acct.get("paying_at_risk", 1.5))} = <b>{_w(round(top, 2))}</b>.
+    A prospect asking a mild question on a sales call weighs <b>{_w(round(low, 2))}</b>. The spread is wide on purpose, and the one-company-once rule stops any single account from dominating.</p>
+  </section>
+
+  <section class="card pad">
+    <h2>Estimated value (demo)</h2>
+    <p class="callout"><b>These dollar figures are placeholders.</b> They show how the dashboard will look once real revenue is connected. They are not real revenue.</p>
+    <p>For each request, the estimate is the number of companies raising it, by account type, times an average ARR for that type. It is shown as two numbers, because they mean different things:</p>
+    <ul>
+      <li><b>Keep (retention exposure):</b> paying customers raising it. This is revenue we could lose.</li>
+      <li><b>Win (pipeline exposure):</b> trials and prospects raising it. This is revenue we could win.</li>
+    </ul>
+    <div class="scroll"><table class="mtbl"><tbody>{value_rows}</tbody></table></div>
+    <ul>
+      <li><b>Not a forecast.</b> There are no win or churn probabilities in it. It is the revenue attached to the people who raised the request.</li>
+      <li><b>Not added across requests.</b> One company can raise several requests and counts in each, so the list's values overlap. The Value captured card counts each company once across every request marked Released.</li>
+      <li><b>Separate from the ranking.</b> Value does not change the friction score, so the ranking stays explainable.</li>
+      <li><b>Not valued:</b> churned accounts and accounts with no known account type.</li>
+      <li><b>Coming:</b> real per-company ARR and seat counts from Omni and HubSpot will replace these averages.</li>
+    </ul>
+  </section>
+
+  <section class="card pad">
+    <h2>Guardrails</h2>
+    <ul>
+      <li><b>Minimum evidence.</b> A request needs at least {minc} companies to be ranked. Below that it is listed as Emerging, so one loud note can't take a top slot.</li>
+      <li><b>Stage views are smaller slices.</b> When you filter the Overview by customer stage, a request needs at least {mins} companies in that stage to appear.</li>
+      <li><b>The ingredients are always visible.</b> Companies, intensity mix and the weekly trend sit next to every score, so any rank can be questioned in one glance.</li>
+      <li><b>Weights live in a config file,</b> not in code, so they can be tuned openly. Changing them moves the ranking, so changes should be rare and announced.</li>
+    </ul>
+  </section>
+
+  <section class="card pad">
+    <h2>What is deliberately not in the score</h2>
+    <ul>
+      <li><b>Trend.</b> Rising or fading is shown separately, so the ranking doesn't reshuffle every week.</li>
+      <li><b>Type.</b> Defects, gaps, confusion, pricing, integration and adoption rank together, since friction is friction to a customer. The Requests page filters by type and tool.</li>
+      <li><b>Praise and motivations.</b> These are tracked apart and never compete with friction.</li>
+    </ul>
+  </section>
+
+  <section class="card pad">
+    <h2>Reading the columns</h2>
+    <dl class="defs">
+      <dt>Companies</dt><dd>Distinct companies that raised the request in the reported weeks.</dd>
+      <dt>3-week move</dt><dd>Where the request ranked three reports ago. ▲ means it climbed, ▼ means it fell, Held means the same rank, New means it wasn't ranked then. It counts reports, not calendar weeks, because some weeks have no report.</dd>
+      <dt>Intensity</dt><dd>The mix of notes by severity. Notes, not companies, so one company with several notes shows several. It does not change the score directly.</dd>
+      <dt>Where friction clusters</dt><dd>The sum of scores for every request in a product area. It shows where pain concentrates, not how many requests exist.</dd>
+      <dt>Climbing fastest</dt><dd>The three requests that gained the most places over the last three reports.</dd>
+    </dl>
+  </section>
+
+  <section class="card pad">
+    <h2>Types and statuses</h2>
+    <p>Hover any Type or Status chip in the app to see these.</p>
+    <dl class="defs">{defs_html}</dl>
+  </section>
+
+  <section class="card pad">
+    <h2>Customer stage</h2>
+    <p>The Trials, New, Existing and Coaches views re-rank requests using only notes from that stage. In this demo, stage is a stand-in worked out from the
+    report's segment column:</p>
+    <ul>
+      <li><b>Coaches:</b> coach or partner segment.</li>
+      <li><b>Trials:</b> trial segment or trial lifecycle.</li>
+      <li><b>New:</b> newcomer segment or archetype.</li>
+      <li><b>Existing:</b> paying, churned, or an established archetype such as Solid Operator, Power User, Ghost or Struggler.</li>
+    </ul>
+    <p>Notes that fit none of these have no stage and appear only under All. The real version should use the planned HubSpot customer segmentation instead of this stand-in.
+    The New and Coaches views are small ({cov["stage_notes"].get("new", 0)} and {cov["stage_notes"].get("coach", 0)} notes), so read them with care.</p>
+  </section>
+
+  <section class="card pad">
+    <h2>Status and the loop</h2>
+    <dl class="defs">
+      <dt>Heard</dt><dd>Automatic. The request appears in customer feedback.</dd>
+      <dt>Prioritized</dt><dd>Someone has put it in the plan: status is WIP, Being built or Released.</dd>
+      <dt>Shipped</dt><dd>Status is Released.</dd>
+      <dt>Told</dt><dd>The customers who raised it have been told, for example through the What's New newsletter.</dd>
+    </dl>
+    <p>Status is set by hand for now, on each request's page. In this demo, the starting values are examples and changes are saved only in your browser.</p>
+  </section>
+
+  <section class="card pad">
+    <h2>Where the data comes from</h2>
+    <p>This build covers <b>{notes}</b> customer notes across {nweeks} weekly reports (the weeks in between had no report), drawn from three live sources: Gong calls, Intercom conversations and Productboard notes.
+    Each note is read by a model that summarises it, matches it to a request and judges its intensity. Those judgments are auditable but not guaranteed, so the room should be able to question them.
+    {unl} notes didn't fit any request yet and aren't ranked. Nine more sources are planned and appear on the Sources page.</p>
+    <p>Company and contact names in this demo are fictional.</p>
+  </section>
+
+  <section class="card pad">
+    <h2>Known limits</h2>
+    <ul>
+      <li><b>No seat counts yet.</b> The account weights are a stand-in. The plan is to weight account size once, by seat count, instead of stacking account value on top of it, so the account factor above is expected to change.</li>
+      <li><b>Coverage is partial.</b> Core-workflow feedback is under-represented until more sources connect, and no weighting fixes a population that isn't there.</li>
+      <li><b>Trial calls are thin.</b> Some trial and prospect conversations don't make it into the notes.</li>
+      <li><b>Stage is approximate</b> in this demo, as described above.</li>
+    </ul>
+  </section>
+</div>"""
+
+
 def shipped_view(ctx: dict) -> str:
     return """
 <div class="hero"><div><div class="eyebrow">Fixes that came from customer feedback</div><h1>Shipped</h1></div></div>
@@ -444,7 +646,7 @@ def sources_view(ctx: dict, reports: list[dict]) -> str:
         via = s.get("via")
         detail = s.get("detail") or ("Direct connection" if via == "direct" else f"via {via}" if via else "")
         cards += (f'<div class="card pad src"><div class="srchead"><b>{esc(s["name"])}</b>'
-                  f'{chip("Live", "#E3F2E8", "#1F5E39") if live else chip("Pending", "#F3F3F4", "#58595B")}</div>'
+                  f'{chip("Live", "#E3F2E8", "#1F5E39") if live else chip("Pending", "#f1f3f3", "#626f72")}</div>'
                   f'<span class="sub">{esc(detail) if detail else "&nbsp;"}</span></div>')
     opts, arts = "", ""
     by_stream: dict[str, list] = {}
@@ -493,14 +695,14 @@ def gate_parts(password: str) -> tuple[str, str, str]:
   <button type="submit">Enter</button><p id="pw-error">Wrong password.</p>
 </form></div>"""
     css = """
-#pw-gate{position:fixed;inset:0;z-index:100;background:#F7F8FB;display:flex;align-items:center;justify-content:center;padding:20px}
-#pw-form{background:#fff;border:1px solid #DDDFE7;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.08);padding:34px 30px;max-width:340px;width:100%;text-align:center}
+#pw-gate{position:fixed;inset:0;z-index:100;background:#f7f7f6;display:flex;align-items:center;justify-content:center;padding:20px}
+#pw-form{background:#fff;border:1px solid #dde3e4;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.08);padding:34px 30px;max-width:340px;width:100%;text-align:center}
 #pw-form .mark{font-weight:800;font-size:30px;margin-bottom:6px}
 #pw-form h1{font-size:20px;margin:0 0 6px}
-#pw-form p{font-size:13px;color:#58595B;margin:0 0 16px}
-#pw-input{width:100%;padding:11px 12px;border:1px solid #BFC4CE;border-radius:8px;font:400 14px Poppins,system-ui,sans-serif;margin-bottom:12px}
-#pw-input:focus{outline:2px solid #2F8BAA;outline-offset:1px}
-#pw-form button{width:100%;padding:11px;border:0;border-radius:8px;background:#2F8BAA;color:#fff;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}
+#pw-form p{font-size:13px;color:#626f72;margin:0 0 16px}
+#pw-input{width:100%;padding:11px 12px;border:1px solid #c6cecf;border-radius:8px;font:400 14px Poppins,system-ui,sans-serif;margin-bottom:12px}
+#pw-input:focus{outline:2px solid #0b7f95;outline-offset:1px}
+#pw-form button{width:100%;padding:11px;border:0;border-radius:8px;background:#0b7f95;color:#fff;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}
 #pw-error{display:none;color:#A12B2B;margin:12px 0 0!important;font-size:13px}
 #pw-error.show{display:block}
 body.pw-locked #app{display:none}
@@ -523,27 +725,33 @@ body:not(.pw-locked) #pw-gate{display:none}
     return markup, css, script
 
 
+KLIM_FACES = """
+@font-face{font-family:'KT Soehne';src:url('assets/fonts/klim-test/test-soehne-vf-roman.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'KT Soehne Mono';src:url('assets/fonts/klim-test/test-soehne-mono-vf-roman.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
+"""
+
 CSS = """
-:root{--ink:#262626;--muted:#58595B;--line:#DDDFE7;--slate:#BFC4CE;--mist:#F3F3F4;--ice:#F7F8FB;--blue:#2F8BAA;--blue-ink:#226a83;--green:#2E7D4F;--red:#A12B2B;--amber:#C98A1B}
+:root{--ink:#1c2628;--muted:rgba(28,38,40,.66);--line:#dde3e4;--slate:#c6cecf;--mist:#f1f3f3;--ice:#f8f7f4;--page:#f5f3f0;--blue:#0b7f95;--blue-ink:#096c7f;--green:#2E7D4F;--red:#A12B2B;--amber:#C98A1B}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--ice)}
-body{margin:0;background:var(--ice);color:var(--ink);font:400 14px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}a:hover{color:var(--blue-ink)}
+html{background:var(--page)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:where(body,body *){letter-spacing:.01em}
+a{color:#096c7f}a:hover{color:#075a69}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 h1,h2,h3{margin:0;text-wrap:balance}
-h1{font-size:34px;line-height:1.2;font-weight:700;margin-top:8px}
-h2{font-size:18px;font-weight:600}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:34px;line-height:1.2;font-weight:500;margin-top:8px}
+h2{font-size:18px;line-height:1.5;font-weight:500}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .sub{font-size:13px;color:var(--muted)}
 .fine{font-size:12px;color:var(--muted);margin:10px 0 0}
 .page{max-width:1360px;margin:0 auto;padding:0 32px}
 header.top-bar{background:var(--ink);color:#fff}
 header.top-bar .page{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.brand{display:flex;align-items:center;gap:18px;font-weight:500;font-size:15px}
 .brand img{height:24px;width:auto;display:block;filter:brightness(0) invert(1)}
 nav.tabs{display:flex;gap:4px;flex-wrap:wrap;flex-grow:1}
-nav.tabs a{color:var(--slate);padding:8px 14px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:400}
+nav.tabs a{color:var(--slate);padding:8px 14px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:400}
 nav.tabs a.on{color:#fff;background:rgba(255,255,255,.12);font-weight:500}
 nav.tabs a:hover{color:#fff}
 .upd{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.12);border-radius:16px;padding:6px 14px}
@@ -551,19 +759,17 @@ nav.tabs a:hover{color:#fff}
 main.page{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
 [data-view][hidden]{display:none}
 [data-view]{display:flex;flex-direction:column;gap:28px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px}
 .pad{padding:20px}
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
 .hero.top{align-items:flex-start}.grow{min-width:0}
-.segs{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px}
-.seg{border:0;border-radius:7px;padding:8px 14px;font:500 13px Poppins,system-ui,sans-serif;cursor:pointer;min-height:36px;background:transparent;color:var(--ink)}
+.segs{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg{border:0;border-radius:999px;padding:8px 14px;font:500 13px Poppins,system-ui,sans-serif;cursor:pointer;min-height:36px;background:transparent;color:var(--ink)}
 .seg.on{background:var(--ink);color:#fff}
 .seg:not(.on):hover{background:var(--mist)}
-.cutby{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
-.pillbtn{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:17px;background:#fff;border:1px solid var(--slate);color:var(--ink);text-decoration:none;font-size:12px;font-weight:500}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .kpi{padding:20px}
-.big{font-size:36px;font-weight:700;margin-top:6px;line-height:1.15}
+.big{font-size:36px;font-weight:500;margin-top:6px;line-height:1.15}
 .big.accent{color:var(--blue)}.of{font-size:18px;color:var(--muted);font-weight:500}
 .ph{color:var(--muted);font-weight:500}
 .segbar{height:8px;border-radius:4px;background:var(--mist);margin:8px 0 6px;display:flex;overflow:hidden}
@@ -573,22 +779,23 @@ main.page{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:colum
 .side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;flex-wrap:wrap}
 .cardhead.tight{padding:0;margin-bottom:8px;align-items:baseline}
-.cardhead a{font-size:14px;font-weight:500}
+.cardhead a{font-size:14px;font-weight:400}
 .scroll{overflow-x:auto}
-.tbl{min-width:900px}
-.row{display:grid;grid-template-columns:40px minmax(220px,2.4fr) 110px 90px 110px 130px 120px;gap:16px;align-items:center;padding:14px 20px;border-top:1px solid var(--mist);text-decoration:none;color:var(--ink)}
+.tbl{min-width:940px}
+.row{display:grid;grid-template-columns:28px minmax(190px,2fr) 96px 82px 120px 96px 110px 104px;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--mist);text-decoration:none;color:var(--ink)}
 a.row:hover{background:var(--ice)}
-.row.head{border-top:1px solid var(--line);background:var(--ice);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:10px;padding-bottom:10px}
-.row.ship{grid-template-columns:minmax(220px,2.4fr) 110px 100px 110px 140px}
-.rk{font-weight:600;color:var(--muted)}
+.row.head{border-top:1px solid var(--line);background:var(--ice);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:10px;padding-bottom:10px}
+.row.ship{grid-template-columns:minmax(200px,2.2fr) 100px 90px 150px 90px 130px}
+.rk{font-weight:500;color:var(--muted)}
 .nm{min-width:0}.nm b{display:block;font-weight:500;font-size:15px}.nm i{display:block;font-style:normal;font-size:12px;color:var(--muted)}
-.cos{font-weight:600;font-size:15px}
+.cos{font-weight:500;font-size:15px}
+.val b{display:block;font-weight:500;font-size:15px}.val i{display:block;font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
 .mv{font-size:13px;font-weight:500}.mv.up{color:var(--green)}.mv.down{color:var(--red)}.mv.flat{color:var(--muted)}.mv.new{color:var(--blue-ink)}
 .int{display:flex;flex-direction:column;gap:4px}
 .ibar{display:flex;height:6px;border-radius:3px;background:var(--mist);overflow:hidden}
-.isub{font-size:11px;color:var(--muted)}.isub .churn,b.churn{color:var(--red);font-weight:600}
+.isub{font-size:11px;color:var(--muted)}.isub .churn,b.churn{color:var(--red);font-weight:500}
 .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:12px;font-weight:500;white-space:nowrap}
-.chip.tiny{height:22px;background:var(--ice);color:#3A3B3D;font-size:11px}
+.chip.tiny{height:22px;background:var(--ice);color:#3a4547;font-size:11px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .empty{padding:18px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--mist)}
 .lrow{display:grid;grid-template-columns:110px 1fr 36px;gap:12px;align-items:center;margin-bottom:12px;font-size:13px}
@@ -597,19 +804,19 @@ a.row:hover{background:var(--ice)}
 .trk.thin{height:8px;border-radius:4px}.trk>span{display:block;height:100%}
 .arow{margin-bottom:12px}.arow>div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
 .crow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--mist);font-size:14px;text-decoration:none;color:var(--ink)}
-.crow b{color:var(--green);font-weight:600;white-space:nowrap}
+.crow b{color:var(--green);font-weight:500;white-space:nowrap}
 .clist .crow:first-child{border-top:0;padding-top:0}
 .side h2{margin-bottom:4px}.side .sub{margin:0 0 14px}
 .back{font-size:14px;font-weight:500;text-decoration:none}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{height:44px;padding:0 18px;border-radius:8px;font:500 14px Poppins,system-ui,sans-serif;cursor:pointer}
+.btn{height:44px;padding:0 20px;border-radius:999px;font:500 14px Poppins,system-ui,sans-serif;cursor:pointer}
 .btn.ghost{border:1px solid var(--slate);background:#fff;color:var(--ink)}.btn.solid{border:0;background:var(--blue);color:#fff}
 .btn.solid:hover{background:var(--blue-ink)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.step{display:flex;gap:12px;align-items:flex-start}.step b{display:block;font-size:15px;font-weight:600}.step span:not(.dot){font-size:13px;color:var(--muted)}
-.dot{flex:none;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.step{display:flex;gap:12px;align-items:flex-start}.step b{display:block;font-size:15px;font-weight:500}.step span:not(.dot){font-size:13px;color:var(--muted)}
+.dot{flex:none;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px}
 .dot.done{background:var(--blue);color:#fff}.dot.active{background:#fff;color:var(--blue);border:2px solid var(--blue)}.dot.todo{background:var(--mist);color:var(--muted)}
-.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .sig{padding:18px}.sig .big{font-size:30px;margin-top:4px}
 .chart{display:flex;align-items:flex-end;gap:10px;margin-top:18px;border-bottom:1px solid var(--line);padding-bottom:0}
 .wk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch}
@@ -627,32 +834,34 @@ a.row:hover{background:var(--ice)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .filters input,.filters select{height:40px;padding:0 12px;border:1px solid var(--slate);border-radius:8px;background:#fff;font:400 14px Poppins,system-ui,sans-serif;color:var(--ink)}
 .filters input{min-width:240px}
-.subhead{font-size:18px;font-weight:600}
+.subhead{font-size:18px;font-weight:500}
 .srcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .src{display:flex;flex-direction:column;gap:6px}.srchead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;max-width:90vw;z-index:50}
 #toast[hidden]{display:none}
+#tip{position:fixed;z-index:60;max-width:260px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.2);pointer-events:none}
+[data-tip]{cursor:help}
 footer.foot{border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);max-width:90ch}
 /* weekly report content, scoped */
 .rpt h1{font-size:22px;margin:0 0 14px}.rpt h2{font-size:18px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .rpt h3{font-size:15px;margin:20px 0 8px}.rpt p{margin:0 0 12px;max-width:76ch}
 .rpt ul,.rpt ol{margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .rpt .verdict{background:var(--ice);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:14px 18px;margin:0 0 20px}
-.rpt .verdict-k{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.rpt .verdict-k{display:block;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .rpt .verdict p{margin:0;font-size:17px;line-height:1.45}
 .rpt .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0 16px}
 .rpt table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
 .rpt th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 12px;background:var(--ice);border-bottom:1px solid var(--line)}
 .rpt td{padding:10px 12px;border-top:1px solid var(--mist);vertical-align:top}
-.rpt td.rank span{display:inline-flex;width:22px;height:22px;border-radius:4px;background:#E4F1F6;color:#1F6177;align-items:center;justify-content:center;font-weight:600;font-size:12px}
-.rpt .chip{height:22px;font-size:11px;padding:0 8px}.rpt .chip.seg{background:var(--mist);color:#3A3B3D}
+.rpt td.rank span{display:inline-flex;width:22px;height:22px;border-radius:4px;background:#e7f2f4;color:#096c7f;align-items:center;justify-content:center;font-weight:500;font-size:12px}
+.rpt .chip{height:22px;font-size:11px;padding:0 8px}.rpt .chip.seg{background:var(--mist);color:#3a4547}
 .rpt .sent-pos{color:var(--green)}.rpt .sent-neg{color:var(--red)}.rpt .sent-neu{color:var(--muted)}
-.rpt .int-churn{background:#FCE8E8;color:#A12B2B;font-weight:600}.rpt .int-strong{background:#FFF1E6;color:#9A4A12}.rpt .int-mild{background:var(--mist);color:var(--muted)}
+.rpt .int-churn{background:#FCE8E8;color:#A12B2B;font-weight:500}.rpt .int-strong{background:#FFF1E6;color:#9A4A12}.rpt .int-mild{background:var(--mist);color:var(--muted)}
 .rpt .note{font-size:12px;color:var(--muted)}.rpt hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .rpt code{font-size:.9em;background:var(--mist);padding:1px 5px;border-radius:4px}
 
 dialog#add-src{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(480px,92vw);box-shadow:0 20px 40px rgba(0,0,0,.18);font:inherit;color:var(--ink)}
-dialog#add-src::backdrop{background:rgba(38,38,38,.45)}
+dialog#add-src::backdrop{background:rgba(28,38,40,.45)}
 #add-src-form{display:flex;flex-direction:column;gap:14px}
 #add-src-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
 #add-src-form .opt{font-weight:400;color:var(--muted)}
@@ -660,19 +869,45 @@ dialog#add-src::backdrop{background:rgba(38,38,38,.45)}
 .dlg-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
 
 .stepnote{margin:-12px 0 0}
-.statebtn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-width:160px;padding:0 16px 0 18px;cursor:pointer;border:1px solid currentColor;background:#F3F3F4;color:#58595B;font-weight:600}
+.statebtn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-width:160px;padding:0 16px 0 18px;cursor:pointer;border:1px solid currentColor;background:#f1f3f3;color:#626f72;font-weight:500}
 .statebtn:hover{filter:brightness(.97)}
 .statebtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .dots{width:44px;padding:0;font-size:22px;line-height:1}
 .menuwrap{position:relative}
-.menu{position:absolute;right:0;top:50px;z-index:20;min-width:200px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(38,38,38,.16),0 2px 6px rgba(38,38,38,.08);padding:8px;display:flex;flex-direction:column;gap:2px}
+.menu{position:absolute;right:0;top:50px;z-index:20;min-width:200px;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(28,38,40,.16),0 2px 6px rgba(28,38,40,.08);padding:8px;display:flex;flex-direction:column;gap:2px}
 .menu button{display:flex;align-items:center;gap:10px;min-height:40px;border:0;background:none;text-align:left;padding:2px 10px;border-radius:8px;font:400 14px Poppins,system-ui,sans-serif;color:var(--ink);cursor:pointer;width:100%}
 .menu button:hover:not(:disabled),.menu button:focus-visible{background:var(--mist)}
-.menu button[aria-checked=true]{background:#E4F1F6;font-weight:500}
+.menu button[aria-checked=true]{background:#e7f2f4;font-weight:500}
 .menu button:disabled{color:var(--slate);cursor:not-allowed}
 .menu .sd{width:10px;height:10px;border-radius:5px;flex:none}
 .menu em{margin-left:auto;font-style:normal;color:var(--blue)}
 .menu button[aria-checked=true] em::before{content:"✓"}
+
+.hlinks{display:flex;gap:20px;align-items:baseline}
+.doc{display:flex;flex-direction:column;gap:20px;max-width:900px}
+.doc h2{margin-bottom:10px}.doc h3{font-size:14px;font-weight:500;margin:0 0 8px}
+.doc p,.doc li,.doc dd{font-size:15px;line-height:1.6;max-width:72ch}
+.doc p{margin:0 0 12px}.doc p:last-child{margin-bottom:0}
+.doc .lead{font-size:18px;line-height:1.5}
+.doc ul,.doc ol{margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr;gap:18px;margin:16px 0}
+.mtbl{width:100%;border-collapse:collapse;font-size:13px}
+.mtbl td{padding:8px 10px;border-top:1px solid var(--mist);vertical-align:top}
+.mtbl td:first-child{font-weight:500;white-space:nowrap;width:210px}.mtbl td.num{text-align:right;font-weight:500;white-space:nowrap}
+.mtbl tr:first-child td{border-top:1px solid var(--line)}
+.callout{background:var(--ice);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:14px 18px}
+.defs{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:10px 20px;margin:0}
+.defs dt{font-weight:500;font-size:14px}.defs dd{margin:0}
+@media (max-width:700px){.defs{grid-template-columns:1fr;gap:2px}.defs dd{margin-bottom:10px}}
+
+/* brand refresh cues (the north-star brand style in the Ninety design system):
+   cards lifted on soft shadows instead of hairlines, round icon buttons, a light mono for figures */
+:root{--mono:'KT Soehne Mono','DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+.card{border-color:transparent;box-shadow:0 1px 2px rgba(28,38,40,.04),0 2px 8px rgba(28,38,40,.04)}
+.dots{border-radius:50%}
+.big,.rk,.cos,.val b,.mv,.lrow b,.arow b,.crow b,.srow b,.sig .big{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums}
+.big{letter-spacing:-.02em}
+.wk span{font-family:var(--mono);font-weight:300;font-size:12px;color:var(--muted)}
 @media (max-width:700px){.page{padding:0 16px}h1{font-size:26px}}
 """
 
@@ -716,13 +951,15 @@ JS = """
   // loop state: baked-in sample values, overridden by hand and kept in this browser
   var V=window.VOC, SKEY='voc-state-v1', over={};
   try{ over=JSON.parse(localStorage.getItem(SKEY)||'{}'); }catch(e){}
-  var ST={released:['Released','#E3F2E8','#1F5E39'],being_built:['Being built','#E4F1F6','#1F6177'],wip:['WIP','#FBF0DC','#7A5210'],not_started:['Not started','#F3F3F4','#58595B']};
+  var ST={released:['Released','#E3F2E8','#1F5E39'],being_built:['Being built','#e7f2f4','#096c7f'],wip:['WIP','#FBF0DC','#7A5210'],not_started:['Not started','#f1f3f3','#626f72']};
   function cur(id){ return Object.assign({status:'not_started'}, V.state[id]||{}, over[id]||{}); }
   function setState(id,patch){ over[id]=Object.assign({}, over[id]||{}, patch);
     try{ localStorage.setItem(SKEY,JSON.stringify(over)); }catch(e){} paint(); }
+  function money(n){ if(n>=1e6) return '$'+(n/1e6).toFixed(1)+'M'; if(n>=1e4) return '$'+Math.round(n/1e3)+'K';
+    if(n>=1e3) return '$'+(n/1e3).toFixed(1)+'K'; return '$'+Math.round(n); }
   function fmt(iso){ return iso? new Date(iso+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}) : ''; }
   function mk(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
-  function chipEl(bg,fg,txt){ var c=mk('span','chip',txt); c.style.background=bg; c.style.color=fg; return c; }
+  function chipEl(bg,fg,txt,tip){ var c=mk('span','chip',txt); c.style.background=bg; c.style.color=fg; if(tip) c.dataset.tip=tip; return c; }
   function steps(id){
     var s=cur(id), heard=document.querySelector('[data-steps="'+id+'"]').dataset.heard, out=[['Heard',heard,'done']];
     if(s.status==='not_started') out.push(['Prioritized','Not yet','active'],['Shipped','After it is built','todo'],['Told','After release','todo']);
@@ -733,7 +970,7 @@ JS = """
   }
   function paint(){
     document.querySelectorAll('.stc').forEach(function(el){ var s=ST[cur(el.dataset.rid).status];
-      el.replaceChildren(chipEl(s[1],s[2],(el.dataset.prefix||'')+s[0])); });
+      el.replaceChildren(chipEl(s[1],s[2],(el.dataset.prefix||'')+s[0],V.defs.statuses[cur(el.dataset.rid).status])); });
     document.querySelectorAll('[data-steps]').forEach(function(box){
       var id=box.dataset.steps; box.replaceChildren();
       steps(id).forEach(function(st,i){ var row=mk('div','step'), d=mk('span','dot '+st[2], st[2]==='done'?'✓':String(i+1)), w=mk('div');
@@ -751,11 +988,17 @@ JS = """
     var acted=n.released+n.being_built+n.wip, k;
     if((k=document.getElementById('k-acted'))) k.textContent=acted+' of 10';
     if((k=document.getElementById('k-cap'))) k.textContent=n.released+' released · '+n.being_built+' being built · '+n.wip+' WIP';
-    if((k=document.getElementById('k-seg'))){ var cols=[['released','#2E7D4F'],['being_built','#2F8BAA'],['wip','#C98A1B']]; k.replaceChildren();
+    if((k=document.getElementById('k-seg'))){ var cols=[['released','#2E7D4F'],['being_built','#0b7f95'],['wip','#C98A1B']]; k.replaceChildren();
       cols.forEach(function(c){ var d=mk('div'); d.style.width=(n[c[0]]*10)+'%'; d.style.background=c[1]; k.appendChild(d); }); }
     var all=Object.keys(V.reqs), rel=0, told=0;
     all.forEach(function(id){ var s=cur(id); if(s.status==='released'){ rel++; if(s.told_at) told++; } });
     if((k=document.getElementById('k-closed'))) k.textContent=told+' of '+rel;
+    var seen={}, kret=0, kpipe=0;
+    all.forEach(function(id){ if(cur(id).status!=='released') return;
+      (V.cos[id]||[]).forEach(function(i){ if(seen[i]) return; seen[i]=1; var b=V.cb[i], a=V.val.avg[b]||0;
+        if(V.val.ret.indexOf(b)>-1) kret+=a; else if(V.val.pipe.indexOf(b)>-1) kpipe+=a; }); });
+    if((k=document.getElementById('k-val'))) k.textContent=money(kret+kpipe);
+    if((k=document.getElementById('k-valcap'))) k.textContent='kept '+money(kret)+' · won '+money(kpipe)+'. From requests we solved.';
     var loop={heard:top.length,prioritized:acted,shipped:n.released,told:told10};
     Object.keys(loop).forEach(function(key){ var row=document.querySelector('[data-loop="'+key+'"]'); if(!row) return;
       row.querySelector('b').textContent=loop[key]; row.querySelector('.trk span').style.width=(loop[key]*10)+'%'; });
@@ -765,11 +1008,13 @@ JS = """
         .sort(function(a,b){ return (cur(b).shipped_at||'').localeCompare(cur(a).shipped_at||''); });
       if(!ids.length){ sb.appendChild(mk('div','empty','Nothing has been marked Released yet.')); }
       else{
-        var h=mk('div','row ship head'); ['Request','Type','Companies','Shipped','Loop'].forEach(function(x){ h.appendChild(mk('span',null,x)); }); sb.appendChild(h);
+        var h=mk('div','row ship head'); ['Request','Type','Companies','Est. ARR','Shipped','Loop'].forEach(function(x){ h.appendChild(mk('span',null,x)); }); sb.appendChild(h);
         ids.forEach(function(id){ var r=V.reqs[id], s=cur(id), a=mk('a','row ship'); a.href='#req-'+id;
           var nm=mk('span','nm'); nm.appendChild(mk('b',null,r.name)); nm.appendChild(mk('i',null,r.area)); a.appendChild(nm);
           var ty=mk('span'); ty.appendChild(chipEl(r.kbg,r.kfg,r.klabel)); a.appendChild(ty);
-          a.appendChild(mk('span','cos',String(r.companies))); a.appendChild(mk('span',null,s.shipped_at?fmt(s.shipped_at):'—'));
+          a.appendChild(mk('span','cos',String(r.companies)));
+          var vv=mk('span','val'); vv.appendChild(mk('b',null,money(r.ret+r.pipe))); vv.appendChild(mk('i',null,'kept '+money(r.ret)+' · won '+money(r.pipe))); a.appendChild(vv);
+          a.appendChild(mk('span',null,s.shipped_at?fmt(s.shipped_at):'—'));
           var lp=mk('span'); lp.appendChild(s.told_at?chipEl('#E3F2E8','#1F5E39','Told '+fmt(s.told_at)):chipEl('#FBF0DC','#7A5210','Not told yet')); a.appendChild(lp);
           sb.appendChild(a); });
       }
@@ -794,6 +1039,18 @@ JS = """
   });
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') closeMenus(); });
   paint();
+
+
+  // hover definitions on chips (one floating tip, so table scroll areas can't clip it)
+  var tipEl=document.getElementById('tip');
+  function showTip(el){ tipEl.textContent=el.dataset.tip; tipEl.hidden=false;
+    var r=el.getBoundingClientRect(), w=tipEl.offsetWidth, h=tipEl.offsetHeight;
+    var x=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8)), y=r.bottom+8;
+    if(y+h>window.innerHeight-8) y=r.top-h-8;
+    tipEl.style.left=x+'px'; tipEl.style.top=y+'px'; }
+  document.addEventListener('mouseover',function(ev){ var c=ev.target.closest('[data-tip]'); if(c) showTip(c); });
+  document.addEventListener('mouseout',function(ev){ if(ev.target.closest('[data-tip]')) tipEl.hidden=true; });
+  window.addEventListener('scroll',function(){ tipEl.hidden=true; },true);
 
   // demo-only write buttons
   var toast=document.getElementById('toast'), tt;
@@ -831,7 +1088,15 @@ JS = """
 
 
 def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict],
-               *, gate_password: str | None = None) -> str:
+               *, gate_password: str | None = None, ranking: dict | None = None,
+               definitions: dict | None = None, value: dict | None = None,
+               klim_fonts: bool = False) -> str:
+    if value:
+        VAL["avg_arr"] = dict(value.get("avg_arr") or {})
+        VAL["retention"] = list((value.get("buckets") or {}).get("retention", VAL["retention"]))
+        VAL["pipeline"] = list((value.get("buckets") or {}).get("pipeline", VAL["pipeline"]))
+    DEFS["types"] = dict((definitions or {}).get("types") or {})
+    DEFS["statuses"] = dict((definitions or {}).get("statuses") or {})
     ctx = build_context(agg, state_doc, sources_doc)
     cov = agg["coverage"]
     today = date.today()
@@ -843,22 +1108,33 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
         ("requests", requests_view(ctx)),
         ("shipped", shipped_view(ctx)),
         ("sources", sources_view(ctx, reports)),
+        ("methodology", methodology_view(ctx, ranking or {})),
         *((f"req-{r['id']}", detail_view(ctx, r)) for r in ctx["everyone"]),
     )
     body = "".join(f'<section data-view id="v-{esc(vid)}" hidden>{content}</section>' for vid, content in views)
     gate_markup, gate_css, gate_script = gate_parts(gate_password) if gate_password else ("", "", "")
     import json as _json
     voc_json = _json.dumps({
+        "defs": DEFS,
+        "val": {"avg": VAL["avg_arr"], "ret": VAL["retention"], "pipe": VAL["pipeline"]},
+        "cb": ctx["agg"].get("company_buckets", []),
+        "cos": {r["id"]: r.get("company_ids", []) for r in ctx["everyone"]},
         "top10": [r["id"] for r in ctx["top10"]],
         "state": {r["id"]: {k: v for k, v in ctx["st"](r["id"]).items() if k in ("status", "shipped_at", "told_at")}
                   for r in ctx["everyone"]},
         "reqs": {r["id"]: {"name": r["name"], "area": r["area_name"], "companies": r["companies"],
+                           "ret": est_value(r.get("account_mix", {}))["retention"],
+                           "pipe": est_value(r.get("account_mix", {}))["pipeline"],
                            "klabel": KIND_LABEL.get(r["kind"], r["kind"]),
-                           "kbg": TYPE_STYLE.get(r["kind"], ("#F3F3F4", "#3A3B3D"))[0],
-                           "kfg": TYPE_STYLE.get(r["kind"], ("#F3F3F4", "#3A3B3D"))[1]} for r in ctx["everyone"]},
+                           "kbg": TYPE_STYLE.get(r["kind"], ("#f1f3f3", "#3a4547"))[0],
+                           "kfg": TYPE_STYLE.get(r["kind"], ("#f1f3f3", "#3a4547"))[1]} for r in ctx["everyone"]},
     }).replace("</", "<\\/")
+    css_all = CSS + gate_css
+    if klim_fonts:   # Söhne leads the stack; Poppins and DM Mono supply the glyphs the test files lack ($ % : ·)
+        css_all = css_all.replace("Poppins,", "'KT Soehne',Poppins,") + KLIM_FACES
     nav = "".join(f'<a href="#{k}">{v}</a>' for k, v in
-                  (("overview", "Overview"), ("requests", "Requests"), ("shipped", "Shipped"), ("sources", "Sources")))
+                  (("overview", "Overview"), ("requests", "Requests"), ("shipped", "Shipped"), ("sources", "Sources"),
+                   ("methodology", "Methodology")))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -866,8 +1142,8 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
 <title>Customer Signal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}{gate_css}</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>{css_all}</style>
 </head><body{' class="pw-locked"' if gate_password else ''}>
 {gate_markup}
 <div id="app">
@@ -883,6 +1159,7 @@ Seats are not in the data yet.</footer>
 </main>
 </div>
 <div id="toast" role="status" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
 <script>window.VOC={voc_json};</script>
 <script>{JS}</script>
 {f'<script>{gate_script}</script>' if gate_password else ''}

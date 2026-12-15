@@ -12,6 +12,7 @@ This is a sanitized demo mirror; see README.md for what that means and its limit
 import html
 import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 
@@ -192,6 +193,17 @@ agg = json.loads((data / "aggregates.json").read_text(encoding="utf-8"))
 state = yaml.safe_load((data / "request_state.yaml").read_text(encoding="utf-8"))
 sources = yaml.safe_load((data / "sources.yaml").read_text(encoding="utf-8"))
 
-OUT.write_text(voc_app.render_app(agg, state, sources, reports, gate_password=GATE_PASSWORD), encoding="utf-8")
+ranking = yaml.safe_load((ROOT / "visibility" / "taxonomy" / "ranking.yaml").read_text(encoding="utf-8"))
+
+value = yaml.safe_load((ROOT / "visibility" / "taxonomy" / "value.yaml").read_text(encoding="utf-8"))
+definitions = yaml.safe_load((ROOT / "visibility" / "taxonomy" / "definitions.yaml").read_text(encoding="utf-8"))
+
+# Klim test fonts are licensed for use inside Ninety only, so they are never in git (see .gitignore).
+# With the files present locally the build uses them; without them (the public deploy) it falls back.
+# Build with PUBLIC_BUILD=1 before committing so index.html never references the font files.
+KLIM_FONTS = (ROOT / "assets" / "fonts" / "klim-test" / "test-soehne-vf-roman.woff2").exists() and not os.environ.get("PUBLIC_BUILD")
+
+OUT.write_text(voc_app.render_app(agg, state, sources, reports, gate_password=GATE_PASSWORD, ranking=ranking,
+                                  definitions=definitions, value=value, klim_fonts=KLIM_FONTS), encoding="utf-8")
 print(f"wrote {OUT} ({OUT.stat().st_size} bytes, {len(reports)} reports, "
       f"{len(agg['ranked'])} ranked requests)")

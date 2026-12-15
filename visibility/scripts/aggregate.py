@@ -95,6 +95,23 @@ def _weight_fns(ranking: dict):
     return intensity_weight, source_weight, account_weight
 
 
+def account_bucket(note: dict) -> str:
+    """The account type a company counts as for estimated value (same split as the ranking's
+    account weight): paying, paying_at_risk, trial, prospect, churned or unknown."""
+    lifecycle = note.get("lifecycle") or "unknown"
+    if lifecycle == "paying" and note.get("archetype") in ("Ghost", "Struggler"):
+        return "paying_at_risk"
+    return lifecycle if lifecycle in ("paying", "trial", "prospect", "churned") else "unknown"
+
+
+def account_mix(companies: dict, intensity_weight) -> dict[str, int]:
+    """Distinct companies by account type, using each company's strongest note (as the score does)."""
+    mix: dict[str, int] = defaultdict(int)
+    for ns in companies.values():
+        mix[account_bucket(max(ns, key=intensity_weight))] += 1
+    return dict(mix)
+
+
 def group_by_request(notes: dict, note_to_requests: dict, requests_by_id: dict,
                       weeks_subset: set | None = None, note_filter=None) -> dict[str, dict[str, list]]:
     """request_id -> company_key -> [note, ...], optionally restricted to a set of weeks —
@@ -149,9 +166,11 @@ def score_view(by_request: dict, weeks_in_range: int, min_companies: int, max_bo
             weight_sum += intensity_weight(strongest) * source_weight(strongest) * account_weight(strongest)
             weeks_present.update(n["week"] for n in ns)
         mult = 1 + max_boost * (len(weeks_present) / weeks_in_range if weeks_in_range else 0)
-        rows.append({"id": rid, "score": round(weight_sum * mult, 2), "companies": len(companies)})
+        rows.append({"id": rid, "score": round(weight_sum * mult, 2), "companies": len(companies),
+                     "account_mix": account_mix(companies, intensity_weight)})
     eligible = sorted((r for r in rows if r["companies"] >= min_companies), key=lambda r: -r["score"])
-    out = {r["id"]: {"rank": None, "score": r["score"], "companies": r["companies"]} for r in rows}
+    out = {r["id"]: {"rank": None, "score": r["score"], "companies": r["companies"],
+                     "account_mix": r["account_mix"]} for r in rows}
     for i, r in enumerate(eligible, 1):
         out[r["id"]]["rank"] = i
     return out
@@ -181,6 +200,15 @@ def main() -> None:
     by_request = group_by_request(notes, note_to_requests, requests_by_id)
     skipped_unknown_request = {rid for note_id, req_ids in note_to_requests.items()
                                 for rid in req_ids if rid not in requests_by_id}
+
+    # opaque company index (no names in the output) with each company's account type, taken from
+    # its strongest note overall; lets the app count a company once across any set of requests
+    all_by_company: dict[str, list] = defaultdict(list)
+    for n in notes.values():
+        all_by_company[company_key(n)].append(n)
+    company_index = {ck: i for i, ck in enumerate(sorted(all_by_company))}
+    company_buckets = [account_bucket(max(all_by_company[ck], key=intensity_weight))
+                       for ck in sorted(all_by_company)]
 
     results = []
     for rid, req in requests_by_id.items():
@@ -229,6 +257,8 @@ def main() -> None:
             "friction_score": friction_score,
             "ranked": len(companies) >= min_companies,
             "series": series,
+            "account_mix": account_mix(companies, intensity_weight),
+            "company_ids": sorted(company_index[ck] for ck in companies),
             "evidence": evidence,
         })
 
@@ -236,6 +266,13 @@ def main() -> None:
     emerging = sorted((r for r in results if not r["ranked"]), key=lambda r: -r["companies"])
     for i, r in enumerate(ranked, 1):
         r["rank"] = i
+
+    # distinct companies across the top 10, each counted once however many top requests it raised
+    top10_companies: dict[str, list] = defaultdict(list)
+    for r in ranked[:10]:
+        for ck, ns in by_request.get(r["id"], {}).items():
+            top10_companies[ck].extend(ns)
+    top10_mix = account_mix(top10_companies, intensity_weight)
 
     # ── trend: the same all-time cumulative ranking, snapshotted at 3 earlier boundaries ──────
     # "1 week ago" / "3 weeks ago" count REPORTED weeks (there are real gaps — 02-current-
@@ -277,7 +314,7 @@ def main() -> None:
         stage_views[stage] = score_view(sub, weeks_in_range, min_stage, max_boost,
                                         intensity_weight, source_weight, account_weight)
     for r in results:
-        r["by_stage"] = {s: stage_views[s].get(r["id"], {"rank": None, "score": 0, "companies": 0})
+        r["by_stage"] = {s: stage_views[s].get(r["id"], {"rank": None, "score": 0, "companies": 0, "account_mix": {}})
                          for s in STAGES}
     stage_notes = {s: sum(1 for n in notes.values() if n.get("stage") == s) for s in STAGES}
 
@@ -312,6 +349,8 @@ def main() -> None:
         "areas": areas_out,
         "climbing": climbing,
         "trend_availability": {k: (v is not None) for k, v in trend_snapshots.items()},
+        "top10_account_mix": top10_mix,
+        "company_buckets": company_buckets,
         "ranked": ranked,
         "emerging": emerging,
     }
