@@ -12,8 +12,8 @@ types:
   adoption: "Worry that the team won't use it, or a need for help getting people on board."
 
 statuses:
-  not_started: "A hypothesis from customer feedback, not yet put in the plan."
-  wip: "In the plan and being scoped. Engineering hasn't started building yet."
+  hypothesis: "A hypothesis from customer feedback. Not yet put in the plan."
+  prioritized: "In the plan and being scoped. Engineering hasn't started building yet."
   being_built: "Engineering has started building the fix."
   released: "Shipped to customers. The people who raised it haven't been told about it yet."
-  told: "Released, and announced to the customers who raised it. This solution is closed, but the request stays on record. If it keeps coming up, add another solution."
+  announced: "Released, and announced to the customers who raised it. If the problem keeps coming up, add another solution."
