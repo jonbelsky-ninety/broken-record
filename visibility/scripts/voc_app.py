@@ -358,7 +358,7 @@ def overview_view(ctx: dict) -> str:
 {kpis(ctx)}
 <div class="cols">
   <section class="card main-card" aria-label="Ranked requests">
-    <div class="cardhead"><h2 id="top-title">Top {len(ctx["top10"])} requests</h2><span class="hlinks"><a class="qicon" href="#methodology" aria-label="How this is ranked" data-tip="How this is ranked"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.1 6.2a2 2 0 1 1 2.8 1.8c-.6.3-.9.7-.9 1.3"/><circle cx="8" cy="11.6" r=".6" fill="currentColor" stroke="none"/></svg></a></span></div>
+    <div class="cardhead"><h2 id="top-title">Top {len(ctx["top10"])} requests</h2></div>
     <div class="scroll"><div class="tbl">{ROW_HEAD}{stage_tables(ctx)}</div></div>
     <div class="cardfoot"><a class="btn ghost" href="#requests">View all requests</a></div>
   </section>
