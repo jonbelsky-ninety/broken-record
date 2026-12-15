@@ -4,15 +4,25 @@
 # ILLUSTRATIVE: the values below are demo placeholders so the dashboard can show the full loop.
 # They are not a record of real work. Anything not listed here is "not_started".
 #
-# status: not_started | wip | being_built | released
-# shipped_at / told_at: ISO dates, set when the step happens. owner/route are free text.
+# A request is the problem and it stays on record. Each fix is a "solution" that moves through the loop.
+# status (the current solution): not_started | wip | being_built | released | told   (told = Closed)
+# solution: optional name of the current solution.
+# shipped_at / told_at: ISO dates for the current solution. owner/route are free text.
+# history: earlier solutions that were released and told, oldest first. Adding another solution to a
+# closed request moves the current one here and starts a new one at not_started.
 version: 0.1-demo
 requests:
-  setup-orientation:            {status: being_built, route: Product project}
-  login-invite-failures:        {status: being_built, route: Product project}
-  cancellation-refund-failures: {status: being_built, route: Product project}
-  seat-model-confusion:         {status: wip,         route: Product project}
-  implementation-services:      {status: wip,         route: Product project}
-  low-cost-contributor-seat:    {status: wip,         route: Product project}
-  scorecard-data-sync:          {status: released,    route: Product project, shipped_at: "2026-09-08"}
-  billing-admin-flexibility:    {status: released,    route: Product project, shipped_at: "2026-09-15"}
+  setup-orientation:            {status: being_built, solution: Guided setup checklist, route: Product project}
+  login-invite-failures:        {status: being_built, solution: Invite retry and clearer errors, route: Product project}
+  cancellation-refund-failures: {status: being_built, solution: Self-serve cancellation flow, route: Product project}
+  seat-model-confusion:         {status: wip,         solution: Seat explainer on the pricing page, route: Product project}
+  implementation-services:      {status: wip,         solution: Packaged onboarding offer, route: Product project}
+  low-cost-contributor-seat:    {status: wip,         solution: Contributor seat plan, route: Product project}
+  scorecard-data-sync:
+    status: released
+    solution: Automatic nightly sync
+    shipped_at: "2026-09-08"
+    route: Product project
+    history:
+      - {name: Manual re-sync button, shipped_at: "2026-07-14", told_at: "2026-07-21"}
+  billing-admin-flexibility:    {status: told, solution: Billing admin role, shipped_at: "2026-09-15", told_at: "2026-09-22", route: Product project}

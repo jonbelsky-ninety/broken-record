@@ -17,6 +17,7 @@ What is computed and what is illustrative:
 from __future__ import annotations
 
 import html as H
+import re
 from datetime import date
 
 STAGES = ("all", "trial", "new", "existing", "coach")
@@ -30,8 +31,25 @@ TYPE_STYLE = {"confusion": ("#FFF1E6", "#9A4A12"), "pricing": ("#e7f2f4", "#096c
               "defect": ("#FCE8E8", "#A12B2B"), "adoption": ("#f1f3f3", "#3a4547"),
               "gap": ("#f1f3f3", "#3a4547"), "integration": ("#EEF0F8", "#3B4A8C")}
 STATUS = {"released": ("Released", "#E3F2E8", "#1F5E39"), "being_built": ("Being built", "#e7f2f4", "#096c7f"),
-          "wip": ("WIP", "#FBF0DC", "#7A5210"), "not_started": ("Not started", "#f1f3f3", "#626f72")}
+          "wip": ("WIP", "#FBF0DC", "#7A5210"), "not_started": ("Not started", "#f1f3f3", "#626f72"),
+          "told": ("Closed", "#dde3e4", "#3a4547")}
 ACTED_ON = ("released", "being_built", "wip")
+
+
+def n_ship(s: dict) -> int:
+    """Solutions that have shipped: earlier closed ones plus the current one if released or closed."""
+    return len(s.get("history") or []) + (1 if s.get("status") in ("released", "told") else 0)
+
+
+def n_told(s: dict) -> int:
+    return len(s.get("history") or []) + (1 if s.get("status") == "told" else 0)
+
+
+def eff(s: dict) -> str:
+    """Where the request counts on the Overview: work in flight wins, else shipped if any solution shipped."""
+    if s.get("status") in ("wip", "being_built"):
+        return s["status"]
+    return "released" if n_ship(s) else s.get("status", "not_started")
 VAL: dict = {"avg_arr": {}, "retention": ["paying", "paying_at_risk"], "pipeline": ["trial", "prospect"]}
 VALUE_TIP = "Demo estimate: companies raising it, by account type, times a placeholder average ARR. Not real revenue."
 DEFS: dict = {"types": {}, "statuses": {}}   # filled by render_app from taxonomy/definitions.yaml
@@ -171,13 +189,15 @@ def build_context(agg: dict, state_doc: dict, sources_doc: dict) -> dict:
     ranked, emerging = agg["ranked"], agg["emerging"]
     everyone = ranked + emerging
     top10 = ranked[:10]
-    acted = [r for r in top10 if st(r["id"])["status"] in ACTED_ON]
-    released = [r for r in everyone if st(r["id"])["status"] == "released"]
-    told = [r for r in released if st(r["id"]).get("told_at")]
+    acted = [r for r in top10 if eff(st(r["id"])) in ACTED_ON]
+    released = [r for r in everyone if n_ship(st(r["id"]))]          # requests with at least one shipped solution
+    sol_shipped = sum(n_ship(st(r["id"])) for r in everyone)
+    sol_told = sum(n_told(st(r["id"])) for r in everyone)
     sources = (sources_doc or {}).get("sources", [])
     live = [s for s in sources if s.get("status") == "live"]
     return {"agg": agg, "st": st, "ranked": ranked, "emerging": emerging, "everyone": everyone,
-            "top10": top10, "acted": acted, "released": released, "told": told,
+            "top10": top10, "acted": acted, "released": released,
+            "sol_shipped": sol_shipped, "sol_told": sol_told,
             "sources": sources, "live": live,
             "avail3": agg.get("trend_availability", {}).get("3w", False)}
 
@@ -235,7 +255,7 @@ def stage_tables(ctx: dict) -> str:
 def kpis(ctx: dict) -> str:
     agg, st = ctx["agg"], ctx["st"]
     top10, acted = ctx["top10"], ctx["acted"]
-    counts = {k: sum(1 for r in top10 if st(r["id"])["status"] == k) for k in ACTED_ON}
+    counts = {k: sum(1 for r in top10 if eff(st(r["id"])) == k) for k in ACTED_ON}
     seg = "".join(f'<div style="width:{counts[k] * 10}%;background:{c}"></div>'
                   for k, c in (("released", "#2E7D4F"), ("being_built", "#0b7f95"), ("wip", "#C98A1B")))
     cap = f'{counts["released"]} released · {counts["being_built"]} being built · {counts["wip"]} WIP'
@@ -247,9 +267,9 @@ def kpis(ctx: dict) -> str:
   <div class="card kpi"><div class="eyebrow">Top 10 acted on</div><div class="big accent" id="k-acted">{len(acted)} of 10</div>
     <div class="segbar" id="k-seg">{seg}</div><div class="sub" id="k-cap">{cap}</div></div>
   <div class="card kpi"><div class="eyebrow">Loop closed</div>
-    <div class="big" id="k-closed">{len(ctx["told"])} of {len(ctx["released"])}</div>
-    <div class="sub">released fixes told to customers</div></div>
-  <div class="card kpi"><div class="eyebrow" data-tip="ARR attached to requests marked Released, each company counted once. Demo estimate.">Value captured</div>
+    <div class="big" id="k-closed">{ctx["sol_told"]} of {ctx["sol_shipped"]}</div>
+    <div class="sub">released solutions told to customers</div></div>
+  <div class="card kpi"><div class="eyebrow" data-tip="ARR attached to requests with a released solution, each company counted once. Demo estimate.">Value captured</div>
     <div class="big accent" id="k-val">{money(cap["total"])}</div>
     <div class="sub" id="k-valcap">kept {money(cap["retention"])} · won {money(cap["pipeline"])}. From requests we solved.</div></div>
 </section>"""
@@ -260,12 +280,12 @@ def side_panels(ctx: dict) -> str:
     top10 = ctx["top10"]
     heard = len(top10)
     prioritized = len(ctx["acted"])
-    shipped = sum(1 for r in top10 if st(r["id"])["status"] == "released")
-    told = sum(1 for r in top10 if st(r["id"]).get("told_at"))
+    shipped = sum(1 for r in top10 if n_ship(st(r["id"])))
+    told = sum(1 for r in top10 if n_told(st(r["id"])))
     loop = "".join(
         f'<div class="lrow" data-loop="{lab.lower()}"><span>{lab}</span><span class="trk"><span style="width:{n * 10}%;'
         f'background:{"#C98A1B" if lab == "Told" else "#0b7f95"}"></span></span><b>{n}</b></div>'
-        for lab, n in (("Heard", heard), ("Prioritized", prioritized), ("Shipped", shipped), ("Told", told)))
+        for lab, n in (("Hypothesis", heard), ("Prioritized", prioritized), ("Shipped", shipped), ("Told", told)))
     areas = agg["areas"][:6]
     amax = areas[0]["score_total"] if areas else 1
     area_rows = "".join(
@@ -278,7 +298,7 @@ def side_panels(ctx: dict) -> str:
         or '<div class="empty">Nothing has climbed yet.</div>'
     return f"""
 <aside class="side">
-  <section class="card pad"><h2>The loop this quarter</h2><p class="sub">Top 10 requests, from heard to told</p>{loop}
+  <section class="card pad"><h2>The loop this quarter</h2><p class="sub">Top 10 requests, from hypothesis to told</p>{loop}
     <p class="fine">Told counts what PMM's What's New newsletter has covered.</p></section>
   <section class="card pad"><h2>Where friction clusters</h2><p class="sub">Total score of every request in each area</p>{area_rows}</section>
   <section class="card pad"><h2>Climbing fastest</h2><div class="clist">{rising}</div></section>
@@ -347,16 +367,17 @@ def detail_view(ctx: dict, r: dict) -> str:
     eyebrow = (f"Rank #{rank}" if rank else "Emerging") + f" · {esc(r['area_name'])}"
     stage_chip_text = stage_mix(r)
     # loop stepper
-    steps = [("Heard", f"Since week {week_short(next((s['week'] for s in r['series'] if s['companies']), agg['coverage']['weeks'][0]))}", "done")]
+    steps = [("Hypothesis", f"Since week {week_short(next((s['week'] for s in r['series'] if s['companies']), agg['coverage']['weeks'][0]))}", "done")]
     if status == "not_started":
         steps += [("Prioritized", "Not yet", "active"), ("Shipped", "After it is built", "todo"), ("Told", "After release", "todo")]
     elif status in ("wip", "being_built"):
         steps += [("Prioritized", "In the plan", "done"), ("Shipped", "In progress", "active"), ("Told", "After release", "todo")]
     else:
         shipped = f"Shipped {short_date(st['shipped_at'])}" if st.get("shipped_at") else "Shipped"
-        told_done = bool(st.get("told_at"))
+        told_done = status == "told"
         steps += [("Prioritized", "In the plan", "done"), ("Shipped", shipped, "done"),
-                  ("Told", f"Told {short_date(st['told_at'])}" if told_done else "Not told yet", "done" if told_done else "active")]
+                  ("Told", f"Told {short_date(st['told_at'])}" if told_done and st.get("told_at") else ("Told" if told_done else "Not told yet"),
+                   "done" if told_done else "active")]
     step_html = ""
     for i, (label, note, s) in enumerate(steps, 1):
         mark = "✓" if s == "done" else str(i)
@@ -369,8 +390,11 @@ def detail_view(ctx: dict, r: dict) -> str:
         if not n:
             return '<div class="gap"></div>'
         return f'<div class="bar" style="height:{max(round(n / peak * 100), 3)}%"></div>'
+    def wstart(label: str) -> str:
+        m = re.match(r"(\d{4})-W(\d{2})", label or "")
+        return date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1).isoformat() if m else ""
     bars = "".join(
-        f'<div class="wk" title="{esc(s["week"])}: {s["companies"]} {"company" if s["companies"] == 1 else "companies"}">'
+        f'<div class="wk" data-ws="{wstart(s["week"])}" title="{esc(s["week"])}: {s["companies"]} {"company" if s["companies"] == 1 else "companies"}">'
         f'<div class="track">{bar(s["companies"])}</div><span>{week_short(s["week"])}</span></div>'
         for s in series)
     t = r["trend"].get("3w") if ctx["avail3"] else None
@@ -416,7 +440,7 @@ def detail_view(ctx: dict, r: dict) -> str:
 <div class="hero top">
   <div class="grow"><div class="eyebrow">{eyebrow}</div><h1>{esc(r["name"])}</h1>
     <div class="chips">{type_chip(r["kind"], "Type: ")}{chip("Tool: " + r["area_name"], "#f1f3f3", "#3a4547")}
-      {chip(stage_chip_text, "#f1f3f3", "#3a4547")}<span class="stc" data-rid="{esc(r["id"])}" data-prefix="Status: ">{status_chip(status, "Status: ")}</span></div></div>
+      {chip(stage_chip_text, "#f1f3f3", "#3a4547")}</div></div>
   <div class="btns">
 <div class="menuwrap" data-status-wrap data-rid="{esc(r["id"])}">
       <button type="button" class="btn statebtn" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Status">
@@ -425,16 +449,16 @@ def detail_view(ctx: dict, r: dict) -> str:
         <button type="button" role="menuitemradio" data-status-opt="not_started"><i class="sd" style="background:#c6cecf"></i>Not started<em></em></button>
         <button type="button" role="menuitemradio" data-status-opt="wip"><i class="sd" style="background:#C98A1B"></i>WIP<em></em></button>
         <button type="button" role="menuitemradio" data-status-opt="being_built"><i class="sd" style="background:#0b7f95"></i>Being built<em></em></button>
-        <button type="button" role="menuitemradio" data-status-opt="released"><i class="sd" style="background:#2E7D4F"></i>Released<em></em></button></div></div>
+        <button type="button" role="menuitemradio" data-status-opt="released"><i class="sd" style="background:#2E7D4F"></i>Released<em></em></button>
+        <button type="button" role="menuitemradio" data-status-opt="told"><i class="sd" style="background:#3a4547"></i>Closed (customers told)<em></em></button></div></div>
     <div class="menuwrap">
       <button type="button" class="btn ghost dots" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="More actions">⋯</button>
       <div class="menu" role="menu" hidden>
-        <button type="button" role="menuitem" data-demo>Merge request</button>
-        <button type="button" role="menuitem" data-told-toggle data-rid="{esc(r["id"])}">Mark customers told</button></div></div>
+        <button type="button" role="menuitem" data-demo>Merge request</button></div></div>
   </div>
 </div>
 <section class="card pad steps" aria-label="Loop status" data-steps="{esc(r["id"])}" data-heard="{esc(steps[0][1])}">{step_html}</section>
-<p class="fine stepnote">Set by hand for now: pick the status above. Heard is automatic. Later, Being built and Released can follow the ticket status and Told can follow the newsletter. Saved in this browser only.</p>
+<p class="fine stepnote">Set by hand for now: pick the status above. Closed means the customers who raised it have been told. Hypothesis is automatic: it is the pattern in customer feedback that a solution gets built on. Later, Being built and Released can follow the ticket status and Closed can follow the newsletter. Saved in this browser only.</p>
 <div class="cols">
   <div class="stack">
     <section class="signals" aria-label="Signal">
@@ -445,10 +469,16 @@ def detail_view(ctx: dict, r: dict) -> str:
       <div class="card sig"><div class="eyebrow" data-tip="{esc(VALUE_TIP)}">Pipeline exposure</div><div class="big">{money(val["pipeline"])}</div><div class="sub">{val["n_pipe"]} trial or prospect compan{"y" if val["n_pipe"] == 1 else "ies"}</div></div>
       <div class="card sig"><div class="eyebrow">Seats affected</div><div class="big ph" title="No per-company seat count in the data yet">[SEATS]</div></div>
     </section>
+    <section class="card pad" aria-label="Solutions" data-solutions="{esc(r["id"])}">
+      <div class="cardhead tight"><h2>Solutions</h2><span class="sub">Each fix for this request, over time</span></div>
+      <div class="solbody"></div>
+      <div class="soladd" hidden><button type="button" class="btn solid" data-add-sol data-rid="{esc(r["id"])}">Add another solution</button>
+        <p class="fine">This one is closed. The request stays on record. A new solution starts as Not started, so it stays deprioritized until it is moved into the plan.</p></div>
+    </section>
     <section class="card pad" aria-label="Weekly trend">
       <div class="cardhead tight"><h2>Companies raising it, week by week</h2><span class="sub">{move}</span></div>
-      <div class="chart" role="img" aria-label="Companies per reported week">{bars}</div>
-      <p class="fine">Bars are distinct companies per reported week. Weeks with no bar had no notes on this request.</p>
+      <div class="chart" data-rid="{esc(r["id"])}" role="img" aria-label="Companies per reported week">{bars}</div>
+      <p class="fine">Bars are distinct companies per reported week. Weeks with no bar had no notes on this request. A green dashed line marks the week a solution was released.</p>
     </section>
     <section class="card pad" aria-label="Evidence">
       <div class="cardhead tight"><h2>What customers said</h2><span class="sub">{ev_sum}</span></div>
@@ -603,11 +633,13 @@ def methodology_view(ctx: dict, ranking: dict) -> str:
   <section class="card pad">
     <h2>Status and the loop</h2>
     <dl class="defs">
-      <dt>Heard</dt><dd>Automatic. The request appears in customer feedback.</dd>
-      <dt>Prioritized</dt><dd>Someone has put it in the plan: status is WIP, Being built or Released.</dd>
-      <dt>Shipped</dt><dd>Status is Released.</dd>
-      <dt>Told</dt><dd>The customers who raised it have been told, for example through the What's New newsletter.</dd>
+      <dt>Hypothesis</dt><dd>Automatic. The request appears in customer feedback, and that pattern is the starting hypothesis every solution is built on.</dd>
+      <dt>Prioritized</dt><dd>Someone has put it in the plan: status is WIP, Being built, Released or Closed, or an earlier solution shipped.</dd>
+      <dt>Shipped</dt><dd>A solution has been released.</dd>
+      <dt>Told</dt><dd>Status is Closed: the customers who raised it have been told, for example through the What's New newsletter.</dd>
     </dl>
+    <p>A request is the problem and it stays on record. Each fix is a solution, and Closed ends that solution, not the request.
+    If the problem keeps coming up, add another solution: it starts as Not started, so the request stays deprioritized until it is moved into the plan. Earlier solutions stay in the history and show as release markers on the weekly chart.</p>
     <p>Status is set by hand for now, on each request's page. In this demo, the starting values are examples and changes are saved only in your browser.</p>
   </section>
 
@@ -635,8 +667,8 @@ def shipped_view(ctx: dict) -> str:
     return """
 <div class="hero"><div><div class="eyebrow">Fixes that came from customer feedback</div><h1>Shipped</h1></div></div>
 <section class="card"><div class="scroll"><div class="tbl" id="ship-body"></div></div></section>
-<p class="fine">Requests marked Released, with whether the customers who raised them have been told.
-Change a request's status on its own page. The Shipped screen is not designed yet; this is a placeholder.</p>"""
+<p class="fine">Every solution that has shipped, newest first, with whether the customers who raised it have been told.
+A request can have several solutions over time. Change status on the request's own page. The Shipped screen is not designed yet; this is a placeholder.</p>"""
 
 
 def sources_view(ctx: dict, reports: list[dict]) -> str:
@@ -819,7 +851,7 @@ a.row:hover{background:var(--ice)}
 .signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .sig{padding:18px}.sig .big{font-size:30px;margin-top:4px}
 .chart{display:flex;align-items:flex-end;gap:10px;margin-top:18px;border-bottom:1px solid var(--line);padding-bottom:0}
-.wk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.wk{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch}
 .track{height:160px;display:flex;align-items:flex-end}
 .bar{width:100%;background:var(--blue);border-radius:4px 4px 0 0}
 .gap{width:100%;height:2px;border-top:2px dashed var(--slate)}
@@ -860,12 +892,12 @@ footer.foot{border-top:1px solid var(--line);padding-top:16px;font-size:12px;col
 .rpt .note{font-size:12px;color:var(--muted)}.rpt hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .rpt code{font-size:.9em;background:var(--mist);padding:1px 5px;border-radius:4px}
 
-dialog#add-src{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(480px,92vw);box-shadow:0 20px 40px rgba(0,0,0,.18);font:inherit;color:var(--ink)}
-dialog#add-src::backdrop{background:rgba(28,38,40,.45)}
-#add-src-form{display:flex;flex-direction:column;gap:14px}
-#add-src-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+dialog#add-src,dialog#add-sol{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(480px,92vw);box-shadow:0 20px 40px rgba(0,0,0,.18);font:inherit;color:var(--ink)}
+dialog#add-src::backdrop,dialog#add-sol::backdrop{background:rgba(28,38,40,.45)}
+#add-src-form,#add-sol-form{display:flex;flex-direction:column;gap:14px}
+#add-src-form label,#add-sol-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
 #add-src-form .opt{font-weight:400;color:var(--muted)}
-#add-src-form input,#add-src-form select,#add-src-form textarea{padding:10px 12px;border:1px solid var(--slate);border-radius:8px;font:400 14px Poppins,system-ui,sans-serif;color:var(--ink);background:#fff}
+#add-sol-form input,#add-src-form input,#add-src-form select,#add-src-form textarea{padding:10px 12px;border:1px solid var(--slate);border-radius:8px;font:400 14px Poppins,system-ui,sans-serif;color:var(--ink);background:#fff}
 .dlg-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
 
 .stepnote{margin:-12px 0 0}
@@ -900,6 +932,14 @@ dialog#add-src::backdrop{background:rgba(28,38,40,.45)}
 .defs dt{font-weight:500;font-size:14px}.defs dd{margin:0}
 @media (max-width:700px){.defs{grid-template-columns:1fr;gap:2px}.defs dd{margin-bottom:10px}}
 
+/* solutions, release markers, closed rows */
+.relmark{position:absolute;left:-8px;top:0;bottom:30px;width:8px;cursor:help;background:repeating-linear-gradient(to bottom,#2E7D4F 0 5px,transparent 5px 9px) 3px 0/2px 100% no-repeat}
+.solrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.solrow:first-of-type{border-top:0}
+.solname{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.solname b{font-weight:500}.solname i{font-style:normal;font-size:12px;color:var(--muted)}
+.solinput{font:inherit;font-weight:500;border:1px solid transparent;border-radius:8px;padding:4px 8px;margin-left:-8px;background:transparent;color:var(--ink);width:100%;box-sizing:border-box}
+.solinput:hover{border-color:var(--line)}.solinput:focus{outline:0;border-color:var(--blue);background:#fff}
+.soladd{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+a.row.closed{opacity:.62}
 /* brand refresh cues (the north-star brand style in the Ninety design system):
    cards lifted on soft shadows instead of hairlines, round icon buttons, a light mono for figures */
 :root{--mono:'KT Soehne Mono','DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -951,7 +991,7 @@ JS = """
   // loop state: baked-in sample values, overridden by hand and kept in this browser
   var V=window.VOC, SKEY='voc-state-v1', over={};
   try{ over=JSON.parse(localStorage.getItem(SKEY)||'{}'); }catch(e){}
-  var ST={released:['Released','#E3F2E8','#1F5E39'],being_built:['Being built','#e7f2f4','#096c7f'],wip:['WIP','#FBF0DC','#7A5210'],not_started:['Not started','#f1f3f3','#626f72']};
+  var ST={released:['Released','#E3F2E8','#1F5E39'],being_built:['Being built','#e7f2f4','#096c7f'],wip:['WIP','#FBF0DC','#7A5210'],not_started:['Not started','#f1f3f3','#626f72'],told:['Closed','#dde3e4','#3a4547']};
   function cur(id){ return Object.assign({status:'not_started'}, V.state[id]||{}, over[id]||{}); }
   function setState(id,patch){ over[id]=Object.assign({}, over[id]||{}, patch);
     try{ localStorage.setItem(SKEY,JSON.stringify(over)); }catch(e){} paint(); }
@@ -960,12 +1000,20 @@ JS = """
   function fmt(iso){ return iso? new Date(iso+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}) : ''; }
   function mk(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function chipEl(bg,fg,txt,tip){ var c=mk('span','chip',txt); c.style.background=bg; c.style.color=fg; if(tip) c.dataset.tip=tip; return c; }
+  function nShip(s){ return (s.history||[]).length+((s.status==='released'||s.status==='told')?1:0); }
+  function nTold(s){ return (s.history||[]).length+(s.status==='told'?1:0); }
+  function eff(s){ if(s.status==='wip'||s.status==='being_built') return s.status; return nShip(s)>0?'released':s.status; }
+  function addDays(iso,n){ var d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+  function sols(id){ var s=cur(id), out=(s.history||[]).map(function(h,i){
+      return {raw:h.name||'', name:h.name||('Solution '+(i+1)), shipped_at:h.shipped_at, told_at:h.told_at, closed:true}; });
+    out.push({raw:s.solution||'', name:s.solution||('Solution '+(out.length+1)), shipped_at:s.shipped_at, told_at:s.told_at, closed:false, status:s.status, cur:true});
+    return out; }
   function steps(id){
-    var s=cur(id), heard=document.querySelector('[data-steps="'+id+'"]').dataset.heard, out=[['Heard',heard,'done']];
+    var s=cur(id), heard=document.querySelector('[data-steps="'+id+'"]').dataset.heard, out=[['Hypothesis',heard,'done']];
     if(s.status==='not_started') out.push(['Prioritized','Not yet','active'],['Shipped','After it is built','todo'],['Told','After release','todo']);
     else if(s.status==='wip'||s.status==='being_built') out.push(['Prioritized','In the plan','done'],['Shipped','In progress','active'],['Told','After release','todo']);
-    else out.push(['Prioritized','In the plan','done'],['Shipped',s.shipped_at?'Shipped '+fmt(s.shipped_at):'Shipped','done'],
-      ['Told',s.told_at?'Told '+fmt(s.told_at):'Not told yet',s.told_at?'done':'active']);
+    else { var tdone=s.status==='told'; out.push(['Prioritized','In the plan','done'],['Shipped',s.shipped_at?'Shipped '+fmt(s.shipped_at):'Shipped','done'],
+      ['Told',tdone?(s.told_at?'Told '+fmt(s.told_at):'Told'):'Not told yet',tdone?'done':'active']); }
     return out;
   }
   function paint(){
@@ -974,48 +1022,64 @@ JS = """
     document.querySelectorAll('[data-steps]').forEach(function(box){
       var id=box.dataset.steps; box.replaceChildren();
       steps(id).forEach(function(st,i){ var row=mk('div','step'), d=mk('span','dot '+st[2], st[2]==='done'?'✓':String(i+1)), w=mk('div');
-        w.appendChild(mk('b',null,st[0])); w.appendChild(mk('span',null,st[1])); row.appendChild(d); row.appendChild(w); box.appendChild(row); });
+        w.appendChild(mk('b',null,st[0])); w.appendChild(mk('span',null,st[1]));
+        row.appendChild(d); row.appendChild(w); box.appendChild(row); });
     });
     document.querySelectorAll('[data-status-wrap]').forEach(function(w){ var s=cur(w.dataset.rid).status;
       w.querySelector('[data-status-label]').textContent=ST[s][0];
       var tb=w.querySelector('.statebtn'); tb.style.background=ST[s][1]; tb.style.color=ST[s][2];
       w.querySelectorAll('[data-status-opt]').forEach(function(o){ o.setAttribute('aria-checked',String(o.dataset.statusOpt===s)); }); });
-    document.querySelectorAll('[data-told-toggle]').forEach(function(btn){ var s=cur(btn.dataset.rid);
-      btn.disabled=s.status!=='released'; btn.title=btn.disabled?'Available once the request is Released':'';
-      btn.textContent=s.told_at?'Undo customers told':'Mark customers told'; });
-    var top=V.top10, n={released:0,being_built:0,wip:0}, told10=0;
-    top.forEach(function(id){ var s=cur(id); if(n[s.status]!==undefined) n[s.status]++; if(s.status==='released'&&s.told_at) told10++; });
+    document.querySelectorAll('a.row[href^="#req-"]').forEach(function(a){ a.classList.toggle('closed', cur(a.getAttribute('href').slice(5)).status==='told'); });
+    document.querySelectorAll('[data-solutions]').forEach(function(box){
+      var id=box.dataset.solutions, s=cur(id), body=box.querySelector('.solbody'); body.replaceChildren();
+      sols(id).forEach(function(x){ var row=mk('div','solrow'), left=mk('div','solname');
+        if(x.cur){ var inp=mk('input','solinput'); inp.type='text'; inp.value=s.solution||''; inp.placeholder=x.name; inp.maxLength=70;
+          inp.setAttribute('aria-label','Name this solution'); inp.dataset.rid=id; left.appendChild(inp); }
+        else left.appendChild(mk('b',null,x.name));
+        var ds=[]; if(x.shipped_at) ds.push('Released '+fmt(x.shipped_at)); if(x.told_at) ds.push('Told '+fmt(x.told_at));
+        left.appendChild(mk('i',null,ds.join(' · ')||'Not released yet')); row.appendChild(left);
+        var key=x.closed?'told':x.status; row.appendChild(chipEl(ST[key][1],ST[key][2],ST[key][0],V.defs.statuses[key])); body.appendChild(row); });
+      box.querySelector('.soladd').hidden=s.status!=='told'; });
+    document.querySelectorAll('.chart[data-rid]').forEach(function(ch){
+      ch.querySelectorAll('.relmark').forEach(function(m){ m.remove(); });
+      var wks=[].slice.call(ch.querySelectorAll('.wk'));
+      sols(ch.dataset.rid).forEach(function(x){ if(!x.shipped_at) return;
+        var hit=wks.filter(function(w){ var a=w.dataset.ws; return a && x.shipped_at>=a && x.shipped_at<addDays(a,7); })[0]
+          || wks.filter(function(w){ return w.dataset.ws && w.dataset.ws>x.shipped_at; })[0];   // no report that week: next reported week
+        if(hit){ var m=mk('i','relmark'); m.dataset.tip='Released '+fmt(x.shipped_at)+': '+x.name; hit.appendChild(m); } }); });
+    var top=V.top10, n={released:0,being_built:0,wip:0}, told10=0, ship10=0;
+    top.forEach(function(id){ var s=cur(id), e=eff(s); if(n[e]!==undefined) n[e]++; if(nShip(s)) ship10++; if(nTold(s)) told10++; });
     var acted=n.released+n.being_built+n.wip, k;
     if((k=document.getElementById('k-acted'))) k.textContent=acted+' of 10';
     if((k=document.getElementById('k-cap'))) k.textContent=n.released+' released · '+n.being_built+' being built · '+n.wip+' WIP';
     if((k=document.getElementById('k-seg'))){ var cols=[['released','#2E7D4F'],['being_built','#0b7f95'],['wip','#C98A1B']]; k.replaceChildren();
       cols.forEach(function(c){ var d=mk('div'); d.style.width=(n[c[0]]*10)+'%'; d.style.background=c[1]; k.appendChild(d); }); }
     var all=Object.keys(V.reqs), rel=0, told=0;
-    all.forEach(function(id){ var s=cur(id); if(s.status==='released'){ rel++; if(s.told_at) told++; } });
+    all.forEach(function(id){ var s=cur(id); rel+=nShip(s); told+=nTold(s); });
     if((k=document.getElementById('k-closed'))) k.textContent=told+' of '+rel;
     var seen={}, kret=0, kpipe=0;
-    all.forEach(function(id){ if(cur(id).status!=='released') return;
+    all.forEach(function(id){ if(!nShip(cur(id))) return;
       (V.cos[id]||[]).forEach(function(i){ if(seen[i]) return; seen[i]=1; var b=V.cb[i], a=V.val.avg[b]||0;
         if(V.val.ret.indexOf(b)>-1) kret+=a; else if(V.val.pipe.indexOf(b)>-1) kpipe+=a; }); });
     if((k=document.getElementById('k-val'))) k.textContent=money(kret+kpipe);
     if((k=document.getElementById('k-valcap'))) k.textContent='kept '+money(kret)+' · won '+money(kpipe)+'. From requests we solved.';
-    var loop={heard:top.length,prioritized:acted,shipped:n.released,told:told10};
+    var loop={hypothesis:top.length,prioritized:acted,shipped:ship10,told:told10};
     Object.keys(loop).forEach(function(key){ var row=document.querySelector('[data-loop="'+key+'"]'); if(!row) return;
       row.querySelector('b').textContent=loop[key]; row.querySelector('.trk span').style.width=(loop[key]*10)+'%'; });
     var sb=document.getElementById('ship-body');
-    if(sb){ sb.replaceChildren();
-      var ids=all.filter(function(id){ return cur(id).status==='released'; })
-        .sort(function(a,b){ return (cur(b).shipped_at||'').localeCompare(cur(a).shipped_at||''); });
-      if(!ids.length){ sb.appendChild(mk('div','empty','Nothing has been marked Released yet.')); }
+    if(sb){ sb.replaceChildren(); var items=[];
+      all.forEach(function(id){ sols(id).forEach(function(x){ if(x.closed||x.status==='released'||x.status==='told') items.push({id:id,x:x}); }); });
+      items.sort(function(a,b){ return (b.x.shipped_at||'').localeCompare(a.x.shipped_at||''); });
+      if(!items.length){ sb.appendChild(mk('div','empty','Nothing has been released yet.')); }
       else{
-        var h=mk('div','row ship head'); ['Request','Type','Companies','Est. ARR','Shipped','Loop'].forEach(function(x){ h.appendChild(mk('span',null,x)); }); sb.appendChild(h);
-        ids.forEach(function(id){ var r=V.reqs[id], s=cur(id), a=mk('a','row ship'); a.href='#req-'+id;
-          var nm=mk('span','nm'); nm.appendChild(mk('b',null,r.name)); nm.appendChild(mk('i',null,r.area)); a.appendChild(nm);
+        var h=mk('div','row ship head'); ['Solution','Type','Companies','Est. ARR','Shipped','Loop'].forEach(function(x){ h.appendChild(mk('span',null,x)); }); sb.appendChild(h);
+        items.forEach(function(it){ var r=V.reqs[it.id], x=it.x, a=mk('a','row ship'); a.href='#req-'+it.id;
+          var nm=mk('span','nm'); nm.appendChild(mk('b',null,x.raw||r.name)); nm.appendChild(mk('i',null,(x.raw?r.name+' · ':'')+r.area)); a.appendChild(nm);
           var ty=mk('span'); ty.appendChild(chipEl(r.kbg,r.kfg,r.klabel)); a.appendChild(ty);
           a.appendChild(mk('span','cos',String(r.companies)));
           var vv=mk('span','val'); vv.appendChild(mk('b',null,money(r.ret+r.pipe))); vv.appendChild(mk('i',null,'kept '+money(r.ret)+' · won '+money(r.pipe))); a.appendChild(vv);
-          a.appendChild(mk('span',null,s.shipped_at?fmt(s.shipped_at):'—'));
-          var lp=mk('span'); lp.appendChild(s.told_at?chipEl('#E3F2E8','#1F5E39','Told '+fmt(s.told_at)):chipEl('#FBF0DC','#7A5210','Not told yet')); a.appendChild(lp);
+          a.appendChild(mk('span',null,x.shipped_at?fmt(x.shipped_at):'—'));
+          var lp=mk('span'); lp.appendChild(x.told_at?chipEl('#E3F2E8','#1F5E39','Told '+fmt(x.told_at)):chipEl('#FBF0DC','#7A5210','Not told yet')); a.appendChild(lp);
           sb.appendChild(a); });
       }
     }
@@ -1023,7 +1087,8 @@ JS = """
   function today(){ return new Date().toISOString().slice(0,10); }
   function applyStatus(id,status){
     var s=cur(id);
-    if(status==='released') setState(id,{status:status, shipped_at:s.shipped_at||today()});
+    if(status==='released') setState(id,{status:status, shipped_at:s.shipped_at||today(), told_at:null});
+    else if(status==='told') setState(id,{status:status, shipped_at:s.shipped_at||today(), told_at:s.told_at||today()});
     else setState(id,{status:status, shipped_at:null, told_at:null});
   }
   function closeMenus(){ document.querySelectorAll('.menu').forEach(function(m){ m.hidden=true; });
@@ -1033,10 +1098,17 @@ JS = """
     if(mb){ var m=mb.nextElementSibling, open=m.hidden; closeMenus(); m.hidden=!open; mb.setAttribute('aria-expanded',String(open)); return; }
     var so=ev.target.closest('[data-status-opt]');
     if(so){ applyStatus(so.closest('[data-status-wrap]').dataset.rid, so.dataset.statusOpt); closeMenus(); return; }
-    var tt=ev.target.closest('[data-told-toggle]');
-    if(tt&&!tt.disabled){ var id=tt.dataset.rid; setState(id,{told_at:cur(id).told_at?null:today()}); }
+    var as=ev.target.closest('[data-add-sol]');
+    if(as){ var f=document.getElementById('add-sol-form'); f.reset(); f.elements.rid.value=as.dataset.rid; document.getElementById('add-sol').showModal(); f.elements.name.focus(); return; }
     closeMenus();
   });
+  document.addEventListener('change',function(ev){ var i=ev.target.closest&&ev.target.closest('.solinput');
+    if(i) setState(i.dataset.rid,{solution:i.value.trim()}); });
+  (function(){ var d=document.getElementById('add-sol'), f=document.getElementById('add-sol-form'); if(!d) return;
+    document.getElementById('add-sol-cancel').addEventListener('click',function(){ d.close(); });
+    f.addEventListener('submit',function(){ var id=f.elements.rid.value, s=cur(id), hist=(s.history||[]).slice();
+      hist.push({name:s.solution||('Solution '+(hist.length+1)), shipped_at:s.shipped_at, told_at:s.told_at});
+      setState(id,{history:hist, solution:f.elements.name.value.trim(), status:'not_started', shipped_at:null, told_at:null}); }); })();
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') closeMenus(); });
   paint();
 
@@ -1120,7 +1192,7 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
         "cb": ctx["agg"].get("company_buckets", []),
         "cos": {r["id"]: r.get("company_ids", []) for r in ctx["everyone"]},
         "top10": [r["id"] for r in ctx["top10"]],
-        "state": {r["id"]: {k: v for k, v in ctx["st"](r["id"]).items() if k in ("status", "shipped_at", "told_at")}
+        "state": {r["id"]: {k: v for k, v in ctx["st"](r["id"]).items() if k in ("status", "shipped_at", "told_at", "solution", "history")}
                   for r in ctx["everyone"]},
         "reqs": {r["id"]: {"name": r["name"], "area": r["area_name"], "companies": r["companies"],
                            "ret": est_value(r.get("account_mix", {}))["retention"],
@@ -1152,6 +1224,16 @@ def render_app(agg: dict, state_doc: dict, sources_doc: dict, reports: list[dict
   <nav class="tabs" aria-label="Sections">{nav}</nav>
   <span class="upd" title="{esc(upd_tip)}"><i aria-hidden="true"></i>{esc(upd)}</span>
 </div></header>
+<dialog id="add-sol" aria-labelledby="add-sol-title">
+  <form method="dialog" id="add-sol-form">
+    <h2 id="add-sol-title">Add another solution</h2>
+    <p class="sub">The request stays on record. The new solution starts as Not started, so it stays deprioritized until you move it into the plan.</p>
+    <input type="hidden" name="rid">
+    <label>What is the next fix<input name="name" required maxlength="70" placeholder="e.g. Guided setup, second pass"></label>
+    <div class="dlg-btns"><button type="button" class="btn ghost" id="add-sol-cancel">Cancel</button>
+      <button type="submit" class="btn solid">Add solution</button></div>
+  </form>
+</dialog>
 <main class="page">{body}
 <footer class="foot">Concept demo on sanitized data, a static snapshot. Request status, loop dates and the source list are
 illustrative inputs. Customer stage is a demo rule derived from the report segments, not the real HubSpot segmentation.
